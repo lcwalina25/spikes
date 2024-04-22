@@ -6,7 +6,7 @@ Celem projektu jest zaprojektowanie gry podobnej do "Don't touch the spikes". Wy
 
 # Struktura plików
 ```bash
-Don't Touch the Spikes
+Dont Touch the Spikes
 ├── src
 │   ├── main.cpp
 │   ├── Game.cpp
