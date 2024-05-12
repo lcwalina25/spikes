@@ -9,7 +9,7 @@ void ParamBird::new_position(float delta_time)
 {
     float przyspieszenie_grawitacyjne = gravity;
     vel_y -= przyspieszenie_grawitacyjne * delta_time;
-    // Aktualizacja położenia
+    // Update coordinates
     y -= vel_y * delta_time;
 }
 
