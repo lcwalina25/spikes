@@ -8,8 +8,9 @@ public:
 	Game& operator=(const Game& other) = delete;
 	~Game() noexcept;
 	bool GameShouldClose() const;
-	void Tick();
+	void Tick(int x, int y);
+    
 private:
 	void Update();
-	void Draw();
+	void Draw(int x, int y);
 };

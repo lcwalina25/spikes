@@ -1,17 +1,24 @@
 #include "raylib.h"
 #include "..\include\Game.h"
+#include "..\include\Param.h"
+#include <iostream>
 
 int main(void)
 {
-    
-    const int screenWidth = 800;
-    const int screenHeight = 450;
+
+    const int screenWidth = 1000;
+    const int screenHeight = 1000;
 
     Game game(screenWidth, screenHeight, "Game");
+    ParamBird parameters(100, 100, 100, 0 ,0);
+
 
     while(!game.GameShouldClose())
     {
-        game.Tick();
+        parameters.new_position(0.1);
+        
+        game.Tick(parameters.x, parameters.y);
+       
     }
     return 0;
 }
