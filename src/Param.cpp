@@ -1,4 +1,4 @@
-#include "..\include\Param.h"
+#include "../include/Param.h"
 #include <iostream>
 ParamBird::ParamBird(int x,  float y, float mas, int vel_x, float vel_y): x(x), y(y), mas(mas), vel_x(vel_x), vel_y(vel_y)
 {

@@ -1,4 +1,4 @@
-#include "..\include\Game.h"
+#include "../include/Game.h"
 #include <raylib.h>
 #include <assert.h>
 #include <iostream>
