@@ -39,5 +39,6 @@ Dont Touch the Spikes
 
 
 ## Biblioteki
-- SDL2
+- raylib
+- raudio
 - math
