@@ -10,7 +10,7 @@ int main(void)
     const int screenHeight = 1000;
 
     Game game(screenWidth, screenHeight, "Game");
-    ParamBird parameters(100, 100, 100, 0 ,0);
+    ParamBird parameters(100, 100, 100, -20 ,0, screenWidth, screenWidth);
 
 
     while(!game.GameShouldClose())

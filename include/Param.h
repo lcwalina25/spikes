@@ -5,12 +5,13 @@ private:
 
     float mas; // Ball mass
     float vel_y; // Ball velocity in y direction
-    int vel_x; // Ball velocity in x direction
+    float vel_x; // Ball velocity in x direction
     const float gravity = 9.81; // Gravitational acceleration
     std::vector<int> coordinates;
 
+
 public:
-    ParamBird(int  x, float y, float mas, int vel_x, float vel_y);
+    ParamBird(float  x, float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width);
     void new_position(float delta_time);
 
     void jump();
@@ -19,4 +20,6 @@ public:
 
     int x;
     float y;
+    int screen_height;
+    int screen_width;
 };
