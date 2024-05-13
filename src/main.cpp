@@ -1,6 +1,7 @@
 #include "raylib.h"
 #include "..\include\Game.h"
 #include "..\include\Param.h"
+#include "..\include\Bird.h"
 #include <iostream>
 
 int main(void)
@@ -10,14 +11,13 @@ int main(void)
     const int screenHeight = 1000;
 
     Game game(screenWidth, screenHeight, "Game");
-    ParamBird parameters(100, 100, 100, -20 ,0, screenWidth, screenWidth);
+    Bird bird(100, 100, 100, -20 ,0, screenWidth, screenWidth);
 
     
     while(!game.GameShouldClose())
     {
-        
-        Vector2 param = parameters.get_bird_coordinates();
-        game.Tick(param.x, param.y);
+        bird.movement_parameters.new_position(0.1);
+        game.Tick(bird);
 
     }
     return 0;

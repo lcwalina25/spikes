@@ -1,9 +1,11 @@
+#pragma once
 #include <raylib.h>
+#include <ostream>
 class Circle
 {
     public:
     
-    Circle();
+    Circle(Vector2 center, float radius, Color color);
     Vector2 center;
     float radius;
     Color color;
@@ -15,6 +17,8 @@ class Circle
     void update_parameters();
 
     float get_radius();
+
+    friend std::ostream& operator<<(std::ostream& os, const Circle& circle);
 
 
 

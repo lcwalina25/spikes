@@ -21,11 +21,11 @@ bool Game::GameShouldClose() const
 	return WindowShouldClose();
 }
 
-void Game::Tick(int x, int y)
+void Game::Tick(Bird bird)
 {
 	BeginDrawing();
 	Update();
-	Draw(x, y);
+	Draw(bird);
 	EndDrawing();
 }
 
@@ -33,8 +33,20 @@ void Game::Update()
 {
 }
 
-void Game::Draw(int x, int y)
+void Game::Draw(Bird bird)
 {
-    DrawRectangle(x, y, 100, 100, WHITE); 
+	Vector2 coordinates = bird.movement_parameters.get_bird_coordinates();
+	bird.update_circles();
+	std::vector<Circle> circles = bird.get_circles();
+
+	Vector2 center;
+	float radius;
+	std::cout<<circles[0];
+
+	center = circles[0].center;
+	radius = circles[0].radius;
+	
+    DrawRectangle(coordinates.x, coordinates.y, 100, 100, WHITE); 
+	DrawCircleV(center, radius,WHITE);                                       
     ClearBackground(BLACK);
 }

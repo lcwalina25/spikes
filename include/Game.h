@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include "Bird.h"
 class Game
 {
 public:
@@ -8,9 +9,10 @@ public:
 	Game& operator=(const Game& other) = delete;
 	~Game() noexcept;
 	bool GameShouldClose() const;
-	void Tick(int x, int y);
+	void Tick(Bird bird);
     
 private:
 	void Update();
-	void Draw(int x, int y);
+	void Draw(Bird bird);
+	
 };
