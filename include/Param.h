@@ -18,7 +18,7 @@ public:
 
     void jump();
 
-    Vector2 get_coordinates();
+    Vector2 get_bird_coordinates();
     
     int x;
     float y;
