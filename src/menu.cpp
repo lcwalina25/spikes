@@ -2,9 +2,9 @@
 
 Menu::Menu(float screenWidth, float screenHeight) : screenWidth(screenWidth), screenHeight(screenHeight)
 {
-    playButton = { screenWidth / 2 - MeasureText("Play", 20) / 2, 180, MeasureText("Play", 20), 20 };
-    optionsButton = { screenWidth / 2 - MeasureText("Options", 20) / 2, 220, MeasureText("Options", 20), 20 };
-    quitButton = { screenWidth / 2 - MeasureText("Quit", 20) / 2, 260, MeasureText("Quit", 20), 20 };
+    playButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Play", 20) / 2, 180.0f, static_cast<float>(MeasureText("Play", 20)), 20.0f };
+    optionsButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Options", 20) / 2, 220.0f, static_cast<float>(MeasureText("Options", 20)), 20.0f };
+    quitButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Quit", 20) / 2, 260.0f, static_cast<float>(MeasureText("Quit", 20)), 20.0f };
     selectedOption = NONE;
 }
 
