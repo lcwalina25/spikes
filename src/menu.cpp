@@ -1,6 +1,6 @@
 #include "../include/menu.h"
 
-Menu::Menu(int screenWidth, int screenHeight) : screenWidth(screenWidth), screenHeight(screenHeight)
+Menu::Menu(float screenWidth, float screenHeight) : screenWidth(screenWidth), screenHeight(screenHeight)
 {
     playButton = { screenWidth / 2 - MeasureText("Play", 20) / 2, 180, MeasureText("Play", 20), 20 };
     optionsButton = { screenWidth / 2 - MeasureText("Options", 20) / 2, 220, MeasureText("Options", 20), 20 };

@@ -10,7 +10,7 @@ enum MenuOption {
 
 class Menu {
 public:
-    Menu(int screenWidth, int screenHeight);
+    Menu(float screenWidth, float screenHeight);
     ~Menu();
     void Update();
     void Draw();
