@@ -26,4 +26,30 @@ int main(void)
     Rectangle optionsButton = { screenWidth / 2 - MeasureText("Options", 20) / 2, 220, MeasureText("Options", 20), 20 };
     Rectangle quitButton = { screenWidth / 2 - MeasureText("Quit", 20) / 2, 260, MeasureText("Quit", 20), 20 };
 
+    while (!WindowShouldClose())
+    {
+        // Update
+
+        isMouseClicked = IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
+        isMouseReleased = IsMouseButtonReleased(MOUSE_LEFT_BUTTON);
+        mousePosition = GetMousePosition();
+
+        MenuOption selectedOption = PLAY;
+
+    if (CheckCollisionPointRec(mousePosition, playButton) && isMouseClicked)
+    {
+        selectedOption = PLAY;
+        std::cout << "Start the game" << std::endl;
+    }
+    else if (CheckCollisionPointRec(mousePosition, optionsButton) && isMouseClicked)
+    {
+        selectedOption = OPTIONS;
+        std::cout << "Open options menu" << std::endl;
+    }
+    else if (CheckCollisionPointRec(mousePosition, quitButton) && isMouseClicked)
+    {
+        selectedOption = QUIT;
+        std::cout << "Quit the game" << std::endl;
+    }
+
 }
