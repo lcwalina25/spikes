@@ -1,22 +1,27 @@
 #include <vector>
+#include <raylib.h>
 
 class ParamBird {
 private:
-    
-    float mas; // Masa piłki
-    float vel_y;
-    int vel_x; // Prędkości piłki w osiach x i y
-    const float gravity = 9.81; // Stała wartość grawitacji
-    std::vector<int> coordinates;
+
+    float mas; // Ball mass
+    float vel_y; // Ball velocity in y direction
+    float vel_x; // Ball velocity in x direction
+    const float gravity = 9.81; // Gravitational acceleration
+    Vector2 coordinates;
+
 
 public:
-    ParamBird(int  x, float y, float mas, int vel_x, float vel_y);
-    void new_position(float delta_czasu);
+    ParamBird(float  x, float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width);
+
+    void new_position(float delta_time);
 
     void jump();
 
-    std::vector<int> get_coordinates();
-
-    int x;
+    Vector2 get_bird_coordinates();
+    
+    float x;
     float y;
+    int screen_height;
+    int screen_width;
 };
