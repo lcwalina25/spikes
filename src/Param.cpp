@@ -19,6 +19,11 @@ void ParamBird::new_position(float delta_time)
     
     if(x <= 0 | x >= screen_width - 100){vel_x = vel_x * (-1);} // Changing direction
 
+    int margin = 50;   // spikes
+
+    if(y <= 50 | y >= screen_height - 151){std::cout<<"Fail"<<std::endl;}
+    
+
 }
 
 void ParamBird::jump() {vel_y = 100;}
@@ -26,7 +31,7 @@ void ParamBird::jump() {vel_y = 100;}
 Vector2 ParamBird::get_bird_coordinates()
 {
     new_position(0.1);
-    coordinates = {float(x), float(y)};
+    coordinates = {x, y};
     return coordinates;
 }
 
