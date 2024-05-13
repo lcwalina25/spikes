@@ -18,7 +18,7 @@ int main(void)
         parameters.new_position(0.1);
         
         game.Tick(parameters.x, parameters.y);
-       
+
     }
     return 0;
 }
