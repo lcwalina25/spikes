@@ -2,9 +2,9 @@
 
 Menu::Menu(float screenWidth, float screenHeight) : screenWidth(screenWidth), screenHeight(screenHeight)
 {
-    playButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Play", 20) / 2, 180.0f, static_cast<float>(MeasureText("Play", 20)), 20.0f };
-    optionsButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Options", 20) / 2, 220.0f, static_cast<float>(MeasureText("Options", 20)), 20.0f };
-    quitButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Quit", 20) / 2, 260.0f, static_cast<float>(MeasureText("Quit", 20)), 20.0f };
+    playButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Play", 40) / 2, 240.0f, static_cast<float>(MeasureText("Play", 40)), 40.0f };
+    optionsButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Options", 40) / 2, 300.0f, static_cast<float>(MeasureText("Options", 40)), 40.0f };
+    quitButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Quit", 40) / 2, 360.0f, static_cast<float>(MeasureText("Quit", 40)), 40.0f };
     selectedOption = NONE;
 }
 
@@ -40,11 +40,11 @@ void Menu::Draw()
     BeginDrawing();
     ClearBackground(RAYWHITE);
 
-    DrawText("Game Menu", screenWidth / 2 - MeasureText("Game Menu", 40) / 2, 80, 40, BLACK);
+    DrawText("Game Menu", screenWidth / 2 - MeasureText("Game Menu", 60) / 2, 80, 60, BLACK);
 
-    DrawText((CheckCollisionPointRec(GetMousePosition(), playButton)) ? "> Play" : "Play", playButton.x, playButton.y, 20, DARKGRAY);
-    DrawText((CheckCollisionPointRec(GetMousePosition(), optionsButton)) ? "> Options" : "Options", optionsButton.x, optionsButton.y, 20, DARKGRAY);
-    DrawText((CheckCollisionPointRec(GetMousePosition(), quitButton)) ? "> Quit" : "Quit", quitButton.x, quitButton.y, 20, DARKGRAY);
+    DrawText((CheckCollisionPointRec(GetMousePosition(), playButton)) ? "> Play" : "Play", playButton.x, playButton.y, 40, DARKGRAY);
+    DrawText((CheckCollisionPointRec(GetMousePosition(), optionsButton)) ? "> Options" : "Options", optionsButton.x, optionsButton.y, 40, DARKGRAY);
+    DrawText((CheckCollisionPointRec(GetMousePosition(), quitButton)) ? "> Quit" : "Quit", quitButton.x, quitButton.y, 40, RED);
 
     EndDrawing();
 }
