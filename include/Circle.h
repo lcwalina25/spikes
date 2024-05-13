@@ -8,8 +8,14 @@ class Circle
     float radius;
     Color color;
 
+    ~Circle();
+
     Vector2 get_center();
 
     void update_parameters();
+
+    float get_radius();
+
+
 
 };
