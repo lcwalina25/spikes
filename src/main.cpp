@@ -52,4 +52,39 @@ int main(void)
         std::cout << "Quit the game" << std::endl;
     }
 
+        switch (selectedOption)
+        {
+            case PLAY:
+            // Start the game
+            // std::cout << "Start the game" << std::endl;
+            break;
+            case OPTIONS:
+            // Open options menu
+            // std::cout << "Open options menu" << std::endl;
+            break;
+            case QUIT:
+            // Quit the game
+            // std::cout << "Quit the game" << std::endl;
+            break;
+        }
+        // Draw
+        if (selectedOption == QUIT)
+        {
+            break;
+        }
+        BeginDrawing();
+        ClearBackground(RAYWHITE);
+
+        DrawText("Game Menu", screenWidth / 2 - MeasureText("Game Menu", 40) / 2, 80, 40, BLACK);
+
+        DrawText((CheckCollisionPointRec(mousePosition, playButton)) ? "> Play" : "Play", playButton.x, playButton.y, 20, DARKGRAY);
+        DrawText((CheckCollisionPointRec(mousePosition, optionsButton)) ? "> Options" : "Options", optionsButton.x, optionsButton.y, 20, DARKGRAY);
+        DrawText((CheckCollisionPointRec(mousePosition, quitButton)) ? "> Quit" : "Quit", quitButton.x, quitButton.y, 20, DARKGRAY);
+
+        EndDrawing();
+    }
+
+    CloseWindow();
+
+    return 0;
 }
