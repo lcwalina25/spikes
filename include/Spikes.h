@@ -9,6 +9,8 @@ class Spike{
         Spike();
         Spike(float x, float y);
         void Draw();
+        void DrawRotated(const int& angle);
+        Vector2 Rotatepoint(Vector2 v1, Vector2 v2, float angle);
         float getX()const;
         float getY()const;
         void setX(const float& newX);
