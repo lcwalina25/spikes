@@ -1,9 +1,10 @@
 #include "../include/Game.h"
+#include "../include/Map.h"
 #include <raylib.h>
 #include <assert.h>
 #include <iostream>
 
-Game::Game(int width, int height, std::string title)
+Game::Game(int width, int height, std::string title, Color bgcolor, Map gameMap): bgcolor(bgcolor), map(gameMap)
 {
 	assert(!GetWindowHandle());	//If assertion triggers : Window is already opened
 	InitWindow(width, height, title.c_str());
@@ -35,6 +36,7 @@ void Game::Update()
 
 void Game::Draw(int x, int y)
 {
-    DrawRectangle(x, y, 100, 100, WHITE); 
-    ClearBackground(BLACK);
+    map.Draw();
+	
+	DrawRectangle(x, y, 70, 70, BLACK); 
 }
