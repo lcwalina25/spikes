@@ -7,8 +7,8 @@ ParamBird::ParamBird(int x,  float y, float mas, int vel_x, float vel_y): x(x), 
 
 void ParamBird::new_position(float delta_time)
 {
-    float przyspieszenie_grawitacyjne = gravity;
-    vel_y -= przyspieszenie_grawitacyjne * delta_time;
+    float grav_acc = gravity;
+    vel_y -= grav_acc * delta_time;
     // Update coordinates
     y -= vel_y * delta_time;
 }
