@@ -49,7 +49,7 @@ void Menu::Draw()
     EndDrawing();
 }
 
-MenuOption Menu::GetSelectedOption()
+MenuOption Menu::GetSelectedOption() const
 {
     return selectedOption;
 }

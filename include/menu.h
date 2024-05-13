@@ -14,7 +14,7 @@ public:
     ~Menu();
     void Update();
     void Draw();
-    MenuOption GetSelectedOption();
+    MenuOption GetSelectedOption() const;
 
 private:
     int screenWidth;
