@@ -12,5 +12,6 @@ class Map{
         Map(int screenWidth, int screenHeight);
         void Update();
         void Draw();
+        void DrawCenteredText(const char* text, int centerX, int centerY, int fontSize, Color color);
 
 };
