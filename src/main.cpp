@@ -16,9 +16,7 @@ int main(void)
     
     while(!game.GameShouldClose())
     {
-        bird.movement_parameters.new_position(0.1);
         game.Tick(bird);
-
     }
     return 0;
 }
