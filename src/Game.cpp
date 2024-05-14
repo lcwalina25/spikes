@@ -36,10 +36,9 @@ void Game::Update(Bird& bird)
 	bird.update_circles();
 }
 
-void Game::Draw(Bird bird)
+void Game::Draw(Bird& bird)
 {
-	
+	map.Draw();
 	bird.draw_bird();
-    ClearBackground(BLACK);
 
 }

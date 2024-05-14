@@ -10,13 +10,10 @@ int main(void)
     const int screenWidth = 900;
     const int screenHeight = 900;
     Map map(screenWidth, screenHeight);
-    Game game(screenWidth, screenHeight, "Game", GRAY, map);
-    ParamBird parameters(100, 100, 100, 0 ,0);
-
-    Game game(screenWidth, screenHeight, "Game");
+    Game game(screenWidth, screenHeight, "Game", LIGHTGRAY, map);
     Bird bird(100, 100, 100, -20 ,0, screenWidth, screenWidth);
 
-    
+
     while(!game.GameShouldClose())
     {
         game.Tick(bird);

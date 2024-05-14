@@ -17,7 +17,7 @@ FetchContent_MakeAvailable(raylib)
 # Our Project
 
 
-add_executable(${PROJECT_NAME} src/main.cpp src/Game.cpp src/Param.cpp src/Map.cpp src/Spike.cpp)
+add_executable(${PROJECT_NAME} src/main.cpp src/Game.cpp src/Param.cpp src/Map.cpp src/Spike.cpp src/Circle.cpp src/Bird.cpp)
 target_link_libraries(${PROJECT_NAME} raylib)
 
 

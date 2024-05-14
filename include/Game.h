@@ -2,6 +2,8 @@
 #include <string>
 #include "raylib.h"
 #include "Map.h"
+#include "Bird.h"
+
 class Game
 {
 public:
@@ -11,10 +13,10 @@ public:
 	~Game() noexcept;
 	bool GameShouldClose() const;
 	void Tick(Bird& bird);
-    
+
 private:
-	void Update();
-	void Draw(int x, int y);
+	void Update(Bird& bird);
+	void Draw(Bird& bird);
 	Color bgcolor;
 	Map map;
 };

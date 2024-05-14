@@ -8,7 +8,7 @@ private:
     float mas; // Ball mass
     float vel_y; // Ball velocity in y direction
     float vel_x; // Ball velocity in x direction
-    const float gravity = 9.81; // Gravitational acceleration
+    const float gravity = 9.81/2; // Gravitational acceleration
     Vector2 coordinates;
 
 
@@ -20,7 +20,7 @@ public:
     void jump();
 
     Vector2 get_bird_coordinates();
-    
+
     float x;
     float y;
     int screen_height;
