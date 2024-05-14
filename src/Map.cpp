@@ -21,4 +21,12 @@ void Map::Draw() {
         spike.Draw();
     }
     spike.setX(initialX);
+    // spike.setY(80);
+    // for (int i = 0; i < 10; i++) {
+        // spike.DrawRotated(180);
+        // float newX = initialX + i * 80;
+        // spike.setX(newX);
+        // spike.DrawRotated(180);
+    // }
+
 }
