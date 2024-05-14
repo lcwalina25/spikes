@@ -19,7 +19,7 @@ class Bird
 
     std::vector<Circle>& get_circles();
 
-    int how_many = 100;
+    int how_many = 1;
 
     int nowe = 300;
 
