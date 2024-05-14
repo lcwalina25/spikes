@@ -48,5 +48,16 @@ void Map::Draw() {
     spike.setX(initialX);
     spike.setY(initialY);
 
+    DrawCircle(450, 450, 150, GRAY);
+    DrawCenteredText("1", 450, 465, 250, LIGHTGRAY); // font size = 250, jesli >= 100 to fontSize = 180 
+}
 
+void Map::DrawCenteredText(const char* text, int centerX, int centerY, int fontSize, Color color) {
+    int textWidth = MeasureText(text, fontSize);
+    int textHeight = fontSize;  
+
+    int x = centerX - textWidth / 2;
+    int y = centerY - textHeight / 2;
+
+    DrawText(text, x, y, fontSize, color);
 }
