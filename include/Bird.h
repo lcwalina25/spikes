@@ -15,7 +15,14 @@ class Bird
 
     Bird(float  x, float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width);
 
-    std::vector<Circle> get_circles();
+    void draw_bird();
+
+    std::vector<Circle>& get_circles();
+
+    int how_many = 100;
+
+    int nowe = 300;
+
 
 
 };

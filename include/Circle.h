@@ -12,11 +12,11 @@ class Circle
 
     ~Circle();
 
-    Vector2 get_center();
+    Vector2& get_center();
 
     void update_parameters();
 
-    float get_radius();
+    float& get_radius();
 
     friend std::ostream& operator<<(std::ostream& os, const Circle& circle);
 
