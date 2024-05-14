@@ -4,7 +4,7 @@
 class Circle
 {
     public:
-    
+
     Circle(Vector2 center, float radius, Color color);
     Vector2 center;
     float radius;
