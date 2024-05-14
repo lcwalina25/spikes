@@ -14,12 +14,13 @@ int main(void)
     ParamBird parameters(100, 100, 100, 0 ,0);
 
 
+    
     while(!game.GameShouldClose())
     {
-        parameters.new_position(0.1);
         
-        game.Tick(parameters.x, parameters.y);
-       
+        Vector2 param = parameters.get_bird_coordinates();
+        game.Tick(param.x, param.y);
+
     }
     return 0;
 }
