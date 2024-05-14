@@ -22,21 +22,24 @@ bool Game::GameShouldClose() const
 	return WindowShouldClose();
 }
 
-void Game::Tick(int x, int y)
+void Game::Tick(Bird& bird)
 {
 	BeginDrawing();
-	Update();
-	Draw(x, y);
+	Update(bird);
+	Draw(bird);
 	EndDrawing();
 }
 
-void Game::Update()
+void Game::Update(Bird& bird)
 {
+	bird.movement_parameters.new_position(0.1);
+	bird.update_circles();
 }
 
-void Game::Draw(int x, int y)
+void Game::Draw(Bird bird)
 {
-    map.Draw();
 	
-	DrawRectangle(x, y, 70, 70, BLACK); 
+	bird.draw_bird();
+    ClearBackground(BLACK);
+
 }

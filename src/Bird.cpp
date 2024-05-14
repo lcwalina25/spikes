@@ -1,0 +1,60 @@
+#include <raylib.h>
+#include "../include/Bird.h"
+#include <iostream>
+
+
+void Bird::update_circles()
+{
+    how_many -= 1;
+
+    if(nowe > 0)
+        {
+            nowe -= 1;
+        }
+    else
+        {
+            if (!animated_circles.empty() && how_many ==0 ) { animated_circles.erase(animated_circles.begin()); }
+    }
+
+    if(how_many == 0){
+
+        how_many = 10;
+
+        Vector2 center = movement_parameters.get_bird_coordinates();
+
+        animated_circles.push_back(Circle(center, 30, GREEN));
+    }
+
+    for (auto& circle : animated_circles){circle.update_parameters();} 
+}
+
+Bird::Bird(float  x, float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width)
+    :movement_parameters(x, y, mas, vel_x, vel_y, screen_height, screen_width)
+    {
+        Vector2 center = {x, y};
+        
+        animated_circles.push_back(Circle(center, 30, GREEN));
+    }
+
+std::vector<Circle>& Bird::get_circles()
+{
+    return animated_circles; 
+}
+
+void Bird::draw_bird()
+{
+    Vector2 coordinates = movement_parameters.get_bird_coordinates();  
+	std::vector<Circle> circles = get_circles();
+
+	Vector2 center;
+	float radius;
+
+	for (auto& circle : circles)
+    {
+    center = circle.get_center();
+    radius = circle.get_radius();
+    DrawCircleV(center, radius, WHITE);
+    }
+
+    DrawCircleV(coordinates, 30, WHITE);
+}

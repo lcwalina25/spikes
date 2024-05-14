@@ -10,7 +10,7 @@ public:
 	Game& operator=(const Game& other) = delete;
 	~Game() noexcept;
 	bool GameShouldClose() const;
-	void Tick(int x, int y);
+	void Tick(Bird& bird);
     
 private:
 	void Update();
