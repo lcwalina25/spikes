@@ -1,4 +1,5 @@
 #include "../include/Map.h"
+#include <random>
 
 Map::Map(int width, int height): screenWidth(width), screenHeight(height) {}
 
@@ -26,6 +27,13 @@ void Map::Draw() {
         spike.setX(newX);
         spike.DrawRotated(180);
     }
+    spike.setX(820);
+    for (int i = 0; i < 10; i++) {
+        int k = (rand() % 10) +1;
+        float newY = initialY + k * 80;
+        spike.setY(newY);
+        spike.DrawRotated(270);
+    } 
     spike.setX(initialX);
     spike.setY(initialY);
 
