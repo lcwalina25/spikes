@@ -1,9 +1,11 @@
 #pragma once
 #include <string>
+#include "raylib.h"
+#include "Map.h"
 class Game
 {
 public:
-	Game(int width, int height, std::string title);
+	Game(int width, int height, std::string title, Color bgcolor, Map gameMap);
 	Game(const Game& other) = delete;
 	Game& operator=(const Game& other) = delete;
 	~Game() noexcept;
@@ -13,4 +15,6 @@ public:
 private:
 	void Update();
 	void Draw(int x, int y);
+	Color bgcolor;
+	Map map;
 };
