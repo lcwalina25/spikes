@@ -1,6 +1,6 @@
 #include "raylib.h"
-#include "..\include\Game.h"
-#include "..\include\Param.h"
+#include "../include/Game.h"
+#include "../include/Param.h"
 #include <iostream>
 
 int main(void)
