@@ -1,6 +1,7 @@
 #pragma once
 #include "raylib.h"
-#include "Spikes.h"
+#include "Spike.h"
+#include "Bird.h"
 
 class Map{
     private:
@@ -11,7 +12,7 @@ class Map{
         Map();
         Map(int screenWidth, int screenHeight);
         void Update();
-        void Draw();
-        void DrawCenteredText(const char* text, int centerX, int centerY, int fontSize, Color color);
+        void Draw(Bird& bird);
+        void DrawCenteredText(int number, int centerX, int centerY, Color color);
 
 };
