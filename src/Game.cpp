@@ -32,13 +32,14 @@ void Game::Tick(Bird& bird)
 
 void Game::Update(Bird& bird)
 {
-	bird.movement_parameters.new_position(0.1);
+	bird.new_position(0.1);
 	bird.update_circles();
 }
 
 void Game::Draw(Bird& bird)
 {
-	map.Draw();
+	map.Draw(bird);
 	bird.draw_bird();
+	// std::cout << bird.bounceCounter << std::endl;
 
 }
