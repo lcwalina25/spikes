@@ -20,7 +20,7 @@ void Bird::update_circles()
 
         how_many = 10;
 
-        Vector2 center = movement_parameters.get_bird_coordinates();
+        Vector2 center = get_bird_coordinates();
 
         animated_circles.push_back(Circle(center, 30, GREEN));
     }
@@ -29,7 +29,7 @@ void Bird::update_circles()
 }
 
 Bird::Bird(float  x, float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width)
-    :movement_parameters(x, y, mas, vel_x, vel_y, screen_height, screen_width)
+    :ParamBird(x, y, mas, vel_x, vel_y, screen_height, screen_width)
     {
         Vector2 center = {x, y};
         
@@ -43,7 +43,7 @@ std::vector<Circle>& Bird::get_circles()
 
 void Bird::draw_bird()
 {
-    Vector2 coordinates = movement_parameters.get_bird_coordinates();  
+    Vector2 coordinates = get_bird_coordinates();  
 	std::vector<Circle> circles = get_circles();
 
 	Vector2 center;
@@ -56,5 +56,6 @@ void Bird::draw_bird()
     DrawCircleV(center, radius, WHITE);
     }
 
-    DrawCircleV(coordinates, 30, WHITE);
+    Rectangle body = { coordinates.x - 20, coordinates.y - 20, 60, 60};
+    DrawRectangleRounded(body, 0.25, 20, RED);
 }

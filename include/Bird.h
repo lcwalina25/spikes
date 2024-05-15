@@ -4,11 +4,10 @@
 #include "Param.h"
 #include "Circle.h"
 
-class Bird
+class Bird: public ParamBird
 {
     public:
-    ParamBird movement_parameters;
-
+    // ParamBird movement_parameters;
     std::vector<Circle> animated_circles;
 
     void update_circles();
