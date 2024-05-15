@@ -14,4 +14,5 @@ class Spike{
         float getY()const;
         void setX(const float& newX);
         void setY(const float& newY);
+        void GenerateSpikes();
 };

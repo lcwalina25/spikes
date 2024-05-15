@@ -1,4 +1,4 @@
-#include "../include/Spikes.h"
+#include "../include/Spike.h"
 #include <cmath>
 
 Spike::Spike(): x(90), y(820){}
@@ -47,4 +47,25 @@ void Spike::DrawRotated(const float& angle){
     DrawTriangle(vertex1, vertex2, vertex3, DARKGRAY);
 
 
+}
+
+void Spike::GenerateSpikes(){
+    setX(820);
+    setY(90);
+    int k;
+    float initialY2 = y;
+    for (int i = 0; i < 10; i++) {
+        k = (rand() % 10);
+        float newY = initialY2 + k * 80;
+        setY(newY);
+        DrawRotated(270);
+    } 
+    int z;
+    setX(80);
+    for (int i = 0; i < 10; i++) {
+        z = (rand() % 10);
+        float newY = initialY2 + z * 80;
+        setY(newY);
+        DrawRotated(90);
+    }
 }
