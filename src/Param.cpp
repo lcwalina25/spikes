@@ -17,7 +17,22 @@ void ParamBird::new_position(float delta_time)
 
     if(IsKeyPressed(KEY_SPACE)){jump();}
     
-    if(x <= 0 | x >= screen_width - 100){vel_x = vel_x * (-1);} // Changing direction
+    if(x <= 55 | x >= screen_width - 70){
+        vel_x = vel_x * (-1);
+        bounceCounter ++;
+        if(vel_x < 0){
+            currentState = BirdState::BouncedLeft;
+            std::cout << "BounceLeft\n";
+
+        }
+        else{
+            currentState = BirdState::BouncedRight;
+            std::cout << "BounceRight\n";
+
+        }
+        std::cout << bounceCounter<< std::endl;
+
+        } // Changing direction
 
     int margin = 50;   // spikes
 
@@ -35,4 +50,14 @@ Vector2 ParamBird::get_bird_coordinates()
     return coordinates;
 }
 
+BirdState ParamBird::getState()const{
+    return currentState;
+}
 
+void ParamBird::SetState(const BirdState& newState){
+    currentState = newState;
+}
+
+int ParamBird::getBounceCounter() const{
+    return bounceCounter;
+}
