@@ -2,17 +2,17 @@
 #include "raylib.h"
 #include "Spike.h"
 #include "Bird.h"
+#include "GameLogic.h"
 
-class Map{
+class Map: public GameLogic{
     private:
         int screenWidth;
         int screenHeight;
-        Spike spike;
+        Bird& bird;
     public:
-        Map();
-        Map(int screenWidth, int screenHeight);
+        Map(int screenWidth, int screenHeight, Bird& bird);
         void Update();
-        void Draw(Bird& bird);
+        void Draw();
         void DrawCenteredText(int number, int centerX, int centerY, Color color);
 
 };
