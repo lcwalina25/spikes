@@ -23,7 +23,7 @@ protected:
     float y;
     int screen_height;
     int screen_width;
-    BirdState newBirdState;
+    BirdState previousState;
 
 public:
     bool genspikes = false;

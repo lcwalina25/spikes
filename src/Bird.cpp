@@ -60,15 +60,15 @@ void Bird::draw_bird()
     DrawRectangleRounded(body, 0.25, 20, RED);
 }
 
-void Bird::update() {
-    if(vel_x < 0){
-        currentState = BirdState::BouncedLeft;
-        std::cout << "Bounced Left wall\n";
-        genspikes = true;
-    }
-    else{
-        currentState = BirdState::BouncedRight;
-        std::cout << "Bounced Left wall\n";
-        genspikes = true;
-    }
-}
+// void Bird::update() {
+//     if(vel_x < 0){
+//         currentState = BirdState::BouncedLeft;
+//         std::cout << "Bounced Left wall\n";
+//         genspikes = true;
+//     }
+//     else{
+//         currentState = BirdState::BouncedRight;
+//         std::cout << "Bounced Left wall\n";
+//         genspikes = true;
+//     }
+// }

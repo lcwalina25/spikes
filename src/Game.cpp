@@ -38,10 +38,4 @@ void Game::Update(Bird& bird)
 	map.Update();
 }
 
-void Game::Draw(Bird& bird)
-{
-	map.Draw();
-	bird.draw_bird();
-	// std::cout << bird.bounceCounter << std::endl;
 
-}

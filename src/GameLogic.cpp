@@ -37,36 +37,22 @@ void GameLogic::GenerateSpikes(Bird& bird){
         BirdState bstate;
         bstate = bird.getState();
         for(int number : numbers){
-            if(bstate = BouncedLeft){
+            if(bstate == BouncedLeft){
             spike.setX(820);
             spike.setY(90);
-            // float initialX = spike.getX(); 
-            // float newX = initialX + number * 80;
-            // spike.setX(newX);
             float initialY = spike.getY();
             float newY = initialY + number * 80;
             spike.setY(newY);
             spikes.push_back(spike);
             }
-            else if(bstate = BouncedRight){
+            else if(bstate == BouncedRight){
             spike.setX(80);
-            float initialX = spike.getX(); 
-            float newX = initialX + number * 80;
-            spike.setX(newX);
+            spike.setY(90);
             float initialY = spike.getY();
             float newY = initialY + number * 80;
             spike.setY(newY);
             spikes.push_back(spike);
             }  
-            // spike.setX(820);
-            // spike.setY(90);
-            // float initialX = spike.getX(); 
-            // float newX = initialX + number * 80;
-            // spike.setX(newX);
-            // float initialY = spike.getY();
-            // float newY = initialY + number * 80;
-            // spike.setY(newY);
-            // spikes.push_back(spike);
         }
         bird.genspikes = false;
     }

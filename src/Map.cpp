@@ -6,18 +6,6 @@
 Map::Map(int width, int height, Bird& bird):bird(bird), screenWidth(width), screenHeight(height), GameLogic(){}
 
 void Map::Update(){
-    // BirdState bstate = bird.getState();
-    // GenerateSpikes(bird);
-
-    // for(Spike spik: spikes){
-    //     if(bstate = BouncedLeft){
-    //         spik.DrawRotated(270);
-    //     }
-    //     else if(bstate = BouncedRight){
-    //         spik.DrawRotated(90);
-    //     }
-    // }
-    // std::cout << spikes.size()<< std::endl;
 
 }
 void Map::Draw() {
@@ -50,16 +38,14 @@ void Map::Draw() {
 
 
     for(Spike spik: spikes){
-        if(bstate = BouncedLeft){
+        if(bstate == BouncedLeft){
             spik.DrawRotated(270);
             std::cout <<spik.getX()<< " -L- " << spik.getY() << std::endl;
         }
-        else if(bstate = BouncedRight){
+        else if(bstate == BouncedRight){
             spik.DrawRotated(90);
             std::cout <<spik.getX()<< " -R- " << spik.getY() << std::endl;
         }
-        // spik.DrawRotated(90);
-        // std::cout <<spik.getX()<< " -L- " << spik.getY() << std::endl;
     }
     spike.setX(initialX);
     spike.setY(initialY);

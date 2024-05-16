@@ -22,10 +22,10 @@ void ParamBird::new_position(float delta_time)
         bounceCounter ++;
         genspikes = true;
         if(vel_x < 0){
-            currentState = BouncedLeft;
+            SetState(BouncedLeft);
         }
         else{
-            currentState = BouncedRight;
+            SetState(BouncedRight);
         }
         } // Changing direction
 
@@ -50,7 +50,7 @@ BirdState ParamBird::getState()const{
 }
 
 void ParamBird::SetState(const BirdState& newState){
-    newBirdState = newState;
+    previousState = currentState;
     currentState = newState;
 }
 
@@ -59,7 +59,7 @@ int ParamBird::getBounceCounter() const{
 }
 
 bool ParamBird::detectChangeState(){
-    if(newBirdState != currentState){
+    if(previousState != currentState){
         return true;
     }
     else{
