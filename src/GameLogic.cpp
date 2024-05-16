@@ -1,59 +1,55 @@
 #include "../include/GameLogic.h"
+#include <set>
 
 
 GameLogic::GameLogic() {}
 
 
 std::vector<int> GameLogic::generateNumbers(Bird& bird){
+    std::set<int> uniqueNumbers;
     int number;
+    int num;
+
     if(bird.getBounceCounter() < 10 ){
-        for(int i = 0; i<5; i++){
-        number = (rand()% 10);
-        numbers.push_back(number);
-        }
+        num = (rand()% 3)+1;
     }
     else if(bird.getBounceCounter() >=10 && bird.getBounceCounter() <= 50){
-        for(int i = 3; i<8; i++){
-        number = (rand()% 10);
-        numbers.push_back(number);
-        }
+        num = (rand()% 3)+3;
     }
     else{
-        for(int i = 6; i<10; i++){
-        number = (rand()% 10);
-        numbers.push_back(number);
-        }
+        num = (rand()% 4)+4;
     }
+
+    while(uniqueNumbers.size() < num){
+        number = (rand()% 10);
+        uniqueNumbers.insert(number);
+    }
+
+    std::vector<int> numbers(uniqueNumbers.begin(), uniqueNumbers.end());
     return numbers;
 }
 
 
 void GameLogic::GenerateSpikes(Bird& bird){
-
     if(bird.detectChangeState() && bird.genspikes){
         numbers.clear();
         spikes.clear();
-        std::vector<int> numbers =generateNumbers(bird);
-        BirdState bstate;
-        bstate = bird.getState();
+        std::vector<int> numbers = generateNumbers(bird);
+        BirdState bstate = bird.getState();
+
         for(int number : numbers){
+            spike.setY(90 + number * 80);
+
             if(bstate == BouncedLeft){
-            spike.setX(820);
-            spike.setY(90);
-            float initialY = spike.getY();
-            float newY = initialY + number * 80;
-            spike.setY(newY);
-            spikes.push_back(spike);
+                spike.setX(820);
             }
             else if(bstate == BouncedRight){
-            spike.setX(80);
-            spike.setY(90);
-            float initialY = spike.getY();
-            float newY = initialY + number * 80;
-            spike.setY(newY);
+                spike.setX(80);
+            }
+
             spikes.push_back(spike);
-            }  
         }
+
         bird.genspikes = false;
     }
 }
