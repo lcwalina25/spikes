@@ -68,7 +68,7 @@ bool ParamBird::detectChangeState(){
 }
 
 std::vector<Vector2> ParamBird::getBirdVertices(){
-    Vector2 coordinates = get_bird_coordinates();
+    Vector2 coordinates = {x, y};
     float x = coordinates.x;
     float y = coordinates.y;
     std::vector<Vector2> birdVertices;
