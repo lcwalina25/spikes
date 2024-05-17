@@ -15,6 +15,7 @@ class Bird: public ParamBird
     Bird(float  x, float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width);
 
     void draw_bird();
+    void update();
 
     std::vector<Circle>& get_circles();
 
