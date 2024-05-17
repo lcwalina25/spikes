@@ -16,24 +16,20 @@ void Map::Draw() {
 
     DrawRectangle(borderThickness, borderThickness, screenWidth - 2 * borderThickness, screenHeight - 2 * borderThickness, LIGHTGRAY);
 
-    float initialX = spike.getX();  
-    float initialY = spike.getY();
-    for (int i = 0; i < 10; i++) {
-        float newX = initialX + i * 80;
-        spike.setX(newX);
-        spike.DrawRotated(0);
-    }
-    spike.setY(80);
-    for (int i = 0; i < 10; i++) {
-        float newX = initialX + i * 80;
-        spike.setX(newX);
-        spike.DrawRotated(180);
+    GenerateConstSpikes();
+
+    for(Spike constSpike : constSpikes){
+        if(constSpike.getY() == 80){
+            constSpike.DrawRotated(180);
+        }
+        else if(constSpike.getY() == 820){
+            constSpike.DrawRotated(0);
+        }
     }
 
     BirdState bstate = bird.getState();
 
-    GenerateSpikes();
-
+    GenerateActiveSpikes();
 
     for(Spike activeSpike: activeSpikes){
         if(bstate == BouncedLeft){
@@ -45,14 +41,11 @@ void Map::Draw() {
             // std::cout <<spik.getX()<< " -R- " << spik.getY() << std::endl;
         }
     }
-    
-    spike.setX(initialX);
-    spike.setY(initialY);
 
     DrawCircle(450, 450, 150, GRAY);
     int number = bird.getBounceCounter(); 
 
-    DrawCenteredText(number, 450, 465, LIGHTGRAY); // font size = 250, jesli >= 100 to fontSize = 180 
+    DrawCenteredText(number, 450, 465, LIGHTGRAY);
 }
 
 void Map::DrawCenteredText(int number, int centerX, int centerY, Color color) {
