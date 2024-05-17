@@ -9,7 +9,7 @@ int main(void)
 
     const int screenWidth = 900;
     const int screenHeight = 900;
-    Bird bird(100, 100, 100, -20 ,0, screenWidth, screenWidth, 50);
+    Bird bird(450, 400, 100, -12 ,0, screenWidth, screenWidth, 50);
     Map map(screenWidth, screenHeight, bird);
     Game game(screenWidth, screenHeight, "Game", LIGHTGRAY, map);
 
