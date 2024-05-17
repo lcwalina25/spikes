@@ -2,8 +2,8 @@
 #include <iostream>
 #include <raylib.h>
 
-ParamBird::ParamBird(float x,  float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width)
-    : x(x), y(y), mas(mas), vel_x(vel_x), vel_y(vel_y), screen_height(screen_height), screen_width(screen_width)
+ParamBird::ParamBird(float x,  float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width, float size)
+    : x(x), y(y), mas(mas), vel_x(vel_x), vel_y(vel_y), screen_height(screen_height), screen_width(screen_width), size(size)
 {}
 
 void ParamBird::new_position(float delta_time)
@@ -17,7 +17,7 @@ void ParamBird::new_position(float delta_time)
 
     if(IsKeyPressed(KEY_SPACE)){jump();}
     
-    if(x <= 55 | x >= screen_width - 70){
+    if(x <= size | x >= screen_width - size){
         vel_x = vel_x * (-1);
         bounceCounter ++;
         genspikes = true;
@@ -31,7 +31,7 @@ void ParamBird::new_position(float delta_time)
 
     int margin = 50;   // spikes
 
-    if(y <= 50 | y >= screen_height - 151){std::cout<<"Fail"<<std::endl;}
+    if(y <= size | y >= screen_height - size){std::cout<<"Fail"<<std::endl;}
     
 
 }
@@ -65,4 +65,27 @@ bool ParamBird::detectChangeState(){
     else{
         return false;
     }
+}
+
+std::vector<Vector2> ParamBird::getBirdVectors(){
+    Vector2 coordinates = get_bird_coordinates();
+    float x = coordinates.x;
+    float y = coordinates.y;
+    std::vector<Vector2> birdVectors;
+    Vector2 point1 = {x + size/2, y - size/2};
+    Vector2 point2 = {x - size/2, y - size/2};
+    Vector2 point3 = {x - size/2, y + size/2};
+    Vector2 point4 = {x + size/2, y + size/2};
+
+    Vector2 vector12 = {point2.x - point1.x, point2.y - point1.y};
+    Vector2 vector23 = {point3.x - point2.x, point3.y - point2.y};
+    Vector2 vector34 = {point4.x - point3.x, point4.y - point3.y};
+    Vector2 vector41 = {point1.x - point4.x, point1.y - point4.y};
+
+    birdVectors.push_back(vector12);
+    birdVectors.push_back(vector23);
+    birdVectors.push_back(vector34);
+    birdVectors.push_back(vector41);
+
+    return birdVectors;
 }
