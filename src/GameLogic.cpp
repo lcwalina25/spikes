@@ -2,10 +2,10 @@
 #include <set>
 
 
-GameLogic::GameLogic() {}
+GameLogic::GameLogic(Bird& bird): bird(bird) {}
 
 
-std::vector<int> GameLogic::generateNumbers(Bird& bird){
+std::vector<int> GameLogic::generateNumbers(){
     std::set<int> uniqueNumbers;
     int number;
     int num;
@@ -30,11 +30,11 @@ std::vector<int> GameLogic::generateNumbers(Bird& bird){
 }
 
 
-void GameLogic::GenerateSpikes(Bird& bird){
+void GameLogic::GenerateSpikes(){
     if(bird.detectChangeState() && bird.genspikes){
         numbers.clear();
-        spikes.clear();
-        std::vector<int> numbers = generateNumbers(bird);
+        activeSpikes.clear();
+        std::vector<int> numbers = generateNumbers();
         BirdState bstate = bird.getState();
 
         for(int number : numbers){
@@ -47,9 +47,13 @@ void GameLogic::GenerateSpikes(Bird& bird){
                 spike.setX(80);
             }
 
-            spikes.push_back(spike);
+            activeSpikes.push_back(spike);
         }
 
         bird.genspikes = false;
     }
+}
+
+void GameLogic::CheckCollision(){
+    
 }
