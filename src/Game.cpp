@@ -29,6 +29,7 @@ void Game::Tick(Bird& bird)
 	map.Draw();
 	bird.draw_bird();
 	map.CheckActiveCollision();
+	map.CheckConstCollision();
 	EndDrawing();
 }
 

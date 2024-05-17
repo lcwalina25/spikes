@@ -8,6 +8,7 @@ class GameLogic{
         Spike spike;
         std::vector<int> numbers;
         std::vector<Spike> activeSpikes;
+        std::vector<Spike> constSpikes;
         Bird& bird;
 
     public:
@@ -15,4 +16,5 @@ class GameLogic{
         std::vector<int> generateNumbers();
         void GenerateSpikes();
         void CheckActiveCollision();
+        void CheckConstCollision();
 };
