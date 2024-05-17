@@ -58,14 +58,15 @@ void GameLogic::GenerateSpikes(){
 void GameLogic::CheckActiveCollision(){
     for(Spike spike : activeSpikes)
     {
-        std::vector<Vector2> spikeVertices =  spike.GenerateVertices(0);
-        for(int i = 0; i < spikeVertices.size(); i++){
+        std::vector<Vector2> spikeVertices =  spike.GenerateVertices(90);
+        for(int i = 0; i < spikeVertices.size() - 1; i++){ // -1 to avoid out-of-bounds
             Vector2 spikeSegmentStart = spikeVertices[i];
-            Vector2 spikeSegmentEnd = spikeVertices[(i+1)%spikeVertices.size()]; // wrap around to create a segment with the first vertex
+            Vector2 spikeSegmentEnd = spikeVertices[i+1]; // safe because of the -1 above
+
             std::vector<Vector2> birdVertices = bird.getBirdVertices();
-            for(int j = 0; j < birdVertices.size(); j++){
+            for(int j = 0; j < birdVertices.size() - 1; j++){ // -1 to avoid out-of-bounds
                 Vector2 birdSegmentStart = birdVertices[j];
-                Vector2 birdSegmentEnd = birdVertices[(j+1)%birdVertices.size()]; // wrap around to create a segment with the first vertex
+                Vector2 birdSegmentEnd = birdVertices[j+1]; // safe because of the -1 above
 
                 if(CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)){
                     std::cout << "Collision detected" << std::endl;
