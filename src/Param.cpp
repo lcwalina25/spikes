@@ -16,7 +16,7 @@ void ParamBird::new_position(float delta_time)
 
 
     if(IsKeyPressed(KEY_SPACE)){jump();}
-    
+
     if(x <= size | x >= screen_width - size){
         vel_x = vel_x * (-1);
         bounceCounter ++;
@@ -32,7 +32,7 @@ void ParamBird::new_position(float delta_time)
     int margin = 50;   // spikes
 
     if(y <= size | y >= screen_height - size){std::cout<<"Fail"<<std::endl;}
-    
+
 
 }
 
@@ -67,25 +67,29 @@ bool ParamBird::detectChangeState(){
     }
 }
 
-std::vector<Vector2> ParamBird::getBirdVectors(){
+std::vector<Vector2> ParamBird::getBirdVertices(){
     Vector2 coordinates = get_bird_coordinates();
     float x = coordinates.x;
     float y = coordinates.y;
-    std::vector<Vector2> birdVectors;
+    std::vector<Vector2> birdVertices;
     Vector2 point1 = {x + size/2, y - size/2};
     Vector2 point2 = {x - size/2, y - size/2};
     Vector2 point3 = {x - size/2, y + size/2};
     Vector2 point4 = {x + size/2, y + size/2};
+    birdVertices.push_back(point1);
+    birdVertices.push_back(point2);
+    birdVertices.push_back(point3);
+    birdVertices.push_back(point4);
+    return birdVertices;
+    // Vector2 vector12 = {point2.x - point1.x, point2.y - point1.y};
+    // Vector2 vector23 = {point3.x - point2.x, point3.y - point2.y};
+    // Vector2 vector34 = {point4.x - point3.x, point4.y - point3.y};
+    // Vector2 vector41 = {point1.x - point4.x, point1.y - point4.y};
 
-    Vector2 vector12 = {point2.x - point1.x, point2.y - point1.y};
-    Vector2 vector23 = {point3.x - point2.x, point3.y - point2.y};
-    Vector2 vector34 = {point4.x - point3.x, point4.y - point3.y};
-    Vector2 vector41 = {point1.x - point4.x, point1.y - point4.y};
+    // birdVectors.push_back(vector12);
+    // birdVectors.push_back(vector23);
+    // birdVectors.push_back(vector34);
+    // birdVectors.push_back(vector41);
 
-    birdVectors.push_back(vector12);
-    birdVectors.push_back(vector23);
-    birdVectors.push_back(vector34);
-    birdVectors.push_back(vector41);
-
-    return birdVectors;
+    // return birdVectors;
 }

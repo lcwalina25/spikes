@@ -31,7 +31,7 @@ public:
     float vel_x; // Ball velocity in x direction
 
     ParamBird(float  x, float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width, float size);
-    
+
     void SetState(const BirdState& newState);
     BirdState getState()const;
     int getBounceCounter() const;
@@ -43,5 +43,5 @@ public:
     void jump();
 
     Vector2 get_bird_coordinates();
-    std::vector<Vector2> getBirdVectors();
+    std::vector<Vector2> getBirdVertices();
 };
