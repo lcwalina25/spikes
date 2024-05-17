@@ -22,6 +22,10 @@ void Spike::setY(const float& newY){
     y = newY;
 }
 
+float Spike::getSize()const{
+    return size;
+}
+
 Vector2 Spike::Rotatepoint(Vector2 v1, Vector2 v2, float angle){
     float s = sin(angle * DEG2RAD);
     float c = cos(angle * DEG2RAD);

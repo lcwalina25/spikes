@@ -19,4 +19,5 @@ class Spike{
         void GenerateSpikes();
         std::vector<Vector2> GenerateVertices(const float& angle);
         std::vector<Vector2> getSpikeVectors(const float& angle);
+        float getSize()const;
 };
