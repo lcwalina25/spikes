@@ -15,7 +15,7 @@ protected:
 
     float mas; // Ball mass
     float vel_y; // Ball velocity in y direction
-    const float gravity = 9.81/2; // Gravitational acceleration
+    const float gravity = 4; // Gravitational acceleration
     Vector2 coordinates;
     BirdState currentState = Start;
     int bounceCounter=0;

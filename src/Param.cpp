@@ -31,7 +31,7 @@ void ParamBird::new_position(float delta_time)
 
     int margin = 50;   // spikes
 
-    if(y <= size | y >= screen_height - size){std::cout<<"Fail"<<std::endl;}
+    if(y <= 0 | y >= screen_height){std::cout<<"Fail"<<std::endl;}
 
 
 }
@@ -81,15 +81,4 @@ std::vector<Vector2> ParamBird::getBirdVertices(){
     birdVertices.push_back(point3);
     birdVertices.push_back(point4);
     return birdVertices;
-    // Vector2 vector12 = {point2.x - point1.x, point2.y - point1.y};
-    // Vector2 vector23 = {point3.x - point2.x, point3.y - point2.y};
-    // Vector2 vector34 = {point4.x - point3.x, point4.y - point3.y};
-    // Vector2 vector41 = {point1.x - point4.x, point1.y - point4.y};
-
-    // birdVectors.push_back(vector12);
-    // birdVectors.push_back(vector23);
-    // birdVectors.push_back(vector34);
-    // birdVectors.push_back(vector41);
-
-    // return birdVectors;
 }
