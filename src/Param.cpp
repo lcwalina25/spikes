@@ -14,25 +14,27 @@ void ParamBird::new_position(float delta_time)
     y -= vel_y * delta_time;
     x -= vel_x * delta_time;
 
-
-    if(IsKeyPressed(KEY_SPACE)){jump();}
+    if(IsKeyPressed(KEY_SPACE) && currentState != CollidedSpike){jump();}
 
     if(x <= size | x >= screen_width - size){
         vel_x = vel_x * (-1);
+        if(currentState != CollidedSpike){
         bounceCounter ++;
         genspikes = true;
+
         if(vel_x < 0){
             SetState(BouncedLeft);
         }
         else{
             SetState(BouncedRight);
         }
+        }
         } // Changing direction
 
     int margin = 50;   // spikes
 
-    if(y <= 0 | y >= screen_height){std::cout<<"Fail"<<std::endl;}
-
+    if(y <= size | y >= screen_height - size){vel_y = vel_y * (-1);}
+    
 
 }
 

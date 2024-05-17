@@ -74,28 +74,30 @@ void GameLogic::GenerateActiveSpikes(){
 }
 
 void GameLogic::CheckActiveCollision() {
-    // Determine the angle based on the bird's state
-    int spikeAngle = (bird.getState() == BirdState::BouncedRight) ? 90 : 270;
+    if(bird.getState() != CollidedSpike){
+        // Determine the angle based on the bird's state
+        int spikeAngle = (bird.getState() == BirdState::BouncedRight) ? 90 : 270;
 
-    for (Spike spike : activeSpikes) {
-        // Generate vertices with the determined angle
-        std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
-        size_t spikeVerticesSize = spikeVertices.size();
+        for (Spike spike : activeSpikes) {
+            // Generate vertices with the determined angle
+            std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
+            size_t spikeVerticesSize = spikeVertices.size();
 
-        for (size_t i = 0; i < spikeVerticesSize - 1; ++i) {
-            const Vector2& spikeSegmentStart = spikeVertices[i];
-            const Vector2& spikeSegmentEnd = spikeVertices[i + 1];
+            for (size_t i = 0; i < spikeVerticesSize - 1; ++i) {
+                const Vector2& spikeSegmentStart = spikeVertices[i];
+                const Vector2& spikeSegmentEnd = spikeVertices[i + 1];
 
-            const std::vector<Vector2>& birdVertices = bird.getBirdVertices();
-            size_t birdVerticesSize = birdVertices.size();
+                const std::vector<Vector2>& birdVertices = bird.getBirdVertices();
+                size_t birdVerticesSize = birdVertices.size();
 
-            for (size_t j = 0; j < birdVerticesSize - 1; ++j) {
-                const Vector2& birdSegmentStart = birdVertices[j];
-                const Vector2& birdSegmentEnd = birdVertices[j + 1];
+                for (size_t j = 0; j < birdVerticesSize - 1; ++j) {
+                    const Vector2& birdSegmentStart = birdVertices[j];
+                    const Vector2& birdSegmentEnd = birdVertices[j + 1];
 
-                if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
-                    std::cout << "Collision detected - ACTIVE" << std::endl;
-                    // Collision detected
+                    if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
+                        std::cout << "Collision detected - ACTIVE" << std::endl;
+                        bird.SetState(CollidedSpike);
+                    }
                 }
             }
         }
@@ -103,33 +105,35 @@ void GameLogic::CheckActiveCollision() {
 }
 
 void GameLogic::CheckConstCollision() {
-    for (Spike spike : constSpikes) {
-        // Determine the angle based on the y position of the spike
-        int spikeAngle = 0;
-        if (spike.getY() == 80) {
-            spikeAngle = 180;
-        } else if (spike.getY() == 820) {
-            spikeAngle = 0;
-        }
+    if(bird.getState() != CollidedSpike){
+        for (Spike spike : constSpikes) {
+            // Determine the angle based on the y position of the spike
+            int spikeAngle = 0;
+            if (spike.getY() == 80) {
+                spikeAngle = 180;
+            } else if (spike.getY() == 820) {
+                spikeAngle = 0;
+            }
 
-        // Generate vertices with the determined angle
-        std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
-        size_t spikeVerticesSize = spikeVertices.size();
+            // Generate vertices with the determined angle
+            std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
+            size_t spikeVerticesSize = spikeVertices.size();
 
-        for (size_t i = 0; i < spikeVerticesSize - 1; ++i) {
-            const Vector2& spikeSegmentStart = spikeVertices[i];
-            const Vector2& spikeSegmentEnd = spikeVertices[i + 1];
+            for (size_t i = 0; i < spikeVerticesSize - 1; ++i) {
+                const Vector2& spikeSegmentStart = spikeVertices[i];
+                const Vector2& spikeSegmentEnd = spikeVertices[i + 1];
 
-            const std::vector<Vector2>& birdVertices = bird.getBirdVertices();
-            size_t birdVerticesSize = birdVertices.size();
+                const std::vector<Vector2>& birdVertices = bird.getBirdVertices();
+                size_t birdVerticesSize = birdVertices.size();
 
-            for (size_t j = 0; j < birdVerticesSize - 1; ++j) {
-                const Vector2& birdSegmentStart = birdVertices[j];
-                const Vector2& birdSegmentEnd = birdVertices[j + 1];
+                for (size_t j = 0; j < birdVerticesSize - 1; ++j) {
+                    const Vector2& birdSegmentStart = birdVertices[j];
+                    const Vector2& birdSegmentEnd = birdVertices[j + 1];
 
-                if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
-                    std::cout << "Collision detected - CONST" << std::endl;
-                    // Collision detected
+                    if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
+                        std::cout << "Collision detected - CONST" << std::endl;
+                        bird.SetState(CollidedSpike);
+                    }
                 }
             }
         }
