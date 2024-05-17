@@ -38,7 +38,7 @@ void ParamBird::new_position(float delta_time)
 
 }
 
-void ParamBird::jump() {vel_y = 40;}
+void ParamBird::jump() {vel_y = 28;}
 
 Vector2 ParamBird::get_bird_coordinates()
 {

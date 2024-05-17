@@ -10,7 +10,7 @@ int main(void)
     std::srand(std::time(0));
     const int screenWidth = 900;
     const int screenHeight = 900;
-    Bird bird(450, 400, 100, -12 ,0, screenWidth, screenWidth, 50);
+    Bird bird(450, 400, 100, -12 ,0, screenWidth, screenWidth, 40);
     Map map(screenWidth, screenHeight, bird);
     Game game(screenWidth, screenHeight, "Game", LIGHTGRAY, map);
 
