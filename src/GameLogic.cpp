@@ -1,5 +1,6 @@
 #include "../include/GameLogic.h"
 #include <set>
+#include <iostream>
 
 
 GameLogic::GameLogic(Bird& bird): bird(bird) {}
@@ -54,6 +55,23 @@ void GameLogic::GenerateSpikes(){
     }
 }
 
-void GameLogic::CheckCollision(){
-    
+void GameLogic::CheckActiveCollision(){
+    for(Spike spike : activeSpikes)
+    {
+        std::vector<Vector2> spikeVertices =  spike.GenerateVertices(0);
+        for(int i = 0; i < spikeVertices.size(); i++){
+            Vector2 spikeSegmentStart = spikeVertices[i];
+            Vector2 spikeSegmentEnd = spikeVertices[(i+1)%spikeVertices.size()]; // wrap around to create a segment with the first vertex
+            std::vector<Vector2> birdVertices = bird.getBirdVertices();
+            for(int j = 0; j < birdVertices.size(); j++){
+                Vector2 birdSegmentStart = birdVertices[j];
+                Vector2 birdSegmentEnd = birdVertices[(j+1)%birdVertices.size()]; // wrap around to create a segment with the first vertex
+
+                if(CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)){
+                    std::cout << "Collision detected" << std::endl;
+                    // Collision detected
+                }
+            }
+        }
+    }
 }

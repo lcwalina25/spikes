@@ -14,5 +14,5 @@ class GameLogic{
         GameLogic(Bird& bird);
         std::vector<int> generateNumbers();
         void GenerateSpikes();
-        void CheckCollision();
+        void CheckActiveCollision();
 };
