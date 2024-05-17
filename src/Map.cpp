@@ -40,16 +40,15 @@ void Map::Draw() {
     for(Spike spik: spikes){
         if(bstate == BouncedLeft){
             spik.DrawRotated(270);
-            std::cout <<spik.getX()<< " -L- " << spik.getY() << std::endl;
+            // std::cout <<spik.getX()<< " -L- " << spik.getY() << std::endl;
         }
         else if(bstate == BouncedRight){
             spik.DrawRotated(90);
-            std::cout <<spik.getX()<< " -R- " << spik.getY() << std::endl;
+            // std::cout <<spik.getX()<< " -R- " << spik.getY() << std::endl;
         }
     }
     spike.setX(initialX);
     spike.setY(initialY);
-    std::cout << "koniec\n";
 
     DrawCircle(450, 450, 150, GRAY);
     int number = bird.getBounceCounter(); 
