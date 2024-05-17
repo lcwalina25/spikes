@@ -9,6 +9,7 @@ class Map: public GameLogic{
         int screenWidth;
         int screenHeight;
         Bird& bird;
+        std::vector<Spike> constSpikes;
     public:
         Map(int screenWidth, int screenHeight, Bird& bird);
         void Update();

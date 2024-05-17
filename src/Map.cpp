@@ -3,7 +3,7 @@
 #include <string>
 #include <iostream>
 
-Map::Map(int width, int height, Bird& bird):bird(bird), screenWidth(width), screenHeight(height), GameLogic(){}
+Map::Map(int width, int height, Bird& bird):bird(bird), screenWidth(width), screenHeight(height), GameLogic(bird){}
 
 void Map::Update(){
 
@@ -29,24 +29,23 @@ void Map::Draw() {
         spike.setX(newX);
         spike.DrawRotated(180);
     }
-    
-    
 
     BirdState bstate = bird.getState();
 
-    GenerateSpikes(bird);
+    GenerateSpikes();
 
 
-    for(Spike spik: spikes){
+    for(Spike activeSpike: activeSpikes){
         if(bstate == BouncedLeft){
-            spik.DrawRotated(270);
+            activeSpike.DrawRotated(270);
             // std::cout <<spik.getX()<< " -L- " << spik.getY() << std::endl;
         }
         else if(bstate == BouncedRight){
-            spik.DrawRotated(90);
+            activeSpike.DrawRotated(90);
             // std::cout <<spik.getX()<< " -R- " << spik.getY() << std::endl;
         }
     }
+    
     spike.setX(initialX);
     spike.setY(initialY);
 
