@@ -34,17 +34,17 @@ void GameLogic::GenerateConstSpikes(){
     constSpikes.clear();
     for (int i = 0; i < 20; i++) {
         if(i < 10){
-            spike.setY(80);
-            spike.setX(90 + i * spike.getSize()*2);
+            spike.setY(40 + spikeSize);
+            spike.setX(40 + 10 + spikeSize + i * spikeSize*2);
         }
         else{
-            spike.setY(820);
-            spike.setX(90 + (i-10) * spike.getSize()*2);
+            spike.setY(900 - 40 - spikeSize);
+            spike.setX(40 + 10 + spikeSize + (i-10) * spikeSize*2);
         }
         constSpikes.push_back(spike);
     }
-    spike.setX(90);
-    spike.setY(820);
+    spike.setX(40 + 10 + spikeSize);
+    spike.setY(900 - 40 - spikeSize);
 }
 
 void GameLogic::GenerateActiveSpikes(){
@@ -53,23 +53,23 @@ void GameLogic::GenerateActiveSpikes(){
         activeSpikes.clear();
         std::vector<int> numbers = generateNumbers();
         BirdState bstate = bird.getState();
-
+        float spikeSize = spike.getSize();
         for(int number : numbers){
-            spike.setY(90 + number * 80);
+            spike.setY(90 + number * spikeSize*2);
 
             if(bstate == BouncedLeft){
-                spike.setX(820);
+                spike.setX(860 - spikeSize);
             }
             else if(bstate == BouncedRight){
-                spike.setX(80);
+                spike.setX(40 + spikeSize);
             }
 
             activeSpikes.push_back(spike);
         }
 
         bird.genspikes = false;
-        spike.setX(90);
-        spike.setY(820);
+        spike.setX(40 + 10 + spikeSize);
+        spike.setY(900 - 40 - spikeSize);
     }
 }
 
@@ -77,64 +77,45 @@ void GameLogic::CheckActiveCollision() {
     if(bird.getState() != CollidedSpike){
         // Determine the angle based on the bird's state
         int spikeAngle = (bird.getState() == BirdState::BouncedRight) ? 90 : 270;
+        for (Spike activeSpike : activeSpikes) {
+            CheckCollision(spikeAngle, activeSpike);
 
-        for (Spike spike : activeSpikes) {
-            // Generate vertices with the determined angle
-            std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
-            size_t spikeVerticesSize = spikeVertices.size();
-
-            for (size_t i = 0; i < spikeVerticesSize - 1; ++i) {
-                const Vector2& spikeSegmentStart = spikeVertices[i];
-                const Vector2& spikeSegmentEnd = spikeVertices[i + 1];
-
-                const std::vector<Vector2>& birdVertices = bird.getBirdVertices();
-                size_t birdVerticesSize = birdVertices.size();
-
-                for (size_t j = 0; j < birdVerticesSize - 1; ++j) {
-                    const Vector2& birdSegmentStart = birdVertices[j];
-                    const Vector2& birdSegmentEnd = birdVertices[j + 1];
-
-                    if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
-                        std::cout << "Collision detected - ACTIVE" << std::endl;
-                        bird.SetState(CollidedSpike);
-                    }
-                }
-            }
         }
     }
 }
 
+
+
 void GameLogic::CheckConstCollision() {
     if(bird.getState() != CollidedSpike){
-        for (Spike spike : constSpikes) {
+        for (Spike constSpike : constSpikes) {
             // Determine the angle based on the y position of the spike
-            int spikeAngle = 0;
-            if (spike.getY() == 80) {
-                spikeAngle = 180;
-            } else if (spike.getY() == 820) {
-                spikeAngle = 0;
-            }
+            int spikeAngle = (constSpike.getY() == 80) ? 180 : 0;
+            CheckCollision(spikeAngle, constSpike);
+        }
+    }
+}
 
-            // Generate vertices with the determined angle
-            std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
-            size_t spikeVerticesSize = spikeVertices.size();
 
-            for (size_t i = 0; i < spikeVerticesSize - 1; ++i) {
-                const Vector2& spikeSegmentStart = spikeVertices[i];
-                const Vector2& spikeSegmentEnd = spikeVertices[i + 1];
 
-                const std::vector<Vector2>& birdVertices = bird.getBirdVertices();
-                size_t birdVerticesSize = birdVertices.size();
+void GameLogic::CheckCollision(const int spikeAngle, Spike spike){
+    std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
+    size_t spikeVerticesSize = spikeVertices.size();
 
-                for (size_t j = 0; j < birdVerticesSize - 1; ++j) {
-                    const Vector2& birdSegmentStart = birdVertices[j];
-                    const Vector2& birdSegmentEnd = birdVertices[j + 1];
+    for (size_t i = 0; i < spikeVerticesSize - 1; ++i) {
+        const Vector2& spikeSegmentStart = spikeVertices[i];
+        const Vector2& spikeSegmentEnd = spikeVertices[i + 1];
 
-                    if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
-                        std::cout << "Collision detected - CONST" << std::endl;
-                        bird.SetState(CollidedSpike);
-                    }
-                }
+        const std::vector<Vector2>& birdVertices = bird.getBirdVertices();
+        size_t birdVerticesSize = birdVertices.size();
+
+        for (size_t j = 0; j < birdVerticesSize - 1; ++j) {
+            const Vector2& birdSegmentStart = birdVertices[j];
+            const Vector2& birdSegmentEnd = birdVertices[j + 1];
+
+            if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
+                std::cout << "Collision detected" << std::endl;
+                bird.SetState(CollidedSpike);
             }
         }
     }

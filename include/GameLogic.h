@@ -10,7 +10,7 @@ class GameLogic{
         std::vector<Spike> activeSpikes;
         std::vector<Spike> constSpikes;
         Bird& bird;
-
+        float spikeSize = spike.getSize();
     public:
         GameLogic(Bird& bird);
         std::vector<int> generateNumbers();
@@ -19,4 +19,5 @@ class GameLogic{
 
         void CheckActiveCollision();
         void CheckConstCollision();
+        void CheckCollision(const int spikeAngle, Spike spike);
 };
