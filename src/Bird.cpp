@@ -22,28 +22,28 @@ void Bird::update_circles()
 
         Vector2 center = get_bird_coordinates();
 
-        animated_circles.push_back(Circle(center, 30, GREEN));
+        animated_circles.push_back(Circle(center, size/2, GREEN));
     }
 
-    for (auto& circle : animated_circles){circle.update_parameters();} 
+    for (auto& circle : animated_circles){circle.update_parameters();}
 }
 
 Bird::Bird(float  x, float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width, float size)
     :ParamBird(x, y, mas, vel_x, vel_y, screen_height, screen_width, size)
     {
         Vector2 center = {x, y};
-        
-        animated_circles.push_back(Circle(center, 30, GREEN));
+
+        animated_circles.push_back(Circle(center, size/2, GREEN));
     }
 
 std::vector<Circle>& Bird::get_circles()
 {
-    return animated_circles; 
+    return animated_circles;
 }
 
 void Bird::draw_bird()
 {
-    Vector2 coordinates = get_bird_coordinates();  
+    Vector2 coordinates = get_bird_coordinates();
 	std::vector<Circle> circles = get_circles();
 
 	Vector2 center;

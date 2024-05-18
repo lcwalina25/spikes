@@ -16,7 +16,7 @@ void ParamBird::new_position(float delta_time)
 
     if(IsKeyPressed(KEY_SPACE) && currentState != CollidedSpike){jump();}
 
-    if(x <= size | x >= screen_width - size){
+    if(x <= 40 + size/2 | x >= screen_width - 40 - size/2){
         vel_x = vel_x * (-1);
         if(currentState != CollidedSpike){
         bounceCounter ++;
@@ -34,7 +34,7 @@ void ParamBird::new_position(float delta_time)
     int margin = 50;   // spikes
 
     if(y <= size | y >= screen_height - size){vel_y = vel_y * (-1);}
-    
+
 
 }
 
