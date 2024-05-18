@@ -12,7 +12,7 @@ class Bird: public ParamBird
 
     void update_circles();
 
-    Bird(float  x, float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width);
+    Bird(float  x, float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width, float size);
 
     void draw_bird();
     void update();

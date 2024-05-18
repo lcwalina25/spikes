@@ -7,11 +7,17 @@ class GameLogic{
     protected:
         Spike spike;
         std::vector<int> numbers;
-        std::vector<Spike> spikes;
-
+        std::vector<Spike> activeSpikes;
+        std::vector<Spike> constSpikes;
+        Bird& bird;
+        float spikeSize = spike.getSize();
     public:
-        GameLogic();
-        std::vector<int> generateNumbers(Bird& bird);
-        void GenerateSpikes(Bird& bird);
+        GameLogic(Bird& bird);
+        std::vector<int> generateNumbers();
+        void GenerateActiveSpikes();
+        void GenerateConstSpikes();
 
+        void CheckActiveCollision();
+        void CheckConstCollision();
+        void CheckCollision(const int spikeAngle, Spike spike);
 };

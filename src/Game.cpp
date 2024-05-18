@@ -28,6 +28,8 @@ void Game::Tick(Bird& bird)
 	Update(bird);
 	map.Draw();
 	bird.draw_bird();
+	map.CheckActiveCollision();
+	map.CheckConstCollision();
 	EndDrawing();
 }
 
@@ -35,7 +37,7 @@ void Game::Update(Bird& bird)
 {
 	bird.new_position(0.1);
 	bird.update_circles();
-	map.Update();
+	// map.Update();
 }
 
 
