@@ -2,8 +2,8 @@
 #include <iostream>
 #include <raylib.h>
 
-ParamBird::ParamBird(float x,  float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width)
-    : x(x), y(y), mas(mas), vel_x(vel_x), vel_y(vel_y), screen_height(screen_height), screen_width(screen_width)
+ParamBird::ParamBird(float x,  float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width, float size)
+    : x(x), y(y), mas(mas), vel_x(vel_x), vel_y(vel_y), screen_height(screen_height), screen_width(screen_width), size(size)
 {}
 
 void ParamBird::new_position(float delta_time)
@@ -14,19 +14,31 @@ void ParamBird::new_position(float delta_time)
     y -= vel_y * delta_time;
     x -= vel_x * delta_time;
 
+    if(IsKeyPressed(KEY_SPACE) && currentState != CollidedSpike){jump();}
 
-    if(IsKeyPressed(KEY_SPACE)){jump();}
-    
-    if(x <= 0 | x >= screen_width - 100){vel_x = vel_x * (-1);} // Changing direction
+    if(x <= 40 + size/2 | x >= screen_width - 40 - size/2){
+        vel_x = vel_x * (-1);
+        if(currentState != CollidedSpike){
+        bounceCounter ++;
+        genspikes = true;
+
+        if(vel_x < 0){
+            SetState(BouncedLeft);
+        }
+        else{
+            SetState(BouncedRight);
+        }
+        }
+        } // Changing direction
 
     int margin = 50;   // spikes
 
-    if(y <= 50 | y >= screen_height - 151){std::cout<<"Fail"<<std::endl;}
-    
+    if(y <= size | y >= screen_height - size){vel_y = vel_y * (-1);}
+
 
 }
 
-void ParamBird::jump() {vel_y = 63;}
+void ParamBird::jump() {vel_y = 28;}
 
 Vector2 ParamBird::get_bird_coordinates()
 {
@@ -35,4 +47,40 @@ Vector2 ParamBird::get_bird_coordinates()
     return coordinates;
 }
 
+BirdState ParamBird::getState()const{
+    return currentState;
+}
 
+void ParamBird::SetState(const BirdState& newState){
+    previousState = currentState;
+    currentState = newState;
+}
+
+int ParamBird::getBounceCounter() const{
+    return bounceCounter;
+}
+
+bool ParamBird::detectChangeState(){
+    if(previousState != currentState){
+        return true;
+    }
+    else{
+        return false;
+    }
+}
+
+std::vector<Vector2> ParamBird::getBirdVertices(){
+    Vector2 coordinates = {x, y};
+    float x = coordinates.x;
+    float y = coordinates.y;
+    std::vector<Vector2> birdVertices;
+    Vector2 point1 = {x + size/2, y - size/2};
+    Vector2 point2 = {x - size/2, y - size/2};
+    Vector2 point3 = {x - size/2, y + size/2};
+    Vector2 point4 = {x + size/2, y + size/2};
+    birdVertices.push_back(point1);
+    birdVertices.push_back(point2);
+    birdVertices.push_back(point3);
+    birdVertices.push_back(point4);
+    return birdVertices;
+}

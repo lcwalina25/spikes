@@ -1,0 +1,23 @@
+#pragma once
+#include "Spike.h"
+#include "Bird.h"
+#include <vector>
+
+class GameLogic{
+    protected:
+        Spike spike;
+        std::vector<int> numbers;
+        std::vector<Spike> activeSpikes;
+        std::vector<Spike> constSpikes;
+        Bird& bird;
+        float spikeSize = spike.getSize();
+    public:
+        GameLogic(Bird& bird);
+        std::vector<int> generateNumbers();
+        void GenerateActiveSpikes();
+        void GenerateConstSpikes();
+
+        void CheckActiveCollision();
+        void CheckConstCollision();
+        void CheckCollision(const int spikeAngle, Spike spike);
+};
