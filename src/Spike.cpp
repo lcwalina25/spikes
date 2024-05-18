@@ -58,7 +58,6 @@ std::vector<Vector2> Spike::GenerateVertices(const float& angle){
 }
 
 void Spike::DrawRotated(const float& angle){
-    float size = 40;
 
     std::vector<Vector2> vertices = GenerateVertices(angle);
 

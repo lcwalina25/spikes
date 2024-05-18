@@ -14,6 +14,7 @@ void Map::Draw() {
     int tileHeight = screenHeight / 10;
     int borderThickness = 40;
 
+
     DrawRectangle(borderThickness, borderThickness, screenWidth - 2 * borderThickness, screenHeight - 2 * borderThickness, LIGHTGRAY);
 
     GenerateConstSpikes();
@@ -28,22 +29,19 @@ void Map::Draw() {
     }
 
     BirdState bstate = bird.getState();
-
     GenerateActiveSpikes();
 
     for(Spike activeSpike: activeSpikes){
         if(bstate == BouncedLeft){
             activeSpike.DrawRotated(270);
-            // std::cout <<spik.getX()<< " -L- " << spik.getY() << std::endl;
         }
         else if(bstate == BouncedRight){
             activeSpike.DrawRotated(90);
-            // std::cout <<spik.getX()<< " -R- " << spik.getY() << std::endl;
         }
     }
 
     DrawCircle(450, 450, 150, GRAY);
-    int number = bird.getBounceCounter(); 
+    int number = bird.getBounceCounter();
 
     DrawCenteredText(number, 450, 465, LIGHTGRAY);
 }
@@ -55,14 +53,14 @@ void Map::DrawCenteredText(int number, int centerX, int centerY, Color color) {
     if(number < 10){
         fontSize = 250;
     }
-    else if(number >= 10 and number <= 99){
+    else if(number >= 10 && number <= 99){
         fontSize = 210;
     }
     else{
         fontSize = 180;
     }
     int textWidth = MeasureText(text, fontSize);
-    int textHeight = fontSize;  
+    int textHeight = fontSize;
 
     int x = centerX - textWidth / 2;
     int y = centerY - textHeight / 2;
