@@ -99,25 +99,17 @@ void GameLogic::CheckConstCollision() {
 
 
 bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
+
     std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
     size_t spikeVerticesSize = spikeVertices.size();
-    Vector2 params = bird.get_bird_coordinates();
+    std::vector<std::pair<Vector2, Vector2>> laser_param = laser_parameters();
+    
+    Vector2 birdSegmentStart = laser_param[0].first;
+    Vector2 birdSegmentEnd = laser_param[0].second;
+
     for (size_t i = 0; i < spikeVerticesSize - 1; ++i) {
         const Vector2& spikeSegmentStart = spikeVertices[i];
         const Vector2& spikeSegmentEnd = spikeVertices[i + 1];
-
-        Vector2 birdSegmentStart = params;
-        Vector2 birdSegmentEnd;
-        if(bird.getState() == BouncedLeft)
-        {
-        std::cout<<"left";
-        birdSegmentEnd = {900,params.y};
-        }
-        else
-        {
-        std::cout<<"right";
-        birdSegmentEnd = {0,params.y};
-        }
 
         DrawLineV(birdSegmentStart, birdSegmentEnd, BLACK);
             if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
@@ -133,7 +125,6 @@ bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
 
 
 void GameLogic::DestroySpike() {
-    if(bird.getState() != CollidedSpike && IsKeyDown(KEY_ENTER)){
         // Determine the angle based on the bird's state
         int spikeAngle = (bird.getState() == BirdState::BouncedRight) ? 90 : 270;
         for (auto it = activeSpikes.begin(); it != activeSpikes.end(); ) {
@@ -147,9 +138,38 @@ void GameLogic::DestroySpike() {
             }
         }
 
-        }
+        
     }
 
+void GameLogic::CheckIfPowerUp()
+{
+    if(bird.getState() != CollidedSpike && IsKeyDown(KEY_ENTER)){
+        DestroySpike();
+    }
+}
+
+
+ std::vector<std::pair<Vector2, Vector2>> GameLogic::laser_parameters()
+ {  
+    std::vector<std::pair<Vector2, Vector2>> laser_params;
+
+    Vector2 params = bird.get_bird_coordinates();
+    Vector2 birdPositionPoint = params;
+        Vector2 EndLine;
+        if(bird.getState() == BouncedLeft)
+        {
+        std::cout<<"left";
+        EndLine = {900,params.y};
+        }
+        else
+        {
+        std::cout<<"right";
+        EndLine = {0,params.y};
+        }
+        laser_params.push_back(std::make_pair(birdPositionPoint, EndLine));
+
+    return  laser_params;
+ }
 
 
 
