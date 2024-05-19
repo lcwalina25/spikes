@@ -1,6 +1,6 @@
 #include "../include/menu.h"
 
-Menu::Menu(float screenWidth, float screenHeight) : screenWidth(screenWidth), screenHeight(screenHeight)
+Menu::Menu(float screenWidth, float screenHeight, Game& game) : screenWidth(screenWidth), screenHeight(screenHeight), game(game)
 {
     playButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Play", 40) / 2, 240.0f, static_cast<float>(MeasureText("Play", 40)), 40.0f };
     optionsButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Options", 40) / 2, 300.0f, static_cast<float>(MeasureText("Options", 40)), 40.0f };
@@ -20,8 +20,8 @@ void Menu::Update()
 
     if (CheckCollisionPointRec(mousePosition, playButton) && isMouseClicked) {
         selectedOption = PLAY;
-        std::cout << "Start the game" << std::endl;
-    }
+        game.Tick();
+        }
     else if (CheckCollisionPointRec(mousePosition, optionsButton) && isMouseClicked) {
         selectedOption = OPTIONS;
         std::cout << "Open options menu" << std::endl;

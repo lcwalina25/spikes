@@ -1,4 +1,5 @@
 #include "raylib.h"
+#include "Game.h"
 #include <iostream>
 
 enum MenuOption {
@@ -10,13 +11,14 @@ enum MenuOption {
 
 class Menu {
 public:
-    Menu(float screenWidth, float screenHeight);
+    Menu(float screenWidth, float screenHeight, Game& game);
     ~Menu();
     void Update();
     void Draw();
     MenuOption GetSelectedOption() const;
 
 private:
+    Game& game;
     int screenWidth;
     int screenHeight;
     Rectangle playButton;
