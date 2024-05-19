@@ -133,17 +133,20 @@ void GameLogic::DestroySpike() {
                 Color current_color = spike.getColor();
                 if(current_color.r != 0)
                 {
-                unsigned char r = current_color.r-1.5;
-                Color new_color = {r, r, r, 255};
-                spike.setColor(new_color);
+                    unsigned char r = current_color.r-1.5;
+                    Color new_color = {r, r, r, 255};
+                    spike.setColor(new_color);
                 }
-                if(bird.getState() == BouncedLeft)
+                if(current_x < 865 && current_x > 35)
                 {
-                spike.setX(current_x+1);
-                }
-                else
-                {
-                spike.setX(current_x-1);
+                    if(bird.getState() == BouncedLeft)
+                        {
+                            spike.setX(current_x+1);
+                        }
+                    else
+                        {
+                            spike.setX(current_x-1);
+                        }
                 }
             } 
         }
