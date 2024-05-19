@@ -98,7 +98,7 @@ void GameLogic::CheckConstCollision() {
 
 
 
-void GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
+bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
     std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
     size_t spikeVerticesSize = spikeVertices.size();
     Vector2 params = bird.get_bird_coordinates();
@@ -122,9 +122,11 @@ void GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
         DrawLineV(birdSegmentStart, birdSegmentEnd, BLACK);
             if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
                 std::cout << "Power Up" << std::endl;
-                //bird.SetState(CollidedSpike);
+                bird.SetStatePowerUp(DestroySpikes);
+                return true;
             }
         }
+        return false;
     }
 
 
@@ -134,12 +136,20 @@ void GameLogic::DestroySpike() {
     if(bird.getState() != CollidedSpike && IsKeyDown(KEY_ENTER)){
         // Determine the angle based on the bird's state
         int spikeAngle = (bird.getState() == BirdState::BouncedRight) ? 90 : 270;
-        for (Spike activeSpike : activeSpikes) {
-            CheckCollisionPowerUp(spikeAngle, activeSpike);
+        for (auto it = activeSpikes.begin(); it != activeSpikes.end(); ) {
+            if (CheckCollisionPowerUp(spikeAngle, *it)) 
+            {
+                it = activeSpikes.erase(it); 
+            } 
+            else
+            {
+                ++it; 
+            }
+        }
 
         }
     }
-}
+
 
 
 

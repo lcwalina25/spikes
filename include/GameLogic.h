@@ -21,5 +21,5 @@ class GameLogic{
         void CheckConstCollision();
         void CheckCollision(const int spikeAngle, Spike spike);
         void DestroySpike();
-        void CheckCollisionPowerUp(const int spikeAngle, Spike spike);
+        bool CheckCollisionPowerUp(const int spikeAngle, Spike spike);
 };
