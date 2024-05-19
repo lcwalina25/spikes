@@ -14,9 +14,12 @@ int main(void)
     Map map(screenWidth, screenHeight, bird);
     Game game(screenWidth, screenHeight, "Game", LIGHTGRAY, map);
 
-    while(!game.GameShouldClose())
+    while (!WindowShouldClose())
     {
         game.Tick(bird);
     }
+
+    CloseWindow();
+
     return 0;
 }
