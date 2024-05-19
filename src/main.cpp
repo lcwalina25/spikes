@@ -2,6 +2,7 @@
 #include "../include/Game.h"
 #include "../include/Param.h"
 #include "../include/Map.h"
+#include "../include/menu.h"
 #include <iostream>
 #include <ctime>
 
@@ -13,13 +14,18 @@ int main(void)
     Bird bird(450, 400, 100, -12 ,0, screenWidth, screenWidth, 40);
     Map map(screenWidth, screenHeight, bird);
     Game game(screenWidth, screenHeight, "Game", LIGHTGRAY, map);
+    Menu menu(screenWidth, screenHeight, game);
 
     while (!WindowShouldClose())
     {
-        game.Tick(bird);
+        menu.Update();
+        if (menu.GetSelectedOption() == QUIT) {
+            break;
+        menu.Draw();
     }
 
     CloseWindow();
 
     return 0;
+}
 }
