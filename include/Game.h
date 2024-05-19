@@ -1,16 +1,22 @@
 #pragma once
 #include <string>
+#include "raylib.h"
+#include "Map.h"
+#include "Bird.h"
+
 class Game
 {
 public:
-	Game(int width, int height, std::string title);
+	Game(int width, int height, std::string title, Color bgcolor, Map& gameMap);
 	Game(const Game& other) = delete;
 	Game& operator=(const Game& other) = delete;
 	~Game() noexcept;
 	bool GameShouldClose() const;
-	void Tick(int x, int y);
-    
+	void Tick(Bird& bird);
+
 private:
-	void Update();
-	void Draw(int x, int y);
+	void Update(Bird& bird);
+	void Draw(Bird& bird);
+	Color bgcolor;
+	Map& map;
 };

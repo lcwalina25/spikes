@@ -1,24 +1,22 @@
 #include "raylib.h"
-#include "../include/menu.h"
+#include "../include/Game.h"
+#include "../include/Param.h"
+#include "../include/Map.h"
+#include <iostream>
+#include <ctime>
 
 int main(void)
 {
-    const int screenWidth = 1000;
-    const int screenHeight = 1000;
-
-    InitWindow(screenWidth, screenHeight, "Menu Example");
-
-    Menu menu = Menu(screenWidth, screenHeight);
+    std::srand(std::time(0));
+    const int screenWidth = 900;
+    const int screenHeight = 900;
+    Bird bird(450, 400, 100, -12 ,0, screenWidth, screenWidth, 40);
+    Map map(screenWidth, screenHeight, bird);
+    Game game(screenWidth, screenHeight, "Game", LIGHTGRAY, map);
 
     while (!WindowShouldClose())
     {
-        menu.Update();
-
-        if (menu.GetSelectedOption() == QUIT) {
-            break;
-        }
-
-        menu.Draw();
+        game.Tick(bird);
     }
 
     CloseWindow();

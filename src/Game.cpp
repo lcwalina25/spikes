@@ -1,9 +1,10 @@
 #include "../include/Game.h"
+#include "../include/Map.h"
 #include <raylib.h>
 #include <assert.h>
 #include <iostream>
 
-Game::Game(int width, int height, std::string title)
+Game::Game(int width, int height, std::string title, Color bgcolor, Map& gameMap): bgcolor(bgcolor), map(gameMap)
 {
 	assert(!GetWindowHandle());	//If assertion triggers : Window is already opened
 	InitWindow(width, height, title.c_str());
@@ -21,20 +22,22 @@ bool Game::GameShouldClose() const
 	return WindowShouldClose();
 }
 
-void Game::Tick(int x, int y)
+void Game::Tick(Bird& bird)
 {
 	BeginDrawing();
-	Update();
-	Draw(x, y);
+	Update(bird);
+	map.Draw();
+	bird.draw_bird();
+	map.CheckActiveCollision();
+	map.CheckConstCollision();
 	EndDrawing();
 }
 
-void Game::Update()
+void Game::Update(Bird& bird)
 {
+	bird.new_position(0.1);
+	bird.update_circles();
+	// map.Update();
 }
 
-void Game::Draw(int x, int y)
-{
-    DrawRectangle(x, y, 100, 100, WHITE); 
-    ClearBackground(BLACK);
-}
+
