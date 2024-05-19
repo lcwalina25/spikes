@@ -22,8 +22,9 @@ bool Game::GameShouldClose() const
 	return WindowShouldClose();
 }
 
-void Game::Tick(Bird& bird)
+void Game::Tick()
 {
+	Bird bird = map.getBird();
 	BeginDrawing();
 	Update(bird);
 	map.Draw();
