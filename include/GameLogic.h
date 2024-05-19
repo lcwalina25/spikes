@@ -20,4 +20,6 @@ class GameLogic{
         void CheckActiveCollision();
         void CheckConstCollision();
         void CheckCollision(const int spikeAngle, Spike spike);
+        void DestroySpike();
+        void CheckCollisionPowerUp(const int spikeAngle, Spike spike);
 };
