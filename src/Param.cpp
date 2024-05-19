@@ -42,7 +42,6 @@ void ParamBird::jump() {vel_y = 28;}
 
 Vector2 ParamBird::get_bird_coordinates()
 {
-    new_position(0.1);
     coordinates = {x, y};
     return coordinates;
 }
