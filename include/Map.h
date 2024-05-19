@@ -12,6 +12,7 @@ class Map: public GameLogic{
     public:
         Map(int screenWidth, int screenHeight, Bird& bird);
         void Update();
+        Bird getBird() const;
         void Draw();
         void DrawCenteredText(int number, int centerX, int centerY, Color color);
 

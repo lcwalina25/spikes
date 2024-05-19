@@ -67,3 +67,8 @@ void Map::DrawCenteredText(int number, int centerX, int centerY, Color color) {
 
     DrawText(text, x, y, fontSize, color);
 }
+
+
+Bird Map::getBird() const{
+    return bird;
+}
