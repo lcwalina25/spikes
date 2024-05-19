@@ -18,6 +18,10 @@ void Map::Draw() {
     DrawRectangle(borderThickness, borderThickness, screenWidth - 2 * borderThickness, screenHeight - 2 * borderThickness, LIGHTGRAY);
 
     GenerateConstSpikes();
+    // power up
+    DestroySpike();
+    
+
 
     for(Spike constSpike : constSpikes){
         if(constSpike.getY() == 80){
