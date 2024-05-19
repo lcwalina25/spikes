@@ -103,7 +103,7 @@ bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
     std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
     size_t spikeVerticesSize = spikeVertices.size();
     std::vector<std::pair<Vector2, Vector2>> laser_param = laser_parameters();
-    
+
     Vector2 birdSegmentStart = laser_param[0].first;
     Vector2 birdSegmentEnd = laser_param[0].second;
 
@@ -111,7 +111,6 @@ bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
         const Vector2& spikeSegmentStart = spikeVertices[i];
         const Vector2& spikeSegmentEnd = spikeVertices[i + 1];
 
-        DrawLineV(birdSegmentStart, birdSegmentEnd, BLACK);
             if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
                 std::cout << "Power Up" << std::endl;
                 bird.SetStatePowerUp(DestroySpikes);
@@ -127,25 +126,36 @@ bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
 void GameLogic::DestroySpike() {
         // Determine the angle based on the bird's state
         int spikeAngle = (bird.getState() == BirdState::BouncedRight) ? 90 : 270;
-        for (auto it = activeSpikes.begin(); it != activeSpikes.end(); ) {
-            if (CheckCollisionPowerUp(spikeAngle, *it)) 
+        for (auto& spike : activeSpikes) {
+            if (CheckCollisionPowerUp(spikeAngle, spike)) 
             {
-                it = activeSpikes.erase(it); 
+                float current_x = spike.getX();
+                if(bird.getState() == BouncedLeft)
+                {
+                spike.setX(current_x+1);
+                }
+                else
+                {
+                spike.setX(current_x-1);
+                }
             } 
-            else
-            {
-                ++it; 
-            }
         }
 
         
     }
 
-void GameLogic::CheckIfPowerUp()
+std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
 {
     if(bird.getState() != CollidedSpike && IsKeyDown(KEY_ENTER)){
         DestroySpike();
+        std::vector<std::pair<Vector2, Vector2>> laser_param = laser_parameters();
+        return laser_param;
     }
+    Vector2 x = {0, 0};
+    Vector2 y = {0, 0};
+    std::vector<std::pair<Vector2, Vector2>> no_line_params;
+    no_line_params.push_back(std::make_pair(x, y));
+    return no_line_params;
 }
 
 
@@ -158,19 +168,16 @@ void GameLogic::CheckIfPowerUp()
         Vector2 EndLine;
         if(bird.getState() == BouncedLeft)
         {
-        std::cout<<"left";
         EndLine = {900,params.y};
         }
         else
         {
-        std::cout<<"right";
         EndLine = {0,params.y};
         }
         laser_params.push_back(std::make_pair(birdPositionPoint, EndLine));
 
     return  laser_params;
  }
-
 
 
 void GameLogic::CheckCollision(const int spikeAngle, Spike spike){
