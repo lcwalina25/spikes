@@ -9,6 +9,11 @@ enum BirdState{
     CollidedSpike
 };
 
+enum PowerUp{
+    Nothing,
+    DestroySpikes,
+};
+
 
 class ParamBird {
 protected:
@@ -26,6 +31,8 @@ protected:
     BirdState previousState;
     float size;
 
+    PowerUp currentStatePowerUp;
+
 public:
     bool genspikes = false;
     float vel_x; // Ball velocity in x direction
@@ -35,6 +42,10 @@ public:
     void SetState(const BirdState& newState);
     BirdState getState()const;
     int getBounceCounter() const;
+    
+    
+    void SetStatePowerUp(const PowerUp& newState);
+    PowerUp GetStatePowerUp()const;
 
     bool detectChangeState();
 
