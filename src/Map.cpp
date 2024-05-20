@@ -72,3 +72,10 @@ void Map::DrawCenteredText(int number, int centerX, int centerY, Color color) {
 Bird Map::getBird() const{
     return bird;
 }
+
+void Map::Reset() {
+    // Logic to reset the map state
+    activeSpikes.clear();
+    constSpikes.clear();
+//     Initialize(); // Re-initialize the map to its starting state
+}

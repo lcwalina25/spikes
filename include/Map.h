@@ -11,6 +11,7 @@ class Map: public GameLogic{
         Bird& bird;
     public:
         Map(int screenWidth, int screenHeight, Bird& bird);
+        void Reset();
         void Update();
         Bird getBird() const;
         void Draw();
