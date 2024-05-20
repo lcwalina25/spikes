@@ -1,3 +1,8 @@
+// TODO:
+// - 
+
+
+
 #include "../include/Spike.h"
 #include <cmath>
 #include <vector>
@@ -66,26 +71,28 @@ void Spike::DrawRotated(const float& angle){
 
 }
 
-void Spike::GenerateSpikes(){
-    setX(820);
-    setY(90);
-    int k;
-    float initialY2 = y;
-    for (int i = 0; i < 10; i++) {
-        k = (rand() % 10);
-        float newY = initialY2 + k * 80;
-        setY(newY);
-        DrawRotated(270);
-    }
-    int z;
-    setX(80);
-    for (int i = 0; i < 10; i++) {
-        z = (rand() % 10);
-        float newY = initialY2 + z * 80;
-        setY(newY);
-        DrawRotated(90);
-    }
-}
+// void Spike::GenerateSpikes(){
+//     setX(820);
+//     setY(90);
+//     int k;
+//     float initialY2 = y;
+//     for (int i = 0; i < 10; i++) {
+//         k = (rand() % 10);
+//         float newY = initialY2 + k * 80;
+//         setY(newY);
+//         DrawRotated(270);
+//     }
+//     int z;
+//     setX(80);
+//     for (int i = 0; i < 10; i++) {
+//         z = (rand() % 10);
+//         float newY = initialY2 + z * 80;
+//         setY(newY);
+//         DrawRotated(90);
+//     }
+// }
+
+
 std::vector<Vector2> Spike::getSpikeVectors(const float& spikeAngle) {
     std::vector<Vector2> spikeVertices = GenerateVertices(spikeAngle);
     std::vector<Vector2> triangleSides;

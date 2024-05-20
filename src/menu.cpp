@@ -25,6 +25,7 @@ void Menu::Update()
 
     if (CheckCollisionPointRec(mousePosition, playButton) && isMouseClicked && selectedOption == NONE) {
         selectedOption = PLAY;
+        game.Reset(bird);
         std::cout << "PLAY" << std::endl;
 
         }
@@ -36,16 +37,20 @@ void Menu::Update()
     selectedOption = QUIT;
     std::cout << "Quit the game" << std::endl;
     }
-    else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && bird.getState() == CollidedSpike ) {
+    else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && bird.getState() == CollidedSpike && selectedOption == PLAY) {
         selectedOption = NONE;
-        game.Reset(bird);
         std::cout << "Exit the application" << std::endl;
     }
-    else if (CheckCollisionPointRec(mousePosition, playAgain) && isMouseClicked && bird.getState() == CollidedSpike) {
+    else if (CheckCollisionPointRec(mousePosition, playAgain) && isMouseClicked && bird.getState() == CollidedSpike && selectedOption == PLAY) {
         selectedOption = PLAY;
         game.Reset(bird);
         std::cout << "play again" << std::endl;
     }
+    else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && selectedOption == OPTIONS) {
+        selectedOption = NONE;
+        std::cout << "Back to main menu" << std::endl;
+    }
+ 
     // else if (bird.getState() == CollidedSpike){
     //     // selectedOption = NONE;
     //     selectedOption == NONE;
