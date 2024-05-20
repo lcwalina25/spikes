@@ -22,16 +22,16 @@ bool Game::GameShouldClose() const
 	return WindowShouldClose();
 }
 
-void Game::Tick()
+void Game::Tick(Bird& bird)
 {
-	Bird bird = map.getBird();
-	BeginDrawing();
+	// Bird bird = map.getBird();
+	// BeginDrawing();
 	Update(bird);
 	map.Draw();
 	bird.draw_bird();
 	map.CheckActiveCollision();
 	map.CheckConstCollision();
-	EndDrawing();
+	// EndDrawing();
 }
 
 void Game::Update(Bird& bird)

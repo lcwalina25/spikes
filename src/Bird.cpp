@@ -57,7 +57,8 @@ void Bird::draw_bird()
     }
 
     Rectangle body = {coordinates.x - (size/2), coordinates.y - (size/2), size, size};
-    DrawRectangleRounded(body, 0.25, 50, RED);
+    Color birdColor = (currentState != CollidedSpike) ? RED : DARKGRAY;
+    DrawRectangleRounded(body, 0.25, 50, birdColor);
 }
 
 // void Bird::update() {

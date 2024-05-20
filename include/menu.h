@@ -11,7 +11,7 @@ enum MenuOption {
 
 class Menu {
 public:
-    Menu(float screenWidth, float screenHeight, Game& game);
+    Menu(float screenWidth, float screenHeight, Game& game, Bird& bird);
     ~Menu();
     void Update();
     void Draw();
@@ -19,6 +19,7 @@ public:
 
 private:
     Game& game;
+    Bird& bird;
     int screenWidth;
     int screenHeight;
     Rectangle playButton;

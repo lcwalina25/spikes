@@ -1,6 +1,6 @@
 #include "../include/menu.h"
 
-Menu::Menu(float screenWidth, float screenHeight, Game& game) : screenWidth(screenWidth), screenHeight(screenHeight), game(game)
+Menu::Menu(float screenWidth, float screenHeight, Game& game, Bird& bird) : screenWidth(screenWidth), screenHeight(screenHeight), game(game), bird(bird)
 {
     playButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Play", 40) / 2, 240.0f, static_cast<float>(MeasureText("Play", 40)), 40.0f };
     optionsButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Options", 40) / 2, 300.0f, static_cast<float>(MeasureText("Options", 40)), 40.0f };
@@ -20,7 +20,8 @@ void Menu::Update()
 
     if (CheckCollisionPointRec(mousePosition, playButton) && isMouseClicked) {
         selectedOption = PLAY;
-        game.Tick();
+        std::cout << "PLAY" << std::endl;
+
         }
     else if (CheckCollisionPointRec(mousePosition, optionsButton) && isMouseClicked) {
         selectedOption = OPTIONS;
@@ -31,13 +32,16 @@ void Menu::Update()
     std::cout << "Quit the game" << std::endl;
     }
     else {
-        selectedOption = NONE;
+        // selectedOption = NONE;
     }
 }
 
 void Menu::Draw()
 {
-    BeginDrawing();
+    if(selectedOption != PLAY){
+    // std::cout << "NOT PLAY" << std::endl;
+  
+    // BeginDrawing();
     ClearBackground(RAYWHITE);
 
     DrawText("Game Menu", screenWidth / 2 - MeasureText("Game Menu", 60) / 2, 80, 60, BLACK);
@@ -46,7 +50,12 @@ void Menu::Draw()
     DrawText((CheckCollisionPointRec(GetMousePosition(), optionsButton)) ? "> Options" : "Options", optionsButton.x, optionsButton.y, 40, DARKGRAY);
     DrawText((CheckCollisionPointRec(GetMousePosition(), quitButton)) ? "> Quit" : "Quit", quitButton.x, quitButton.y, 40, RED);
 
-    EndDrawing();
+    // EndDrawing();
+    }
+    else if(selectedOption == PLAY){
+        game.Tick(bird);
+    }
+    Update();
 }
 
 MenuOption Menu::GetSelectedOption() const
