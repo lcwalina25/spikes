@@ -7,8 +7,8 @@ Menu::Menu(float screenWidth, float screenHeight, Game& igame, Bird& ibird) : sc
     playButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Play", 40) / 2, 240.0f, static_cast<float>(MeasureText("Play", 40)), 40.0f };
     optionsButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Options", 40) / 2, 300.0f, static_cast<float>(MeasureText("Options", 40)), 40.0f };
     quitButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Quit", 40) / 2, 360.0f, static_cast<float>(MeasureText("Quit", 40)), 40.0f };
-    exitButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Exit", 40) / 2, 420.0f, static_cast<float>(MeasureText("Exit", 40)), 40.0f };
-    playAgain = { static_cast<float>(screenWidth) / 2 - MeasureText("Play again", 40) / 2,  520.0f, static_cast<float>(MeasureText("Play again", 40)), 40.0f };
+    exitButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Exit", 40) / 2, 490.0f, static_cast<float>(MeasureText("Exit", 40)), 40.0f };
+    playAgain = { static_cast<float>(screenWidth) / 2 - MeasureText("Play again", 40) / 2,  420.0f, static_cast<float>(MeasureText("Play again", 40)), 40.0f };
 
     selectedOption = NONE;
 }
@@ -36,7 +36,7 @@ void Menu::Update()
     selectedOption = QUIT;
     std::cout << "Quit the game" << std::endl;
     }
-    else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && bird.getState() == CollidedSpike) {
+    else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && bird.getState() == CollidedSpike ) {
         selectedOption = NONE;
         game.Reset(bird);
         std::cout << "Exit the application" << std::endl;
@@ -59,7 +59,6 @@ void Menu::Draw()
   
     // BeginDrawing();
     ClearBackground(RAYWHITE);
-
     DrawText("Game Menu", screenWidth / 2 - MeasureText("Game Menu", 60) / 2, 80, 60, BLACK);
 
     DrawText((CheckCollisionPointRec(GetMousePosition(), playButton)) ? "> Play" : "Play", playButton.x, playButton.y, 40, DARKGRAY);
@@ -71,9 +70,11 @@ void Menu::Draw()
     else if(selectedOption == PLAY){
         game.Tick(bird);
         if( bird.getState() == CollidedSpike){
+            DrawRectangleRounded({200, 200, 500, 400}, 0.5, 100, RAYWHITE);
+
             DrawText("UR TOO BAD  ", screenWidth / 2 - MeasureText("UR TOO BAD", 60) / 2, 250, 60, BLACK);
-            DrawText((CheckCollisionPointRec(GetMousePosition(), exitButton)) ? "> Exit" : "Exit", exitButton.x, exitButton.y, 40, DARKGRAY);
-            DrawText((CheckCollisionPointRec(GetMousePosition(), playAgain)) ? "> Play Again" : "Play again", playAgain.x, playAgain.y, 40, DARKGRAY);
+            DrawText((CheckCollisionPointRec(GetMousePosition(), exitButton)) ? "> Exit" : "Exit", exitButton.x, exitButton.y, 40, RED);
+            DrawText((CheckCollisionPointRec(GetMousePosition(), playAgain)) ? "> Play Again" : "Play again", playAgain.x, playAgain.y, 40, BLACK);
 
     }
     }
