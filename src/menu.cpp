@@ -1,10 +1,15 @@
 #include "../include/menu.h"
 
-Menu::Menu(float screenWidth, float screenHeight, Game& game, Bird& bird) : screenWidth(screenWidth), screenHeight(screenHeight), game(game), bird(bird)
+Menu::Menu(float screenWidth, float screenHeight, Game& igame, Bird& ibird) : screenWidth(screenWidth), screenHeight(screenHeight), game(igame), bird(ibird)
 {
+//     initialBird = ibird;
+//     initialGame = igame;
     playButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Play", 40) / 2, 240.0f, static_cast<float>(MeasureText("Play", 40)), 40.0f };
     optionsButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Options", 40) / 2, 300.0f, static_cast<float>(MeasureText("Options", 40)), 40.0f };
     quitButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Quit", 40) / 2, 360.0f, static_cast<float>(MeasureText("Quit", 40)), 40.0f };
+    exitButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Exit", 40) / 2, 420.0f, static_cast<float>(MeasureText("Exit", 40)), 40.0f };
+    playAgain = { static_cast<float>(screenWidth) / 2 - MeasureText("Play again", 40) / 2,  520.0f, static_cast<float>(MeasureText("Play again", 40)), 40.0f };
+
     selectedOption = NONE;
 }
 
@@ -18,27 +23,38 @@ void Menu::Update()
     Vector2 mousePosition = GetMousePosition();
     bool isMouseClicked = IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
 
-    if (CheckCollisionPointRec(mousePosition, playButton) && isMouseClicked) {
+    if (CheckCollisionPointRec(mousePosition, playButton) && isMouseClicked && selectedOption == NONE) {
         selectedOption = PLAY;
         std::cout << "PLAY" << std::endl;
 
         }
-    else if (CheckCollisionPointRec(mousePosition, optionsButton) && isMouseClicked) {
+    else if (CheckCollisionPointRec(mousePosition, optionsButton) && isMouseClicked && selectedOption == NONE) {
         selectedOption = OPTIONS;
         std::cout << "Open options menu" << std::endl;
     }
-    else if (CheckCollisionPointRec(mousePosition, quitButton) && isMouseClicked) {
+    else if (CheckCollisionPointRec(mousePosition, quitButton) && isMouseClicked && selectedOption == NONE) {
     selectedOption = QUIT;
     std::cout << "Quit the game" << std::endl;
     }
-    else {
-        // selectedOption = NONE;
+    else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && bird.getState() == CollidedSpike) {
+        selectedOption = NONE;
+        game.Reset(bird);
+        std::cout << "Exit the application" << std::endl;
     }
+    else if (CheckCollisionPointRec(mousePosition, playAgain) && isMouseClicked && bird.getState() == CollidedSpike) {
+        selectedOption = PLAY;
+        game.Reset(bird);
+        std::cout << "play again" << std::endl;
+    }
+    // else if (bird.getState() == CollidedSpike){
+    //     // selectedOption = NONE;
+    //     selectedOption == NONE;
+    // }
 }
 
 void Menu::Draw()
 {
-    if(selectedOption != PLAY){
+    if(selectedOption == NONE){
     // std::cout << "NOT PLAY" << std::endl;
   
     // BeginDrawing();
@@ -54,6 +70,19 @@ void Menu::Draw()
     }
     else if(selectedOption == PLAY){
         game.Tick(bird);
+        if( bird.getState() == CollidedSpike){
+            DrawText("UR TOO BAD  ", screenWidth / 2 - MeasureText("UR TOO BAD", 60) / 2, 250, 60, BLACK);
+            DrawText((CheckCollisionPointRec(GetMousePosition(), exitButton)) ? "> Exit" : "Exit", exitButton.x, exitButton.y, 40, DARKGRAY);
+            DrawText((CheckCollisionPointRec(GetMousePosition(), playAgain)) ? "> Play Again" : "Play again", playAgain.x, playAgain.y, 40, DARKGRAY);
+
+    }
+    }
+    else if(selectedOption == OPTIONS){
+            ClearBackground(RAYWHITE);
+            DrawText("OPTIONS  ", screenWidth / 2 - MeasureText("OPTIONS", 60) / 2, 150, 60, BLACK);
+            DrawText((CheckCollisionPointRec(GetMousePosition(), exitButton)) ? "> Exit" : "Exit", exitButton.x, exitButton.y, 40, DARKGRAY);
+
+
     }
     Update();
 }
