@@ -41,4 +41,9 @@ void Game::Update(Bird& bird)
 	// map.Update();
 }
 
+void Game::Reset(Bird& bird){
+	map.Reset();
+	bird.Reset();
+}
+
 

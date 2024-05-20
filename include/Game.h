@@ -13,6 +13,7 @@ public:
 	~Game() noexcept;
 	bool GameShouldClose() const;
 	void Tick(Bird& bird);
+	void Reset(Bird& bird);
 
 private:
 	void Update(Bird& bird);
