@@ -2,8 +2,8 @@
 #include <iostream>
 #include <raylib.h>
 
-ParamBird::ParamBird(float x,  float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width, float size)
-    : x(x), y(y), mas(mas), vel_x(vel_x), vel_y(vel_y), screen_height(screen_height), screen_width(screen_width), size(size)
+ParamBird::ParamBird(float x,  float y, float mas, int vel_x, float vel_y, float size)
+    : x(x), y(y), mas(mas), vel_x(vel_x), vel_y(vel_y), size(size), gameWindow(Window())
 {
     currentStatePowerUp = Nothing;
 }
@@ -18,24 +18,24 @@ void ParamBird::new_position(float delta_time)
 
     if(IsKeyPressed(KEY_SPACE) && currentState != CollidedSpike){jump();}
 
-    if(x <= 40 + size/2 | x >= screen_width - 40 - size/2){
+    if(x <= gameWindow.getBorderThickness() + size/2 | x >= gameWindow.getWidth() - gameWindow.getBorderThickness() - size/2){
         vel_x = vel_x * (-1);
         if(currentState != CollidedSpike){
-        bounceCounter ++;
-        genspikes = true;
+            bounceCounter ++;
+            genspikes = true;
 
-        if(vel_x < 0){
-            SetState(BouncedLeft);
-        }
-        else{
-            SetState(BouncedRight);
-        }
-        }
+            if(vel_x < 0){
+                SetState(BouncedLeft);
+            }
+            else{
+                SetState(BouncedRight);
+            }
+            }
         } // Changing direction
 
     int margin = 50;   // spikes
 
-    if(y <= size | y >= screen_height - size){vel_y = vel_y * (-1);}
+    if(y <= size | y >= gameWindow.getHeight() - size){vel_y = vel_y * (-1);}
 
 
 }
