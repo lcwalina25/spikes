@@ -1,6 +1,7 @@
 #pragma once
 #include "Spike.h"
 #include "Bird.h"
+#include "Window.h"
 #include <vector>
 
 class GameLogic{
@@ -10,6 +11,7 @@ class GameLogic{
         std::vector<Spike> activeSpikes;
         std::vector<Spike> constSpikes;
         Bird& bird;
+        Window gameWindow;
         float spikeSize = spike.getSize();
     public:
         GameLogic(Bird& bird);

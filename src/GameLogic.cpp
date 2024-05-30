@@ -3,7 +3,7 @@
 #include <iostream>
 
 
-GameLogic::GameLogic(Bird& bird): bird(bird) {}
+GameLogic::GameLogic(Bird& bird): bird(bird), gameWindow(Window()) {}
 
 
 std::vector<int> GameLogic::generateNumbers(){
@@ -34,17 +34,17 @@ void GameLogic::GenerateConstSpikes(){
     constSpikes.clear();
     for (int i = 0; i < 20; i++) {
         if(i < 10){
-            spike.setY(40 + spikeSize);
-            spike.setX(40 + 10 + spikeSize + i * spikeSize*2);
+            spike.setY(gameWindow.getBorderThickness() + spikeSize);
+            spike.setX(gameWindow.getBorderThickness() + 10 + spikeSize + i * spikeSize*2);
         }
         else{
-            spike.setY(900 - 40 - spikeSize);
-            spike.setX(40 + 10 + spikeSize + (i-10) * spikeSize*2);
+            spike.setY(gameWindow.getHeight() - gameWindow.getBorderThickness() - spikeSize);
+            spike.setX(gameWindow.getBorderThickness() + 10 + spikeSize + (i-10) * spikeSize*2);
         }
         constSpikes.push_back(spike);
     }
-    spike.setX(40 + 10 + spikeSize);
-    spike.setY(900 - 40 - spikeSize);
+    spike.setX(gameWindow.getBorderThickness() + 10 + spikeSize);
+    spike.setY(gameWindow.getHeight() - gameWindow.getBorderThickness() - spikeSize);
 }
 
 void GameLogic::GenerateActiveSpikes(){
@@ -58,18 +58,18 @@ void GameLogic::GenerateActiveSpikes(){
             spike.setY(90 + number * spikeSize*2);
 
             if(bstate == BouncedLeft){
-                spike.setX(860 - spikeSize);
+                spike.setX(gameWindow.getWidth() - gameWindow.getBorderThickness() - spikeSize);
             }
             else if(bstate == BouncedRight){
-                spike.setX(40 + spikeSize);
+                spike.setX(gameWindow.getBorderThickness() + spikeSize);
             }
 
             activeSpikes.push_back(spike);
         }
 
         bird.genspikes = false;
-        spike.setX(40 + 10 + spikeSize);
-        spike.setY(900 - 40 - spikeSize);
+        spike.setX(gameWindow.getBorderThickness() + 10 + spikeSize);
+        spike.setY(gameWindow.getHeight() - gameWindow.getBorderThickness() - spikeSize);
     }
 }
 
@@ -161,6 +161,7 @@ std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
         std::vector<std::pair<Vector2, Vector2>> laser_param = laser_parameters();
         return laser_param;
     }
+    bird.SetStatePowerUp(Nothing);
     Vector2 x = {0, 0};
     Vector2 y = {0, 0};
     std::vector<std::pair<Vector2, Vector2>> no_line_params;
