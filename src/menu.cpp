@@ -1,14 +1,14 @@
 #include "../include/menu.h"
 
-Menu::Menu(float screenWidth, float screenHeight, Game& igame, Bird& ibird) : screenWidth(screenWidth), screenHeight(screenHeight), game(igame), bird(ibird)
+Menu::Menu(Game& igame, Bird& ibird) : game(igame), bird(ibird)
 {
 //     initialBird = ibird;
 //     initialGame = igame;
-    playButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Play", 40) / 2, 240.0f, static_cast<float>(MeasureText("Play", 40)), 40.0f };
-    optionsButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Options", 40) / 2, 300.0f, static_cast<float>(MeasureText("Options", 40)), 40.0f };
-    quitButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Quit", 40) / 2, 360.0f, static_cast<float>(MeasureText("Quit", 40)), 40.0f };
-    exitButton = { static_cast<float>(screenWidth) / 2 - MeasureText("Exit", 40) / 2, 490.0f, static_cast<float>(MeasureText("Exit", 40)), 40.0f };
-    playAgain = { static_cast<float>(screenWidth) / 2 - MeasureText("Play again", 40) / 2,  420.0f, static_cast<float>(MeasureText("Play again", 40)), 40.0f };
+    playButton = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Play", 40) / 2, 240.0f, static_cast<float>(MeasureText("Play", 40)), 40.0f };
+    optionsButton = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Options", 40) / 2, 300.0f, static_cast<float>(MeasureText("Options", 40)), 40.0f };
+    quitButton = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Quit", 40) / 2, 360.0f, static_cast<float>(MeasureText("Quit", 40)), 40.0f };
+    exitButton = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Exit", 40) / 2, 490.0f, static_cast<float>(MeasureText("Exit", 40)), 40.0f };
+    playAgain = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Play again", 40) / 2,  420.0f, static_cast<float>(MeasureText("Play again", 40)), 40.0f };
 
     selectedOption = NONE;
 }
@@ -64,7 +64,7 @@ void Menu::Draw()
   
     // BeginDrawing();
     ClearBackground(RAYWHITE);
-    DrawText("Game Menu", screenWidth / 2 - MeasureText("Game Menu", 60) / 2, 80, 60, BLACK);
+    DrawText("Game Menu", gameWindow.getWidth() / 2 - MeasureText("Game Menu", 60) / 2, 80, 60, BLACK);
 
     DrawText((CheckCollisionPointRec(GetMousePosition(), playButton)) ? "> Play" : "Play", playButton.x, playButton.y, 40, DARKGRAY);
     DrawText((CheckCollisionPointRec(GetMousePosition(), optionsButton)) ? "> Options" : "Options", optionsButton.x, optionsButton.y, 40, DARKGRAY);
@@ -77,7 +77,7 @@ void Menu::Draw()
         if( bird.getState() == CollidedSpike){
             DrawRectangleRounded({200, 200, 500, 400}, 0.5, 100, RAYWHITE);
 
-            DrawText("UR TOO BAD  ", screenWidth / 2 - MeasureText("UR TOO BAD", 60) / 2, 250, 60, BLACK);
+            DrawText("UR TOO BAD  ", gameWindow.getWidth() / 2 - MeasureText("UR TOO BAD", 60) / 2, 250, 60, BLACK);
             DrawText((CheckCollisionPointRec(GetMousePosition(), exitButton)) ? "> Exit" : "Exit", exitButton.x, exitButton.y, 40, RED);
             DrawText((CheckCollisionPointRec(GetMousePosition(), playAgain)) ? "> Play Again" : "Play again", playAgain.x, playAgain.y, 40, BLACK);
 
@@ -85,7 +85,7 @@ void Menu::Draw()
     }
     else if(selectedOption == OPTIONS){
             ClearBackground(RAYWHITE);
-            DrawText("OPTIONS  ", screenWidth / 2 - MeasureText("OPTIONS", 60) / 2, 150, 60, BLACK);
+            DrawText("OPTIONS  ", gameWindow.getWidth() / 2 - MeasureText("OPTIONS", 60) / 2, 150, 60, BLACK);
             DrawText((CheckCollisionPointRec(GetMousePosition(), exitButton)) ? "> Exit" : "Exit", exitButton.x, exitButton.y, 40, DARKGRAY);
 
 
