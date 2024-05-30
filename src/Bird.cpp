@@ -9,7 +9,7 @@ void Bird::update_circles()
 
     if(nowe > 0)
         {
-            nowe -= 1;
+            nowe --;
         }
     else
         {
@@ -18,7 +18,7 @@ void Bird::update_circles()
 
     if(how_many == 0){
 
-        how_many = 10;
+        how_many = 25;
 
         Vector2 center = get_bird_coordinates();
         if(currentState != CollidedSpike){
@@ -30,8 +30,8 @@ void Bird::update_circles()
     for (auto& circle : animated_circles){circle.update_parameters();}
 }
 
-Bird::Bird(float  x, float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width, float size)
-    :ParamBird(x, y, mas, vel_x, vel_y, screen_height, screen_width, size), initialX(x), initialY(y), initialVel_X(vel_x)
+Bird::Bird(float  x, float y, float mas, int vel_x, float vel_y, float size)
+    :ParamBird(x, y, mas, vel_x, vel_y, size), initialX(x), initialY(y), initialVel_X(vel_x)
     {
         Vector2 center = {x, y};
 
@@ -46,22 +46,127 @@ std::vector<Circle>& Bird::get_circles()
 void Bird::draw_bird()
 {
     Vector2 coordinates = get_bird_coordinates();
-	std::vector<Circle> circles = get_circles();
+    std::vector<Circle> circles = get_circles();
 
-	Vector2 center;
-	float radius;
-
-	for (auto& circle : circles)
+    Vector2 center;
+    float radius;
+    for (auto& circle : circles)
     {
-    center = circle.get_center();
-    radius = circle.get_radius();
-    DrawCircleV(center, radius, WHITE);
+        center = circle.get_center();
+        radius = circle.get_radius();
+        DrawCircleV(center, radius, WHITE);
     }
 
-    Rectangle body = {coordinates.x - (size/2), coordinates.y - (size/2), size, size};
+    Rectangle body = {coordinates.x - (size / 2), coordinates.y - (size / 2), size, size};
     Color birdColor = (currentState != CollidedSpike) ? RED : DARKGRAY;
     DrawRectangleRounded(body, 0.25, 50, birdColor);
+
+    float eyeX;
+    float eyeY = coordinates.y - (size / 4);
+    Vector2 beakTip1;
+    Vector2 beakBase11;
+    Vector2 beakBase21;
+    Vector2 beakTip2;
+    Vector2 beakBase12;
+    Vector2 beakBase22;
+    
+    Vector2 WingTip;
+    Vector2 wingBase1;
+    Vector2 wingBase2;
+
+    Vector2 tailTip;
+    Vector2 tailbase1;
+    Vector2 tailbase2;
+
+    if (currentState != BouncedRight)
+    {
+        eyeX = coordinates.x + (size / 4);
+        if(vel_y > 0 || currentStatePowerUp == DestroySpikes){
+            beakTip1 = {coordinates.x + (3 * size / 4), coordinates.y - (size / 4)};
+            beakBase11 = {coordinates.x + size / 2, coordinates.y - (size / 4)};
+            beakBase21 = {coordinates.x + size / 2, coordinates.y};
+            DrawTriangle(beakTip1, beakBase11, beakBase21, ORANGE);
+            beakTip2 = {coordinates.x + (3 * size / 4), coordinates.y + (size / 4)};
+            beakBase12 = {coordinates.x + size / 2, coordinates.y};
+            beakBase22 = {coordinates.x + size / 2, coordinates.y + (size / 4)};
+            DrawTriangle(beakTip2, beakBase12, beakBase22, {204, 102, 0, 255});
+            WingTip = {coordinates.x - (2*size/5), coordinates.y - (3*size/10)};
+            wingBase1 =  {coordinates.x, coordinates.y};
+            wingBase2 =  {coordinates.x - (2*size/5), coordinates.y};
+            DrawTriangle(WingTip, wingBase2, wingBase1, {139, 0, 0, 255});
+            
+        
+        }
+        else{
+            beakTip1 = {coordinates.x + (3 * size / 4), coordinates.y};
+            beakBase11 = {coordinates.x + size / 2, coordinates.y - (size / 4)};
+            beakBase21 = {coordinates.x + size / 2, coordinates.y};
+            DrawTriangle(beakTip1, beakBase11, beakBase21, ORANGE);
+            beakTip2 = {coordinates.x + (3 * size / 4), coordinates.y};
+            beakBase12 = {coordinates.x + size / 2, coordinates.y};
+            beakBase22 = {coordinates.x + size / 2, coordinates.y + (size / 4)};
+            DrawTriangle(beakTip2, beakBase12, beakBase22, {204, 102, 0, 255});
+            WingTip = {coordinates.x - (2*size/5), coordinates.y + (3*size/10)};
+            wingBase1 =  {coordinates.x, coordinates.y};
+            wingBase2 =  {coordinates.x - (2*size/5), coordinates.y};
+            DrawTriangle(wingBase1, wingBase2, WingTip, {139, 0, 0, 255});
+        
+        }
+        tailTip = {coordinates.x - (3 * size / 4), coordinates.y - (size / 4)};
+        tailbase1 = {coordinates.x - size / 2, coordinates.y - (size / 4)};
+        tailbase2 = {coordinates.x - size / 2, coordinates.y};
+        DrawTriangle(tailbase2, tailbase1, tailTip, RED);
+    
+    }
+    else
+    {
+        eyeX = coordinates.x - (size / 4);
+        if(vel_y > 0 || currentStatePowerUp == DestroySpikes){
+            beakTip1 = {coordinates.x - (3 * size / 4), coordinates.y - (size / 4)};
+            beakBase11 = {coordinates.x - size / 2, coordinates.y - (size / 4)};
+            beakBase21 = {coordinates.x - size / 2, coordinates.y};
+            DrawTriangle(beakBase21, beakBase11, beakTip1, ORANGE);
+            beakTip2 = {coordinates.x - (3 * size / 4), coordinates.y + (size / 4)};
+            beakBase12 = {coordinates.x - size / 2, coordinates.y};
+            beakBase22 = {coordinates.x - size / 2, coordinates.y + (size / 4)};
+            DrawTriangle(beakBase22, beakBase12, beakTip2, {204, 102, 0, 255});
+            WingTip = {coordinates.x + (2*size/5), coordinates.y - (3*size/10)};
+            wingBase1 =  {coordinates.x, coordinates.y};
+            wingBase2 =  {coordinates.x + (2*size/5), coordinates.y};
+            DrawTriangle(wingBase1, wingBase2, WingTip, {139, 0, 0, 255});
+            
+        }
+        else{
+            beakTip1 = {coordinates.x - (3 * size / 4), coordinates.y};
+            beakBase11 = {coordinates.x - size / 2, coordinates.y - (size / 4)};
+            beakBase21 = {coordinates.x - size / 2, coordinates.y};
+            DrawTriangle(beakBase21, beakBase11, beakTip1, ORANGE);
+            beakTip2 = {coordinates.x - (3 * size / 4), coordinates.y};
+            beakBase12 = {coordinates.x - size / 2, coordinates.y};
+            beakBase22 = {coordinates.x - size / 2, coordinates.y + (size / 4)};
+            DrawTriangle(beakBase22, beakBase12, beakTip2, {204, 102, 0, 255});
+            WingTip = {coordinates.x + (2*size/5), coordinates.y + (3*size/10)};
+            wingBase1 =  {coordinates.x, coordinates.y};
+            wingBase2 =  {coordinates.x + (2*size/5), coordinates.y};
+            DrawTriangle(WingTip, wingBase2, wingBase1, {139, 0, 0, 255});
+        }
+        
+        tailTip = {coordinates.x + (3 * size / 4), coordinates.y - (size / 4)};
+        tailbase1 = {coordinates.x + size / 2, coordinates.y - (size / 4)};
+        tailbase2 = {coordinates.x + size / 2, coordinates.y};
+        DrawTriangle(tailTip, tailbase1, tailbase2, RED);
+    }
+
+    
+
+    Vector2 eyeCenter = {eyeX, eyeY};
+    float eyeRadius = size / 10;
+    DrawCircleV(eyeCenter, eyeRadius, RAYWHITE);
+    DrawCircleV(eyeCenter, eyeRadius / 2, BLACK);
+
 }
+
+
 
 // void Bird::update() {
 //     if(vel_x < 0){
@@ -75,6 +180,12 @@ void Bird::draw_bird()
 //         genspikes = true;
 //     }
 // }
+
+void Bird::update(const float deltaTime){
+    new_position(deltaTime);
+    update_circles();
+    draw_bird();
+}
 
 void Bird::Reset() {
     x = initialX;

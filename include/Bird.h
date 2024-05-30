@@ -4,6 +4,8 @@
 #include "Param.h"
 #include "Circle.h"
 
+
+
 class Bird: public ParamBird
 {
     private:
@@ -13,16 +15,17 @@ class Bird: public ParamBird
         int initialVel_Y = 0;
         int initialHow_many = 1;
         int initialNowe = 300;
+        
     public:
     // ParamBird movement_parameters;
     std::vector<Circle> animated_circles;
 
     void update_circles();
 
-    Bird(float  x, float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width, float size);
+    Bird(float  x, float y, float mas, int vel_x, float vel_y, float size);
 
     void draw_bird();
-    void update();
+    void update(const float deltaTime);
 
     void Reset();
     // void initialize();
@@ -35,4 +38,3 @@ class Bird: public ParamBird
 
 
 };
-
