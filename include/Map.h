@@ -17,4 +17,7 @@ class Map: public GameLogic{
         void Draw();
         void DrawCenteredText(int number, int centerX, int centerY, Color color);
 
+
+        void PowerUpAnimation();
+
 };

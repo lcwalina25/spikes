@@ -20,4 +20,11 @@ class GameLogic{
         void CheckActiveCollision();
         void CheckConstCollision();
         void CheckCollision(const int spikeAngle, Spike spike);
+        void DestroySpike();
+        bool CheckCollisionPowerUp(const int spikeAngle, Spike spike);
+        std::vector<std::pair<Vector2, Vector2>> CheckIfPowerUp();
+
+        std::vector<std::pair<Vector2, Vector2>> laser_parameters();
+
+
 };

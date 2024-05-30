@@ -6,10 +6,11 @@
 #include "../include/Spike.h"
 #include <cmath>
 #include <vector>
+#include <iostream>
 
 
-Spike::Spike(): x(90), y(820), size(40){}
-Spike::Spike(float x, float y, float size): x(x), y(y), size(size){}
+Spike::Spike(): x(90), y(820), size(40){color = DARKGRAY;}
+Spike::Spike(float x, float y, float size): x(x), y(y), size(size){ color = DARKGRAY;}
 
 float Spike::getX()const{
     return x;
@@ -66,7 +67,7 @@ void Spike::DrawRotated(const float& angle){
 
     std::vector<Vector2> vertices = GenerateVertices(angle);
 
-    DrawTriangle(vertices[0], vertices[1], vertices[2], DARKGRAY);
+    DrawTriangle(vertices[0], vertices[1], vertices[2], color);
 
 
 }
@@ -107,3 +108,11 @@ std::vector<Vector2> Spike::getSpikeVectors(const float& spikeAngle) {
 
     return triangleSides;
 }
+
+void Spike::setColor(Color new_color) {
+    std::cout<<"maciej";
+    color = new_color;}
+
+Color Spike::getColor() const{ return color;}
+
+

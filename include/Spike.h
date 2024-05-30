@@ -7,6 +7,7 @@ class Spike{
         float x;
         float y;
         float size;
+        Color color;
     public:
         Spike();
         Spike(float x, float y, float size);
@@ -20,4 +21,7 @@ class Spike{
         std::vector<Vector2> GenerateVertices(const float& angle);
         std::vector<Vector2> getSpikeVectors(const float& angle);
         float getSize()const;
+
+        void setColor( Color new_color);
+        Color getColor() const;
 };

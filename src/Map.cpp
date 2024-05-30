@@ -18,6 +18,9 @@ void Map::Draw() {
     DrawRectangle(borderThickness, borderThickness, screenWidth - 2 * borderThickness, screenHeight - 2 * borderThickness, LIGHTGRAY);
 
     GenerateConstSpikes();
+    // power up
+    
+
 
     for(Spike constSpike : constSpikes){
         if(constSpike.getY() == 80){
@@ -27,11 +30,10 @@ void Map::Draw() {
             constSpike.DrawRotated(0);
         }
     }
-
     BirdState bstate = bird.getState();
     GenerateActiveSpikes();
 
-    for(Spike activeSpike: activeSpikes){
+    for(Spike& activeSpike: activeSpikes){
         if(bstate == BouncedLeft){
             activeSpike.DrawRotated(270);
         }
@@ -44,6 +46,7 @@ void Map::Draw() {
     int number = bird.getBounceCounter();
 
     DrawCenteredText(number, 450, 465, LIGHTGRAY);
+    PowerUpAnimation();
 }
 
 void Map::DrawCenteredText(int number, int centerX, int centerY, Color color) {
@@ -66,6 +69,17 @@ void Map::DrawCenteredText(int number, int centerX, int centerY, Color color) {
     int y = centerY - textHeight / 2;
 
     DrawText(text, x, y, fontSize, color);
+    
+}
+
+void Map::PowerUpAnimation()
+{
+    std::vector<std::pair<Vector2, Vector2>> line_params;
+    line_params = CheckIfPowerUp();
+    Vector2 param_first_point = {line_params[0].first.x, line_params[0].first.y};
+    Vector2 param_second_point = {line_params[0].second.x, line_params[0].second.y};
+
+    DrawLineEx(param_first_point, param_second_point, 10.0f, BLACK);      
 }
 
 

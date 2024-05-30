@@ -4,7 +4,9 @@
 
 ParamBird::ParamBird(float x,  float y, float mas, int vel_x, float vel_y, int screen_height, int screen_width, float size)
     : x(x), y(y), mas(mas), vel_x(vel_x), vel_y(vel_y), screen_height(screen_height), screen_width(screen_width), size(size)
-{}
+{
+    currentStatePowerUp = Nothing;
+}
 
 void ParamBird::new_position(float delta_time)
 {
@@ -42,7 +44,6 @@ void ParamBird::jump() {vel_y = 28;}
 
 Vector2 ParamBird::get_bird_coordinates()
 {
-    new_position(0.1);
     coordinates = {x, y};
     return coordinates;
 }
@@ -84,3 +85,12 @@ std::vector<Vector2> ParamBird::getBirdVertices(){
     birdVertices.push_back(point4);
     return birdVertices;
 }
+
+
+void ParamBird::SetStatePowerUp(const PowerUp& newState){
+currentStatePowerUp = newState;
+};
+
+ PowerUp ParamBird::GetStatePowerUp()const{
+    return currentStatePowerUp;
+ };
