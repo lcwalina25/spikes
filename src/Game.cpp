@@ -4,11 +4,10 @@
 #include <assert.h>
 #include <iostream>
 
-Game::Game(int width, int height, std::string title, Color bgcolor, Map& gameMap): bgcolor(bgcolor), map(gameMap)
+Game::Game(std::string title, Color bgcolor, Map& gameMap): bgcolor(bgcolor), map(gameMap)
 {
 	assert(!GetWindowHandle());	//If assertion triggers : Window is already opened
-	InitWindow(width, height, title.c_str());
-    SetTargetFPS(120);
+    gameWindow.createWindow();
 }
 
 Game::~Game() noexcept
@@ -26,11 +25,15 @@ void Game::Tick(Bird& bird)
 {
 	// Bird bird = map.getBird();
 	// BeginDrawing();
-	Update(bird);
-	map.Draw();
-	bird.draw_bird();
-	map.CheckActiveCollision();
-	map.CheckConstCollision();
+	// Update(bird);
+	// map.Draw();
+	
+	map.update();
+	bird.update(0.1);
+
+	// bird.draw_bird();
+	// map.CheckActiveCollision();
+	// map.CheckConstCollision();
 	// EndDrawing();
 }
 

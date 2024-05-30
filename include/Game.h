@@ -3,11 +3,12 @@
 #include "raylib.h"
 #include "Map.h"
 #include "Bird.h"
+#include "Window.h"
 
 class Game
 {
 public:
-	Game(int width, int height, std::string title, Color bgcolor, Map& gameMap);
+	Game(std::string title, Color bgcolor, Map& gameMap);
 	Game(const Game& other) = delete;
 	Game& operator=(const Game& other) = delete;
 	~Game() noexcept;
@@ -20,4 +21,5 @@ private:
 	void Draw(Bird& bird);
 	Color bgcolor;
 	Map& map;
+	Window gameWindow;
 };
