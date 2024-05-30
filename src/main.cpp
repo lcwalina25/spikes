@@ -9,12 +9,12 @@
 int main(void)
 {
     std::srand(std::time(0));
-    const int screenWidth = 900;
-    const int screenHeight = 900;
-    Bird bird(450, 400, 100, -12 ,0, screenWidth, screenWidth, 50);
-    Map map(screenWidth, screenHeight, bird);
-    Game game(screenWidth, screenHeight, "Game", LIGHTGRAY, map);
-    Menu menu(screenWidth, screenHeight, game, bird);
+    SetTargetFPS(200);
+
+    Bird bird(450, 400, 100, -18 ,0, 60);
+    Map map(bird);
+    Game game("Game", LIGHTGRAY, map);
+    Menu menu(game, bird);
 
     while (!WindowShouldClose())
     {
@@ -32,4 +32,3 @@ int main(void)
 
     return 0;
 }
-
