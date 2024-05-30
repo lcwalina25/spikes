@@ -3,19 +3,18 @@
 #include <string>
 #include <iostream>
 
-Map::Map(int width, int height, Bird& bird):bird(bird), screenWidth(width), screenHeight(height), GameLogic(bird){}
+Map::Map(Bird& bird):bird(bird), GameLogic(bird){}
 
 void Map::Update(){
 
 }
 void Map::Draw() {
     ClearBackground(DARKGRAY);
-    int tileWidth = screenWidth / 10;
-    int tileHeight = screenHeight / 10;
-    int borderThickness = 40;
+    // int tileWidth = gameWindow.getWidth() / 10;
+    // int tileHeight = gameWindow.getHeight() / 10;
 
 
-    DrawRectangle(borderThickness, borderThickness, screenWidth - 2 * borderThickness, screenHeight - 2 * borderThickness, LIGHTGRAY);
+    DrawRectangle(gameWindow.getBorderThickness(), gameWindow.getBorderThickness(), gameWindow.getWidth() - 2 * gameWindow.getBorderThickness(), gameWindow.getHeight() - 2 * gameWindow.getBorderThickness(), LIGHTGRAY);
 
     GenerateConstSpikes();
     // power up
@@ -92,4 +91,9 @@ void Map::Reset() {
     activeSpikes.clear();
     constSpikes.clear();
 //     Initialize(); // Re-initialize the map to its starting state
+}
+void Map::update(){
+    CheckActiveCollision();
+	CheckConstCollision();
+    Draw();
 }
