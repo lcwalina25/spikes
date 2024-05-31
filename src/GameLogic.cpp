@@ -48,7 +48,7 @@ void GameLogic::GenerateConstSpikes(){
 }
 
 void GameLogic::GenerateActiveSpikes(){
-    if(bird.parameters.detectChangeState() && bird.parameters.genspikes){
+    if(bird.parameters.detectChangeState() && bird.parameters.genSpikes()){
         numbers.clear();
         activeSpikes.clear();
         std::vector<int> numbers = generateNumbers();
@@ -67,7 +67,7 @@ void GameLogic::GenerateActiveSpikes(){
             activeSpikes.push_back(spike);
         }
 
-        bird.parameters.genspikes = false;
+        bird.parameters.setGenSpikes(false);
         spike.setX(gameWindow.getBorderThickness() + 10 + spikeSize);
         spike.setY(gameWindow.getHeight() - gameWindow.getBorderThickness() - spikeSize);
     }

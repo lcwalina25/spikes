@@ -38,7 +38,6 @@ class ParamBird {
     float getVel_X()const;
     float getGravity()const;
     Vector2 getCoordinates()const;
-    int getBounceCounter()const;
     float getX()const;
     float getY()const;
     BirdState getPreviousState()const;
@@ -50,7 +49,7 @@ class ParamBird {
     void setVel_X(const float& newVel_X);
     void setVel_Y(const float& newVel_Y);
     void setBounceCounter(const int& newBounceCounter);
-    
+    void setGenSpikes(const bool& newState);
     
     void SetState(const BirdState& newState);
     BirdState getState()const;

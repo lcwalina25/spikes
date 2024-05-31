@@ -113,9 +113,6 @@ float ParamBird::getX()const{
 float ParamBird::getY()const{
     return y;
 }
-int ParamBird::getBounceCounter()const{
-    return bounceCounter;
-}
 Vector2 ParamBird::getCoordinates()const{
     return coordinates;
 }
@@ -145,4 +142,8 @@ void ParamBird::setVel_Y(const float& newVel_Y){
 
 void ParamBird::setBounceCounter(const int& newBounceCounter){
     bounceCounter = newBounceCounter;
+}
+
+void ParamBird::setGenSpikes(const bool& newState){
+    genspikes = newState;
 }
