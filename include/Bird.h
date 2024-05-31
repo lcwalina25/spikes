@@ -6,7 +6,7 @@
 
 
 
-class Bird: public ParamBird
+class Bird
 {
     private:
         float initialX;
@@ -15,16 +15,22 @@ class Bird: public ParamBird
         int initialVel_Y = 0;
         int initialHow_many = 1;
         int initialNowe = 300;
-        
     public:
     // ParamBird movement_parameters;
     std::vector<Circle> animated_circles;
+
+    void new_position(float delta);
+
+    Vector2 get_bird_coordinates();
+
+    BirdState getState()const;
 
     void update_circles();
 
     Bird(float  x, float y, float mas, int vel_x, float vel_y, float size);
 
     void draw_bird();
+    void draw_trail_animation();
     void update(const float deltaTime);
 
     void Reset();
@@ -34,6 +40,8 @@ class Bird: public ParamBird
     int how_many = 1;
 
     int nowe = 300;
+
+    ParamBird parameters;
 
 
 

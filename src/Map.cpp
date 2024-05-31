@@ -42,7 +42,7 @@ void Map::Draw() {
     }
 
     DrawCircle(450, 450, 150, GRAY);
-    int number = bird.getBounceCounter();
+    int number = bird.parameters.getBounceCounter();
 
     DrawCenteredText(number, 450, 465, LIGHTGRAY);
     PowerUpAnimation();

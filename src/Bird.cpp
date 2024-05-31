@@ -21,8 +21,8 @@ void Bird::update_circles()
         how_many = 25;
 
         Vector2 center = get_bird_coordinates();
-        if(currentState != CollidedSpike){
-            animated_circles.push_back(Circle(center, size/2, GREEN));
+        if(parameters.currentState != CollidedSpike){
+            animated_circles.push_back(Circle(center, parameters.size/2, GREEN));
         }
     }
 
@@ -31,8 +31,9 @@ void Bird::update_circles()
 }
 
 Bird::Bird(float  x, float y, float mas, int vel_x, float vel_y, float size)
-    :ParamBird(x, y, mas, vel_x, vel_y, size), initialX(x), initialY(y), initialVel_X(vel_x)
+    :parameters(x, y, mas, vel_x, vel_y, size), initialX(x), initialY(y), initialVel_X(vel_x)
     {
+           
         Vector2 center = {x, y};
 
         animated_circles.push_back(Circle(center, size/2, GREEN));
@@ -43,11 +44,10 @@ std::vector<Circle>& Bird::get_circles()
     return animated_circles;
 }
 
-void Bird::draw_bird()
-{
-    Vector2 coordinates = get_bird_coordinates();
-    std::vector<Circle> circles = get_circles();
 
+void Bird::draw_trail_animation()
+{
+    std::vector<Circle> circles = get_circles();
     Vector2 center;
     float radius;
     for (auto& circle : circles)
@@ -56,11 +56,18 @@ void Bird::draw_bird()
         radius = circle.get_radius();
         DrawCircleV(center, radius, WHITE);
     }
+}
 
-    Rectangle body = {coordinates.x - (size / 2), coordinates.y - (size / 2), size, size};
-    Color birdColor = (currentState != CollidedSpike) ? RED : DARKGRAY;
+void Bird::draw_bird()
+{   float size = parameters.size;
+    Vector2 coordinates = get_bird_coordinates();
+
+    draw_trail_animation();
+
+    Rectangle body = {coordinates.x - (parameters.size / 2), coordinates.y - (size / 2), size, size};
+    Color birdColor = (parameters.currentState != CollidedSpike) ? RED : DARKGRAY;
     DrawRectangleRounded(body, 0.25, 50, birdColor);
-
+ 
     float eyeX;
     float eyeY = coordinates.y - (size / 4);
     Vector2 beakTip1;
@@ -78,10 +85,11 @@ void Bird::draw_bird()
     Vector2 tailbase1;
     Vector2 tailbase2;
 
-    if (currentState != BouncedRight)
+    if (parameters.currentState != BouncedRight)
     {
+        float size = parameters.size;
         eyeX = coordinates.x + (size / 4);
-        if(vel_y > 0 || currentStatePowerUp == DestroySpikes){
+        if(parameters.vel_y > 0 || parameters.currentStatePowerUp == DestroySpikes){
             beakTip1 = {coordinates.x + (3 * size / 4), coordinates.y - (size / 4)};
             beakBase11 = {coordinates.x + size / 2, coordinates.y - (size / 4)};
             beakBase21 = {coordinates.x + size / 2, coordinates.y};
@@ -121,7 +129,7 @@ void Bird::draw_bird()
     else
     {
         eyeX = coordinates.x - (size / 4);
-        if(vel_y > 0 || currentStatePowerUp == DestroySpikes){
+        if(parameters.vel_y > 0 || parameters.currentStatePowerUp == DestroySpikes){
             beakTip1 = {coordinates.x - (3 * size / 4), coordinates.y - (size / 4)};
             beakBase11 = {coordinates.x - size / 2, coordinates.y - (size / 4)};
             beakBase21 = {coordinates.x - size / 2, coordinates.y};
@@ -134,7 +142,7 @@ void Bird::draw_bird()
             wingBase1 =  {coordinates.x, coordinates.y};
             wingBase2 =  {coordinates.x + (2*size/5), coordinates.y};
             DrawTriangle(wingBase1, wingBase2, WingTip, {139, 0, 0, 255});
-            
+           
         }
         else{
             beakTip1 = {coordinates.x - (3 * size / 4), coordinates.y};
@@ -166,21 +174,6 @@ void Bird::draw_bird()
 
 }
 
-
-
-// void Bird::update() {
-//     if(vel_x < 0){
-//         currentState = BirdState::BouncedLeft;
-//         std::cout << "Bounced Left wall\n";
-//         genspikes = true;
-//     }
-//     else{
-//         currentState = BirdState::BouncedRight;
-//         std::cout << "Bounced Left wall\n";
-//         genspikes = true;
-//     }
-// }
-
 void Bird::update(const float deltaTime){
     new_position(deltaTime);
     update_circles();
@@ -188,13 +181,28 @@ void Bird::update(const float deltaTime){
 }
 
 void Bird::Reset() {
-    x = initialX;
-    y = initialY;
-    vel_x = initialVel_X;
-    vel_y = initialVel_Y;
-    currentState = Start;
+    parameters.x = initialX;
+    parameters.y = initialY;
+    parameters.vel_x = initialVel_X;
+    parameters.vel_y = initialVel_Y;
+    parameters.currentState = Start;
     how_many = initialHow_many;
     nowe = initialNowe;
     animated_circles.clear();
-    bounceCounter = 0;
+    parameters.bounceCounter = 0;
+}
+
+void Bird::new_position(float delta)
+{
+    parameters.new_position(delta);
+}
+
+BirdState Bird::getState()const
+{
+    return parameters.getState();
+}
+
+Vector2 Bird::get_bird_coordinates()
+{
+    return parameters.get_bird_coordinates();
 }

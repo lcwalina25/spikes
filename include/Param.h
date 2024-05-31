@@ -17,22 +17,18 @@ enum PowerUp{
 
 
 class ParamBird {
-protected:
+public:
 
     float mas; // Ball mass
     float vel_y; // Ball velocity in y direction
     const float gravity = 5; // Gravitational acceleration
     Vector2 coordinates;
-    BirdState currentState = Start;
     int bounceCounter=0;
     float x;
     float y;
     BirdState previousState;
-    float size;
     Window gameWindow;
-    PowerUp currentStatePowerUp;
 
-public:
     bool genspikes = false;
     float vel_x; // Ball velocity in x direction
 
@@ -54,4 +50,8 @@ public:
 
     Vector2 get_bird_coordinates();
     std::vector<Vector2> getBirdVertices();
+
+    BirdState currentState = Start;
+    float size;
+    PowerUp currentStatePowerUp;
 };

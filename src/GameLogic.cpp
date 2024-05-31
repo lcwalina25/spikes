@@ -11,10 +11,10 @@ std::vector<int> GameLogic::generateNumbers(){
     int number;
     int num;
 
-    if(bird.getBounceCounter() < 10 ){
+    if(bird.parameters.getBounceCounter() < 10 ){
         num = (rand()% 3)+1;
     }
-    else if(bird.getBounceCounter() >=10 && bird.getBounceCounter() <= 50){
+    else if(bird.parameters.getBounceCounter() >=10 && bird.parameters.getBounceCounter() <= 50){
         num = (rand()% 3)+3;
     }
     else{
@@ -48,7 +48,7 @@ void GameLogic::GenerateConstSpikes(){
 }
 
 void GameLogic::GenerateActiveSpikes(){
-    if(bird.detectChangeState() && bird.genspikes){
+    if(bird.parameters.detectChangeState() && bird.parameters.genspikes){
         numbers.clear();
         activeSpikes.clear();
         std::vector<int> numbers = generateNumbers();
@@ -67,7 +67,7 @@ void GameLogic::GenerateActiveSpikes(){
             activeSpikes.push_back(spike);
         }
 
-        bird.genspikes = false;
+        bird.parameters.genspikes = false;
         spike.setX(gameWindow.getBorderThickness() + 10 + spikeSize);
         spike.setY(gameWindow.getHeight() - gameWindow.getBorderThickness() - spikeSize);
     }
@@ -113,7 +113,7 @@ bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
 
             if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
                 std::cout << "Power Up" << std::endl;
-                bird.SetStatePowerUp(DestroySpikes);
+                bird.parameters.SetStatePowerUp(DestroySpikes);
                 return true;
             }
         }
@@ -161,7 +161,7 @@ std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
         std::vector<std::pair<Vector2, Vector2>> laser_param = laser_parameters();
         return laser_param;
     }
-    bird.SetStatePowerUp(Nothing);
+    bird.parameters.SetStatePowerUp(Nothing);
     Vector2 x = {0, 0};
     Vector2 y = {0, 0};
     std::vector<std::pair<Vector2, Vector2>> no_line_params;
@@ -199,7 +199,7 @@ void GameLogic::CheckCollision(const int spikeAngle, Spike spike){
         const Vector2& spikeSegmentStart = spikeVertices[i];
         const Vector2& spikeSegmentEnd = spikeVertices[i + 1];
 
-        const std::vector<Vector2>& birdVertices = bird.getBirdVertices();
+        const std::vector<Vector2>& birdVertices = bird.parameters.getBirdVertices();
         size_t birdVerticesSize = birdVertices.size();
 
         for (size_t j = 0; j < birdVerticesSize - 1; ++j) {
@@ -208,7 +208,7 @@ void GameLogic::CheckCollision(const int spikeAngle, Spike spike){
 
             if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
                 std::cout << "Collision detected" << std::endl;
-                bird.SetState(CollidedSpike);
+                bird.parameters.SetState(CollidedSpike);
             }
         }
     }
