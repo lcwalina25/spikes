@@ -89,7 +89,7 @@ void Bird::draw_bird()
     {
         float size = parameters.size;
         eyeX = coordinates.x + (size / 4);
-        if(parameters.getVel_Y() > 0 || parameters.currentStatePowerUp == DestroySpikes){
+        if(parameters.vel_y > 0 || parameters.currentStatePowerUp == DestroySpikes){
             beakTip1 = {coordinates.x + (3 * size / 4), coordinates.y - (size / 4)};
             beakBase11 = {coordinates.x + size / 2, coordinates.y - (size / 4)};
             beakBase21 = {coordinates.x + size / 2, coordinates.y};
@@ -129,7 +129,7 @@ void Bird::draw_bird()
     else
     {
         eyeX = coordinates.x - (size / 4);
-        if(parameters.getVel_Y() > 0 || parameters.currentStatePowerUp == DestroySpikes){
+        if(parameters.vel_y > 0 || parameters.currentStatePowerUp == DestroySpikes){
             beakTip1 = {coordinates.x - (3 * size / 4), coordinates.y - (size / 4)};
             beakBase11 = {coordinates.x - size / 2, coordinates.y - (size / 4)};
             beakBase21 = {coordinates.x - size / 2, coordinates.y};
@@ -181,15 +181,15 @@ void Bird::update(const float deltaTime){
 }
 
 void Bird::Reset() {
-    parameters.setX(initialX);
-    parameters.setY(initialY);
-    parameters.setVel_X(initialVel_X);
-    parameters.setVel_Y(initialVel_Y);
+    parameters.x = initialX;
+    parameters.y = initialY;
+    parameters.vel_x = initialVel_X;
+    parameters.vel_y = initialVel_Y;
     parameters.currentState = Start;
     how_many = initialHow_many;
     nowe = initialNowe;
     animated_circles.clear();
-    parameters.setBounceCounter(0);
+    parameters.bounceCounter = 0;
 }
 
 void Bird::new_position(float delta)

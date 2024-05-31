@@ -17,7 +17,7 @@ enum PowerUp{
 
 
 class ParamBird {
-    private:
+public:
 
     float mas; // Ball mass
     float vel_y; // Ball velocity in y direction
@@ -28,30 +28,12 @@ class ParamBird {
     float y;
     BirdState previousState;
     Window gameWindow;
+
     bool genspikes = false;
     float vel_x; // Ball velocity in x direction
-    public:
-    ParamBird(float  x, float y, float mas, int vel_x, float vel_y, float size);
-    
-    float getMass()const;
-    float getVel_Y()const;
-    float getVel_X()const;
-    float getGravity()const;
-    Vector2 getCoordinates()const;
-    int getBounceCounter()const;
-    float getX()const;
-    float getY()const;
-    BirdState getPreviousState()const;
-    Window getGameWindow()const;
-    bool genSpikes()const;
 
-    void setX(const float& newX);
-    void setY(const float& newY);
-    void setVel_X(const float& newVel_X);
-    void setVel_Y(const float& newVel_Y);
-    void setBounceCounter(const int& newBounceCounter);
-    
-    
+    ParamBird(float  x, float y, float mas, int vel_x, float vel_y, float size);
+
     void SetState(const BirdState& newState);
     BirdState getState()const;
     int getBounceCounter() const;
