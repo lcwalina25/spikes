@@ -4,10 +4,11 @@
 #include <assert.h>
 #include <iostream>
 
-Game::Game(std::string title, Color bgcolor, Map& gameMap): bgcolor(bgcolor), map(gameMap)
+Game::Game(std::string title, Color bgcolor): bgcolor(bgcolor)
 {
 	assert(!GetWindowHandle());	//If assertion triggers : Window is already opened
     gameWindow.createWindow();
+	Map map();
 }
 
 Game::~Game() noexcept
