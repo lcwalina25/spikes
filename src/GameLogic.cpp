@@ -1,6 +1,7 @@
 #include "../include/GameLogic.h"
 #include <set>
 #include <iostream>
+#include <algorithm>
 
 
 GameLogic::GameLogic(Bird& bird): bird(bird), gameWindow(Window()) {}
@@ -124,10 +125,19 @@ bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
 
 
 void GameLogic::DestroySpike() {
-        // Determine the angle based on the bird's state
         int spikeAngle = (bird.getState() == BirdState::BouncedRight) ? 90 : 270;
         for (auto& spike : activeSpikes) {
-            if (CheckCollisionPowerUp(spikeAngle, spike)) 
+        activeSpikes.erase(
+        std::remove_if(activeSpikes.begin(), activeSpikes.end(),
+            [](const Spike& spike) {
+                float x = spike.getX();
+                return (x <= 38 || x >= 863);
+            }
+        ),
+        activeSpikes.end()
+    );
+            std::cout<<spike.getX()<<std::endl;
+            if (CheckCollisionPowerUp(spikeAngle, spike))
             {
                 float current_x = spike.getX();
                 Color current_color = spike.getColor();
@@ -141,17 +151,15 @@ void GameLogic::DestroySpike() {
                 {
                     if(bird.getState() == BouncedLeft)
                         {
-                            spike.setX(current_x+1);
+                            spike.setX(current_x+0.5);
                         }
                     else
                         {
-                            spike.setX(current_x-1);
+                            spike.setX(current_x-0.5);
                         }
                 }
-            } 
+            }
         }
-
-        
     }
 
 std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
@@ -170,8 +178,7 @@ std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
 }
 
 
- std::vector<std::pair<Vector2, Vector2>> GameLogic::laser_parameters()
- {  
+ std::vector<std::pair<Vector2, Vector2>> GameLogic::laser_parameters(){
     std::vector<std::pair<Vector2, Vector2>> laser_params;
 
     Vector2 params = bird.get_bird_coordinates();
