@@ -190,6 +190,7 @@ void Bird::Reset() {
     nowe = initialNowe;
     animated_circles.clear();
     parameters.setBounceCounter(0);
+    parameters.setPowerUpCounter(0);
 }
 
 void Bird::new_position(float delta)

@@ -33,18 +33,19 @@ std::vector<int> GameLogic::generateNumbers(){
 
 void GameLogic::GenerateConstSpikes(){
     constSpikes.clear();
+    const int space = 10;
     for (int i = 0; i < 20; i++) {
         if(i < 10){
             spike.setY(gameWindow.getBorderThickness() + spikeSize);
-            spike.setX(gameWindow.getBorderThickness() + 10 + spikeSize + i * spikeSize*2);
+            spike.setX(gameWindow.getBorderThickness() + space + spikeSize + i * spikeSize*2);
         }
         else{
             spike.setY(gameWindow.getHeight() - gameWindow.getBorderThickness() - spikeSize);
-            spike.setX(gameWindow.getBorderThickness() + 10 + spikeSize + (i-10) * spikeSize*2);
+            spike.setX(gameWindow.getBorderThickness() + space + spikeSize + (i-10) * spikeSize*2);
         }
         constSpikes.push_back(spike);
     }
-    spike.setX(gameWindow.getBorderThickness() + 10 + spikeSize);
+    spike.setX(gameWindow.getBorderThickness() + space + spikeSize);
     spike.setY(gameWindow.getHeight() - gameWindow.getBorderThickness() - spikeSize);
 }
 

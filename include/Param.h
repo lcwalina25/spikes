@@ -24,6 +24,7 @@ class ParamBird {
     const float gravity = 5; // Gravitational acceleration
     Vector2 coordinates;
     int bounceCounter=0;
+    int powerUpCounter=0;
     float x;
     float y;
     BirdState previousState;
@@ -49,11 +50,13 @@ class ParamBird {
     void setVel_X(const float& newVel_X);
     void setVel_Y(const float& newVel_Y);
     void setBounceCounter(const int& newBounceCounter);
+    void setPowerUpCounter(const int& newPowerUpCounter);
     void setGenSpikes(const bool& newState);
     
     void SetState(const BirdState& newState);
     BirdState getState()const;
     int getBounceCounter() const;
+    int getPowerUpCounter() const;
     
     
     void SetStatePowerUp(const PowerUp& newState);

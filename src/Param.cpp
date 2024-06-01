@@ -22,6 +22,7 @@ void ParamBird::new_position(float delta_time)
         vel_x = vel_x * (-1);
         if(currentState != CollidedSpike){
             bounceCounter ++;
+            powerUpCounter ++;
             genspikes = true;
 
             if(vel_x < 0){
@@ -144,6 +145,13 @@ void ParamBird::setBounceCounter(const int& newBounceCounter){
     bounceCounter = newBounceCounter;
 }
 
+void ParamBird::setPowerUpCounter(const int& newPowerUpCounter){
+    powerUpCounter = newPowerUpCounter;
+}
 void ParamBird::setGenSpikes(const bool& newState){
     genspikes = newState;
+}
+
+int ParamBird::getPowerUpCounter()const{
+    return powerUpCounter;
 }

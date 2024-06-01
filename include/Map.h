@@ -16,6 +16,7 @@ class Map: public GameLogic{
         Bird getBird() const;
         void Draw();
         void DrawCenteredText(int number, int centerX, int centerY, Color color);
+        void DrawPowerupBar();
 
         void update();
         void PowerUpAnimation();

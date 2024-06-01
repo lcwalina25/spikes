@@ -46,6 +46,7 @@ void Map::Draw() {
 
     DrawCenteredText(number, 450, 465, LIGHTGRAY);
     PowerUpAnimation();
+    DrawPowerupBar();
 }
 
 void Map::DrawCenteredText(int number, int centerX, int centerY, Color color) {
@@ -69,6 +70,32 @@ void Map::DrawCenteredText(int number, int centerX, int centerY, Color color) {
 
     DrawText(text, x, y, fontSize, color);
     
+}
+
+void Map::DrawPowerupBar() {
+    int number = bird.parameters.getPowerUpCounter();
+    const Color DARKYELLOW = { 204, 204, 0, 255 };
+    Color barColor;
+    if (number < 7) {
+        barColor = GREEN;
+    } else if (number < 14) {
+        barColor = DARKYELLOW; 
+    } else {
+        barColor = RED;
+    }
+
+    Vector2 position = { GetScreenWidth() - 220, 20 };
+    float barWidth = 200;
+    float barHeight = 20;
+    float filledWidth = (number / 20) * barWidth;
+
+    DrawRectangle(position.x, position.y, barWidth, barHeight, LIGHTGRAY);
+
+    DrawRectangle(position.x, position.y, filledWidth, barHeight, barColor);
+
+    if (number >= 20) {
+        bird.parameters.setPowerUpCounter(0); 
+    }
 }
 
 void Map::PowerUpAnimation()
