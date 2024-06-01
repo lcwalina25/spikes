@@ -206,3 +206,24 @@ Vector2 Bird::get_bird_coordinates()
 {
     return parameters.get_bird_coordinates();
 }
+
+Bird& Bird::operator=(const Bird& other) {
+    // Check for self-assignment
+    if (this == &other) {
+        return *this;
+    }
+
+    // Copy parameters
+    // parameters = other.parameters;
+    initialX = other.initialX;
+    initialY = other.initialY;
+    initialVel_X = other.initialVel_X;
+    initialVel_Y = other.initialVel_Y;
+    initialHow_many = other.initialHow_many;
+    initialNowe = other.initialNowe;
+    how_many = other.how_many;
+    nowe = other.nowe;
+    animated_circles = other.animated_circles;
+
+    return *this;
+}

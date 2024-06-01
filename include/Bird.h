@@ -43,6 +43,8 @@ class Bird
 
     ParamBird parameters;
 
+    Bird& operator=(const Bird& other);
+
 
 
 };
