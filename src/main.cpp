@@ -10,11 +10,7 @@ int main(void)
 {
     std::srand(std::time(0));
     SetTargetFPS(200);
-
-    Bird bird(450, 400, 100, -18 ,0, 60);
-    Map map(bird);
-    Game game("Game", LIGHTGRAY, map);
-    Menu menu(game, bird);
+    Menu menu;
 
     while (!WindowShouldClose())
     {

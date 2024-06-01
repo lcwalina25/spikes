@@ -1,6 +1,6 @@
 #include "../include/menu.h"
 
-Menu::Menu(Game& igame, Bird& ibird) : game(igame), bird(ibird)
+Menu::Menu() : game("Game", LIGHTGRAY, bird), bird(450, 400, 100, -18 ,0, 60)
 {
 //     initialBird = ibird;
 //     initialGame = igame;

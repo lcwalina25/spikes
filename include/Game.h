@@ -8,7 +8,7 @@
 class Game
 {
 public:
-	Game(std::string title, Color bgcolor, Map& gameMap);
+	Game(std::string title, Color bgcolor, Bird& bird);
 	Game(const Game& other) = delete;
 	Game& operator=(const Game& other) = delete;
 	~Game() noexcept;
@@ -20,6 +20,6 @@ private:
 	void Update(Bird& bird);
 	void Draw(Bird& bird);
 	Color bgcolor;
-	Map& map;
+	Map map;
 	Window gameWindow;
 };

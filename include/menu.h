@@ -13,15 +13,16 @@ enum MenuOption {
 
 class Menu {
 public:
-    Menu(Game& igame, Bird& ibird);
+    Menu();
     ~Menu();
     void Update();
     void Draw();
     MenuOption GetSelectedOption() const;
+    Bird bird;
+
 
 private:
-    Game& game;
-    Bird& bird;
+    Game game;
     // Game& initialGame;
     // Bird& initialBird;
     Window gameWindow;
