@@ -19,5 +19,6 @@ class Map: public GameLogic{
 
         void update();
         void PowerUpAnimation();
+        void setBird(const Bird& newBird);
 
 };

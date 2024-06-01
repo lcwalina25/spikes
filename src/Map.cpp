@@ -97,3 +97,7 @@ void Map::update(){
 	CheckConstCollision();
     Draw();
 }
+
+// void Map::setBird(const Bird& newBird){
+//     bird = newBird;
+// }
