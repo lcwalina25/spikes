@@ -18,7 +18,7 @@ void Map::Draw() {
 
     GenerateConstSpikes();
     // power up
-    
+
 
 
     for(Spike constSpike : constSpikes){
@@ -69,17 +69,17 @@ void Map::DrawCenteredText(int number, int centerX, int centerY, Color color) {
     int y = centerY - textHeight / 2;
 
     DrawText(text, x, y, fontSize, color);
-    
+
 }
 
 void Map::DrawPowerupBar() {
     int number = bird.parameters.getPowerUpCounter();
     const Color DARKYELLOW = { 204, 204, 0, 255 };
     Color barColor;
-    if (number < 7) {
+    if (number < 3) {
         barColor = GREEN;
-    } else if (number < 14) {
-        barColor = DARKYELLOW; 
+    } else if (number < 7) {
+        barColor = DARKYELLOW;
     } else {
         barColor = RED;
     }
@@ -87,14 +87,14 @@ void Map::DrawPowerupBar() {
     Vector2 position = { GetScreenWidth() - 220, 20 };
     float barWidth = 200.0f;
     float barHeight = 20.0f;
-    float filledWidth = (number / 20.0f) * barWidth;
+    float filledWidth = (number / 10.0f) * barWidth;
 
-    DrawRectangle(position.x, position.y, barWidth, barHeight, LIGHTGRAY);
+    DrawRectangle(position.x, position.y, barWidth, barHeight, WHITE);
 
     DrawRectangle(position.x, position.y, filledWidth, barHeight, barColor);
 
-    if (number >= 20) {
-        bird.parameters.setPowerUpCounter(0); 
+    if (number >= 10) {
+        bird.parameters.setPowerUpCounter(0);
     }
 }
 
@@ -105,7 +105,7 @@ void Map::PowerUpAnimation()
     Vector2 param_first_point = {line_params[0].first.x, line_params[0].first.y};
     Vector2 param_second_point = {line_params[0].second.x, line_params[0].second.y};
 
-    DrawLineEx(param_first_point, param_second_point, 10.0f, BLACK);      
+    DrawLineEx(param_first_point, param_second_point, 10.0f, BLACK);
 }
 
 
