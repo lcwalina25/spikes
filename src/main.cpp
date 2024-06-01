@@ -15,12 +15,7 @@ int main(void)
     while (!WindowShouldClose())
     {
         BeginDrawing();
-        // menu.Update();
-        if (menu.GetSelectedOption() == QUIT) {
-            break;
-        }
         menu.Draw();
-        // game.Tick(bird);
         EndDrawing();
     }
 
