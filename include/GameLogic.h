@@ -27,6 +27,6 @@ class GameLogic{
         std::vector<std::pair<Vector2, Vector2>> CheckIfPowerUp();
 
         std::vector<std::pair<Vector2, Vector2>> laser_parameters();
-
+        void usePowerUp();
 
 };
