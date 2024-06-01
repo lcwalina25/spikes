@@ -35,6 +35,7 @@ void Menu::Update()
     }
     else if (CheckCollisionPointRec(mousePosition, quitButton) && isMouseClicked && selectedOption == NONE) {
     selectedOption = QUIT;
+    gameWindow.closeWindow();
     std::cout << "Quit the game" << std::endl;
     }
     else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && bird.getState() == CollidedSpike && selectedOption == PLAY) {
@@ -74,10 +75,16 @@ void Menu::Draw()
     }
     else if(selectedOption == PLAY){
         game.Tick(bird);
+        
         if( bird.getState() == CollidedSpike){
             DrawRectangleRounded({200, 200, 500, 400}, 0.5, 100, RAYWHITE);
 
             DrawText("UR TOO BAD  ", gameWindow.getWidth() / 2 - MeasureText("UR TOO BAD", 60) / 2, 250, 60, BLACK);
+            int score = bird.parameters.getBounceCounter();
+            std::string scoreText = "Score: " + std::to_string(score);
+            DrawText(scoreText.c_str(), gameWindow.getWidth() / 2 - MeasureText(scoreText.c_str(), 40) / 2, 320, 40, BLACK);
+
+
             DrawText((CheckCollisionPointRec(GetMousePosition(), exitButton)) ? "> Exit" : "Exit", exitButton.x, exitButton.y, 40, RED);
             DrawText((CheckCollisionPointRec(GetMousePosition(), playAgain)) ? "> Play Again" : "Play again", playAgain.x, playAgain.y, 40, BLACK);
 
