@@ -85,9 +85,9 @@ void Map::DrawPowerupBar() {
     }
 
     Vector2 position = { GetScreenWidth() - 220, 20 };
-    float barWidth = 200;
-    float barHeight = 20;
-    float filledWidth = (number / 20) * barWidth;
+    float barWidth = 200.0f;
+    float barHeight = 20.0f;
+    float filledWidth = (number / 20.0f) * barWidth;
 
     DrawRectangle(position.x, position.y, barWidth, barHeight, LIGHTGRAY);
 
