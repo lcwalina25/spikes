@@ -11,6 +11,13 @@ enum MenuOption {
     NONE
 };
 
+enum BirdColor {
+    COLOR1,
+    COLOR2,
+    COLOR3,
+    COLOR4
+};
+
 class Menu {
 public:
     Menu();
@@ -32,4 +39,9 @@ private:
     Rectangle exitButton;
     Rectangle playAgain;
     MenuOption selectedOption;
+    Rectangle blueButton;
+    Rectangle redButton;
+    Rectangle greenButton;
+    Rectangle blackButton;
+    BirdColor selectedColor;
 };
