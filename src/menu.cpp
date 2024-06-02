@@ -30,6 +30,7 @@ Menu::~Menu()
 
 void Menu::Update()
 {
+    std::vector<int> currentColor = {240, 0, 0, 255};
     Vector2 mousePosition = GetMousePosition();
     bool isMouseClicked = IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
 
@@ -38,6 +39,7 @@ void Menu::Update()
         game.Reset(bird);
         music = LoadMusicStream("../sounds/gra.wav"); //muzyka do grania
         musicChanged = false;
+        // bird.setBirdColor(currentColor);
         std::cout << "PLAY" << std::endl;
     }
     else if (CheckCollisionPointRec(mousePosition, optionsButton) && isMouseClicked && selectedOption == NONE) {
@@ -69,29 +71,30 @@ void Menu::Update()
     if (selectedOption == OPTIONS) {
         if (CheckCollisionPointRec(mousePosition, blackButton) && isMouseClicked) {
             selectedColor = COLOR1;
-            // bird.setColor(BLACK);
-            std::cout << "Selected color: BLACK" << std::endl;
+            // currentColor = {0, 0, 0, 255};
+            // std::cout << "Selected color: BLACK" << std::endl;
         }
         else if (CheckCollisionPointRec(mousePosition, redButton) && isMouseClicked) {
             selectedColor = COLOR2;
-            // bird.setColor(RED);
-            std::cout << "Selected color: RED" << std::endl;
+            // currentColor = {240, 0, 0, 255};
+            // std::cout << "Selected color: RED" << std::endl;
         }
         else if (CheckCollisionPointRec(mousePosition, greenButton) && isMouseClicked) {
             selectedColor = COLOR3;
-            // bird.setColor(GREEN);
-            std::cout << "Selected color: GREEN" << std::endl;
+            // currentColor = {0, 133, 0, 255};
+            // std::cout << "Selected color: GREEN" << std::endl;
         }
         else if (CheckCollisionPointRec(mousePosition, blueButton) && isMouseClicked) {
             selectedColor = COLOR4;
-            // bird.setColor(BLUE);
-            std::cout << "Selected color: BLUE" << std::endl;
+            // currentColor = {0, 0, 0, 255};
+            // std::cout << "Selected color: BLUE" << std::endl;
         }
     }
 }
 
 void Menu::Draw()
 {
+
     float colorButtonY = 300.0f; // Lowered the starting Y position
     if (selectedOption == NONE) {
         ClearBackground(RAYWHITE);
@@ -99,8 +102,22 @@ void Menu::Draw()
         DrawText((CheckCollisionPointRec(GetMousePosition(), playButton)) ? "> Play" : "Play", playButton.x, playButton.y, 40, DARKGRAY);
         DrawText((CheckCollisionPointRec(GetMousePosition(), optionsButton)) ? "> Options" : "Options", optionsButton.x, optionsButton.y, 40, DARKGRAY);
         DrawText((CheckCollisionPointRec(GetMousePosition(), quitButton)) ? "> Quit" : "Quit", quitButton.x, quitButton.y, 40, RED);
-    }
-    else if (selectedOption == PLAY) {
+        }
+        else if (selectedOption == PLAY) {
+        std::vector<int> currentColor;
+        if (selectedColor == COLOR1) {
+            currentColor = {50, 50, 50, 255};
+        }
+        else if (selectedColor == COLOR2) {
+            currentColor = {240, 0, 0, 255};
+        }
+        else if (selectedColor == COLOR3) {
+            currentColor = {0, 133, 0, 255};
+        }
+        else if (selectedColor == COLOR4) {
+            currentColor = {0, 128, 255, 255};
+        }
+        bird.setBirdColor(currentColor);
         game.Tick(bird);
 
         if (bird.getState() == CollidedSpike) {

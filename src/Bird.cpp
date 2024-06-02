@@ -59,9 +59,9 @@ void Bird::draw_trail_animation()
 }
 
 
-void Bird::setBirdColor(std::vector<int> color)
+void Bird::setBirdColor(std::vector<int> newColor)
 {
-    color = color;
+    color = newColor;
 }
 
 std::vector<int> Bird::getWingColor() const
@@ -69,8 +69,8 @@ std::vector<int> Bird::getWingColor() const
     std::vector<int> darkerColor;
     for(auto& c : color)
     {
-        int newColor = c - 100; // decrease each color component by 10
-        if(newColor < 0) // ensure color component is not negative
+        int newColor = c - 100; 
+        if(newColor < 0)
         {
             newColor = 0;
         }

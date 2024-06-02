@@ -43,7 +43,7 @@ private:
     Rectangle redButton;
     Rectangle greenButton;
     Rectangle blackButton;
-    BirdColor selectedColor;
+    BirdColor selectedColor = COLOR1;
 
     Music music;
     bool musicChanged;
