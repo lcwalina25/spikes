@@ -215,7 +215,8 @@ void Bird::Reset() {
     parameters.setBounceCounter(0);
     parameters.setPowerUpCounter(0);
     parameters.SetStatePowerUp(Nothing);
-    InitialTimeCounter = 1000;
+    parameters.setTimeCounter(InitialTimeCounter);
+    parameters.setInitialTimeCounter(InitialTimeCounter);
 }
 
 void Bird::new_position(float delta)
@@ -252,26 +253,4 @@ Bird& Bird::operator=(const Bird& other) {
     animated_circles = other.animated_circles;
 
     return *this;
-}
-
-void Bird::PowerUpTimeCounter(){
-    if(parameters.GetStatePowerUp() == DestroySpikes){
-        TimeCounter --;
-
-        }
-    if(TimeCounter == 0){
-        parameters.SetStatePowerUp(Nothing);
-    }
-}
-
-void Bird::setInitialTimeCounter(const int& newTime){
-    InitialTimeCounter = newTime;
-}
-
-int Bird::getInitialTimeCounter()const{
-    return InitialTimeCounter;
-}
-
-int Bird::getTimeCounter()const{
-    return TimeCounter;
 }

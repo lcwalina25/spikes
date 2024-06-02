@@ -17,7 +17,7 @@ class Bird
         int initialNowe = 300;
         std::vector<int> color = {240, 0, 0, 255};
         int InitialTimeCounter = 1000;
-        int TimeCounter = 1000;
+        int InitialPowerUpCounter = 0;
     public:
     // ParamBird movement_parameters;
     std::vector<Circle> animated_circles;
