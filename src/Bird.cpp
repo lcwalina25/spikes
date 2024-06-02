@@ -33,7 +33,7 @@ void Bird::update_circles()
 Bird::Bird(float  x, float y, float mas, int vel_x, float vel_y, float size)
     :parameters(x, y, mas, vel_x, vel_y, size), initialX(x), initialY(y), initialVel_X(vel_x)
     {
-           
+
         Vector2 center = {x, y};
 
         animated_circles.push_back(Circle(center, size/2, GREEN));
@@ -58,6 +58,12 @@ void Bird::draw_trail_animation()
     }
 }
 
+
+void Bird::setBirdColor(std::vector<int> color)
+{
+    color = color;
+}
+
 void Bird::draw_bird()
 {   float size = parameters.size;
     Vector2 coordinates = get_bird_coordinates();
@@ -67,7 +73,7 @@ void Bird::draw_bird()
     Rectangle body = {coordinates.x - (parameters.size / 2), coordinates.y - (size / 2), size, size};
     Color birdColor = (parameters.currentState != CollidedSpike) ? RED : DARKGRAY;
     DrawRectangleRounded(body, 0.25, 50, birdColor);
- 
+
     float eyeX;
     float eyeY = coordinates.y - (size / 4);
     Vector2 beakTip1;
@@ -76,7 +82,7 @@ void Bird::draw_bird()
     Vector2 beakTip2;
     Vector2 beakBase12;
     Vector2 beakBase22;
-    
+
     Vector2 WingTip;
     Vector2 wingBase1;
     Vector2 wingBase2;
@@ -102,8 +108,8 @@ void Bird::draw_bird()
             wingBase1 =  {coordinates.x, coordinates.y};
             wingBase2 =  {coordinates.x - (2*size/5), coordinates.y};
             DrawTriangle(WingTip, wingBase2, wingBase1, {139, 0, 0, 255});
-            
-        
+
+
         }
         else{
             beakTip1 = {coordinates.x + (3 * size / 4), coordinates.y};
@@ -118,13 +124,13 @@ void Bird::draw_bird()
             wingBase1 =  {coordinates.x, coordinates.y};
             wingBase2 =  {coordinates.x - (2*size/5), coordinates.y};
             DrawTriangle(wingBase1, wingBase2, WingTip, {139, 0, 0, 255});
-        
+
         }
         tailTip = {coordinates.x - (3 * size / 4), coordinates.y - (size / 4)};
         tailbase1 = {coordinates.x - size / 2, coordinates.y - (size / 4)};
         tailbase2 = {coordinates.x - size / 2, coordinates.y};
         DrawTriangle(tailbase2, tailbase1, tailTip, RED);
-    
+
     }
     else
     {
@@ -142,7 +148,7 @@ void Bird::draw_bird()
             wingBase1 =  {coordinates.x, coordinates.y};
             wingBase2 =  {coordinates.x + (2*size/5), coordinates.y};
             DrawTriangle(wingBase1, wingBase2, WingTip, {139, 0, 0, 255});
-           
+
         }
         else{
             beakTip1 = {coordinates.x - (3 * size / 4), coordinates.y};
@@ -158,14 +164,14 @@ void Bird::draw_bird()
             wingBase2 =  {coordinates.x + (2*size/5), coordinates.y};
             DrawTriangle(WingTip, wingBase2, wingBase1, {139, 0, 0, 255});
         }
-        
+
         tailTip = {coordinates.x + (3 * size / 4), coordinates.y - (size / 4)};
         tailbase1 = {coordinates.x + size / 2, coordinates.y - (size / 4)};
         tailbase2 = {coordinates.x + size / 2, coordinates.y};
         DrawTriangle(tailTip, tailbase1, tailbase2, RED);
     }
 
-    
+
 
     Vector2 eyeCenter = {eyeX, eyeY};
     float eyeRadius = size / 10;
