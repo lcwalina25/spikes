@@ -8,8 +8,8 @@ public:
     SoundManager();
     const std::string& getSoundPath(const std::string& soundName) const;
     void setCurrentMusic(std::string newmusic);
-    std::string getCurrentMusicStr() const;
-    Music getCurrentMusicMusic() const;
+    const char* getCurrentMusicStr() const;
+    Music& getCurrentMusicMusic();
 
     Music CurrentMusic;
     bool musicChanged;
