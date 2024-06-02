@@ -16,7 +16,7 @@ class Bird
         int initialHow_many = 1;
         int initialNowe = 300;
         std::vector<int> color = {240, 0, 0, 255};
-        int InitialTimeCounter = 1000;
+        int InitialTimeCounter = 600;
         int InitialPowerUpCounter = 0;
     public:
     // ParamBird movement_parameters;
