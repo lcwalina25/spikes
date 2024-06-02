@@ -18,7 +18,7 @@ Menu::Menu() : game("Game", LIGHTGRAY, bird), bird(450, 400, 100, -18, 0, 60)
 
     selectedOption = NONE;
 
-    InitAudioDevice();              
+    InitAudioDevice();
     music = LoadMusicStream("../sounds/intro.wav");  // intro
     PlayMusicStream(music);
 }
@@ -30,7 +30,7 @@ Menu::~Menu()
 
 void Menu::Update()
 {
-    std::vector<int> currentColor = {240, 0, 0, 255};
+    std::vector<unsigned char> currentColor = {240, 0, 0, bird.getTransparency()};
     Vector2 mousePosition = GetMousePosition();
     bool isMouseClicked = IsMouseButtonPressed(MOUSE_LEFT_BUTTON);
 
@@ -105,18 +105,18 @@ void Menu::Draw()
         DrawText((CheckCollisionPointRec(GetMousePosition(), quitButton)) ? "> Quit" : "Quit", quitButton.x, quitButton.y, 40, RED);
         }
         else if (selectedOption == PLAY) {
-        std::vector<int> currentColor;
+        std::vector<unsigned char> currentColor;
         if (selectedColor == COLOR1) {
-            currentColor = {50, 50, 50, 255};
+            currentColor = {50, 50, 50, bird.getTransparency()};
         }
         else if (selectedColor == COLOR2) {
-            currentColor = {240, 0, 0, 255};
+            currentColor = {240, 0, 0, bird.getTransparency()};
         }
         else if (selectedColor == COLOR3) {
-            currentColor = {0, 133, 0, 255};
+            currentColor = {0, 133, 0, bird.getTransparency()};
         }
         else if (selectedColor == COLOR4) {
-            currentColor = {0, 128, 255, 255};
+            currentColor = {0, 128, 255, bird.getTransparency()};
         }
         bird.setBirdColor(currentColor);
         game.Tick(bird);
