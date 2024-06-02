@@ -16,6 +16,8 @@ class Bird
         int initialHow_many = 1;
         int initialNowe = 300;
         std::vector<int> color = {240, 0, 0, 255};
+        int InitialTimeCounter = 1000;
+        int TimeCounter = 1000;
     public:
     // ParamBird movement_parameters;
     std::vector<Circle> animated_circles;
@@ -47,6 +49,11 @@ class Bird
     Bird& operator=(const Bird& other);
 
     void setBirdColor(std::vector<int> color);
+    void PowerUpTimeCounter();
+    int getTimeCounter()const;
+    void setInitialTimeCounter(const int& newTime);
+    int getInitialTimeCounter()const;
+
 
     std::vector<int> getWingColor() const;
 

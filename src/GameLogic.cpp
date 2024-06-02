@@ -114,8 +114,8 @@ bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
         const Vector2& spikeSegmentEnd = spikeVertices[i + 1];
 
             if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
-                std::cout << "Power Up" << std::endl;
                 bird.parameters.SetStatePowerUp(DestroySpikes);
+                // std::cout << "Power Up" << std::endl;
                 return true;
             }
         }
@@ -137,7 +137,8 @@ void GameLogic::DestroySpike() {
         ),
         activeSpikes.end()
     );
-            std::cout<<spike.getX()<<std::endl;
+            // std::cout<<spike.getX()<<std::endl;
+            // bird.parameters.SetStatePowerUp(DestroySpikes);
             if (CheckCollisionPowerUp(spikeAngle, spike))
             {
                 float current_x = spike.getX();
@@ -158,12 +159,12 @@ void GameLogic::DestroySpike() {
 
 std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
 {
-    if(bird.getState() != CollidedSpike && IsKeyDown(KEY_ENTER)){
+    if(bird.getState() != CollidedSpike && IsKeyDown(KEY_ENTER) && bird.parameters.GetStatePowerUp() == PowerUpReady){
         DestroySpike();
+        // bird.parameters.SetStatePowerUp(DestroySpikes);
         std::vector<std::pair<Vector2, Vector2>> laser_param = laser_parameters();
         return laser_param;
     }
-    bird.parameters.SetStatePowerUp(Nothing);
     Vector2 x = {0, 0};
     Vector2 y = {0, 0};
     std::vector<std::pair<Vector2, Vector2>> no_line_params;
@@ -221,4 +222,14 @@ void GameLogic::usePowerUp(){
     while(number == 10 && activeSpikes.size() < len_spikes){
         CheckIfPowerUp();
     }
+}
+
+void GameLogic::powerUpMenagement(){
+    if(bird.parameters.GetStatePowerUp() == Nothing && bird.parameters.getPowerUpCounter() == 10){
+        bird.parameters.SetStatePowerUp(PowerUpReady);
+        std::cout << "POWER-Ready\n";
+    }
+    // else if(bird.parameters.GetStatePowerUp() == PowerUpReady){
+
+    // }
 }
