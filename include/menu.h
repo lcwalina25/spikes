@@ -44,4 +44,7 @@ private:
     Rectangle greenButton;
     Rectangle blackButton;
     BirdColor selectedColor;
+
+    Music music;
+    bool musicChanged;
 };

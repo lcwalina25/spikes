@@ -17,6 +17,10 @@ Menu::Menu() : game("Game", LIGHTGRAY, bird), bird(450, 400, 100, -18, 0, 60)
     blueButton = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Blue", 40) / 2, colorButtonY + 150, static_cast<float>(MeasureText("Blue", 40)), 40.0f };
 
     selectedOption = NONE;
+
+    InitAudioDevice();              
+    music = LoadMusicStream("../sounds/intro.wav");  // intro
+    PlayMusicStream(music);
 }
 
 Menu::~Menu()
@@ -32,6 +36,8 @@ void Menu::Update()
     if (CheckCollisionPointRec(mousePosition, playButton) && isMouseClicked && selectedOption == NONE) {
         selectedOption = PLAY;
         game.Reset(bird);
+        music = LoadMusicStream("../sounds/gra.wav"); //muzyka do grania
+        musicChanged = false;
         std::cout << "PLAY" << std::endl;
     }
     else if (CheckCollisionPointRec(mousePosition, optionsButton) && isMouseClicked && selectedOption == NONE) {
@@ -45,11 +51,13 @@ void Menu::Update()
     }
     else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && bird.getState() == CollidedSpike && selectedOption == PLAY) {
         selectedOption = NONE;
+        music = LoadMusicStream("../sounds/intro.wav"); //comeback to intro
         std::cout << "Exit the application" << std::endl;
     }
     else if (CheckCollisionPointRec(mousePosition, playAgain) && isMouseClicked && bird.getState() == CollidedSpike && selectedOption == PLAY) {
         selectedOption = PLAY;
         game.Reset(bird);
+        music = LoadMusicStream("../sounds/gra.wav");
         std::cout << "play again" << std::endl;
     }
     else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && selectedOption == OPTIONS) {
@@ -96,6 +104,11 @@ void Menu::Draw()
         game.Tick(bird);
 
         if (bird.getState() == CollidedSpike) {
+            if(!musicChanged)
+            {
+                music = LoadMusicStream("../sounds/przegrana.wav");  // przegrana muzyka
+                musicChanged = true;
+            }
             DrawRectangleRounded({200, 200, 500, 400}, 0.5, 100, RAYWHITE);
             DrawText("UR TOO BAD", gameWindow.getWidth() / 2 - MeasureText("UR TOO BAD", 60) / 2, 250, 60, BLACK);
             int score = bird.parameters.getBounceCounter();
@@ -127,7 +140,8 @@ void Menu::Draw()
 
         DrawText((CheckCollisionPointRec(GetMousePosition(), exitButton)) ? "> Exit" : "Exit", exitButton.x, exitButton.y, 40, RED);
     }
-
+    UpdateMusicStream(music);
+    PlayMusicStream(music);
     Update();
 }
 
