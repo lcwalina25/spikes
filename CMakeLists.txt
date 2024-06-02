@@ -23,7 +23,19 @@ set(BUILD_EXAMPLES OFF CACHE INTERNAL "")
 FetchContent_MakeAvailable(raylib)
 
 # Our Project
-add_executable(${PROJECT_NAME} src/main.cpp src/Game.cpp src/Param.cpp src/Map.cpp src/Spike.cpp src/Circle.cpp src/Bird.cpp src/GameLogic.cpp src/menu.cpp src/Window.cpp src/main_func.cpp)
+add_executable(${PROJECT_NAME}
+src/main.cpp
+src/Game.cpp
+src/Param.cpp
+src/Map.cpp
+src/Spike.cpp
+src/Circle.cpp
+src/Bird.cpp
+src/GameLogic.cpp
+src/menu.cpp
+src/Window.cpp
+src/main_func.cpp
+src/SoundManager.cpp)
 # add_subdirectory(src)
 target_link_libraries(${PROJECT_NAME} raylib)
 # target_link_libraries(${PROJECT_NAME} src_files)
