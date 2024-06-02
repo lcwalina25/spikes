@@ -22,7 +22,9 @@ void ParamBird::new_position(float delta_time)
         vel_x = vel_x * (-1);
         if(currentState != CollidedSpike){
             bounceCounter ++;
-            powerUpCounter ++;
+            if(currentStatePowerUp == Nothing && powerUpCounter <=10){
+                powerUpCounter ++;
+            }
             genspikes = true;
 
             if(vel_x < 0){
@@ -32,11 +34,22 @@ void ParamBird::new_position(float delta_time)
                 SetState(BouncedRight);
             }
             }
-        } // Changing direction
+        } 
+    PowerUpTimeCounter();
+    if(currentStatePowerUp == PowerUpReady && powerUpCounter <=10 && powerUpCounter >=0){
+        // int eq = InitialTimeCounter - bird.getTimeCounter();
+        // std::cout<< eq << std::endl;
+        if( InitialTimeCounter - TimeCounter == 100){
+            std::cout<< InitialTimeCounter << " " << TimeCounter << std::endl;
+            InitialTimeCounter = TimeCounter;
+            powerUpCounter --;
+        }
+    }
 
     int margin = 50;   // spikes
 
     if(y <= size | y >= gameWindow.getHeight() - size){vel_y = vel_y * (-1);}
+    
 
 
 }
@@ -154,4 +167,24 @@ void ParamBird::setGenSpikes(const bool& newState){
 
 int ParamBird::getPowerUpCounter()const{
     return powerUpCounter;
+}
+
+void ParamBird::PowerUpTimeCounter(){
+    if(currentStatePowerUp == DestroySpikes){
+        TimeCounter --;
+        currentStatePowerUp = PowerUpReady;
+
+    }
+    if(InitialTimeCounter == 0){
+        currentStatePowerUp = Nothing;
+        TimeCounter = 1000;
+        InitialTimeCounter = 1000;
+    }
+}
+
+void ParamBird::setInitialTimeCounter(const int& newinitialTimeCounter){
+    InitialTimeCounter = newinitialTimeCounter;
+}
+void ParamBird::setTimeCounter(const int& newTimeCounter){
+    TimeCounter = newTimeCounter;
 }

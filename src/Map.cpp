@@ -10,14 +10,12 @@ void Map::Update(){
 }
 void Map::Draw() {
     ClearBackground(DARKGRAY);
-    // int tileWidth = gameWindow.getWidth() / 10;
-    // int tileHeight = gameWindow.getHeight() / 10;
+
 
 
     DrawRectangle(gameWindow.getBorderThickness(), gameWindow.getBorderThickness(), gameWindow.getWidth() - 2 * gameWindow.getBorderThickness(), gameWindow.getHeight() - 2 * gameWindow.getBorderThickness(), LIGHTGRAY);
 
     GenerateConstSpikes();
-    // power up
 
 
 
@@ -84,22 +82,22 @@ void Map::DrawPowerupBar() {
         barColor = RED;
     }
 
-    Vector2 position = { GetScreenWidth() - 220, 20 };
+    // Vector2 position = { GetScreenWidth()/2, 20 };
     float barWidth = 200.0f;
     float barHeight = 20.0f;
     float filledWidth = (number / 10.0f) * barWidth;
+    Vector2 position = { gameWindow.getWidth()/2 - barWidth/2, 12};
+
 
     DrawRectangle(position.x, position.y, barWidth, barHeight, WHITE);
 
     DrawRectangle(position.x, position.y, filledWidth, barHeight, barColor);
 
-    if (number >= 10) {
-        bird.parameters.setPowerUpCounter(0);
-    }
 }
 
 void Map::PowerUpAnimation()
 {
+    powerUpMenagement();
     std::vector<std::pair<Vector2, Vector2>> line_params;
     line_params = CheckIfPowerUp();
     Vector2 param_first_point = {line_params[0].first.x, line_params[0].first.y};
@@ -114,17 +112,11 @@ Bird Map::getBird() const{
 }
 
 void Map::Reset() {
-    // Logic to reset the map state
     activeSpikes.clear();
     constSpikes.clear();
-//     Initialize(); // Re-initialize the map to its starting state
 }
 void Map::update(){
     CheckActiveCollision();
 	CheckConstCollision();
     Draw();
 }
-
-// void Map::setBird(const Bird& newBird){
-//     bird = newBird;
-// }

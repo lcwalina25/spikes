@@ -214,6 +214,9 @@ void Bird::Reset() {
     animated_circles.clear();
     parameters.setBounceCounter(0);
     parameters.setPowerUpCounter(0);
+    parameters.SetStatePowerUp(Nothing);
+    parameters.setTimeCounter(InitialTimeCounter);
+    parameters.setInitialTimeCounter(InitialTimeCounter);
 }
 
 void Bird::new_position(float delta)
