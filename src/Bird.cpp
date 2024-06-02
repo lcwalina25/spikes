@@ -115,7 +115,7 @@ void Bird::draw_bird()
     {
         float size = parameters.size;
         eyeX = coordinates.x + (size / 4);
-        if(parameters.getVel_Y() > 0 || parameters.currentStatePowerUp == DestroySpikes){
+        if(parameters.getVel_Y() > 0 || openBeak){
             beakTip1 = {coordinates.x + (3 * size / 4), coordinates.y - (size / 4)};
             beakBase11 = {coordinates.x + size / 2, coordinates.y - (size / 4)};
             beakBase21 = {coordinates.x + size / 2, coordinates.y};
@@ -155,7 +155,7 @@ void Bird::draw_bird()
     else
     {
         eyeX = coordinates.x - (size / 4);
-        if(parameters.getVel_Y() > 0 || parameters.currentStatePowerUp == DestroySpikes){
+        if(parameters.getVel_Y() > 0 || openBeak){
             beakTip1 = {coordinates.x - (3 * size / 4), coordinates.y - (size / 4)};
             beakBase11 = {coordinates.x - size / 2, coordinates.y - (size / 4)};
             beakBase21 = {coordinates.x - size / 2, coordinates.y};
@@ -257,4 +257,8 @@ Bird& Bird::operator=(const Bird& other) {
     animated_circles = other.animated_circles;
 
     return *this;
+}
+
+void Bird::setOpenBeak(const bool& newState){
+    openBeak = newState;
 }

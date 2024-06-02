@@ -35,6 +35,8 @@ class Bird
         Vector2 tailbase1;
         Vector2 tailbase2;
         unsigned char transparency = 255;
+
+        bool openBeak = false;
     public:
     // ParamBird movement_parameters;
     std::vector<Circle> animated_circles;
@@ -73,6 +75,7 @@ class Bird
     void setInitialTimeCounter(const int& newTime);
     int getInitialTimeCounter()const;
 
+    void setOpenBeak(const bool& newState);
 
     std::vector<unsigned char> getWingColor() const;
 

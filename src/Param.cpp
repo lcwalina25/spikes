@@ -177,8 +177,8 @@ void ParamBird::PowerUpTimeCounter(){
     }
     if(InitialTimeCounter == 0){
         currentStatePowerUp = Nothing;
-        TimeCounter = 1000;
-        InitialTimeCounter = 1000;
+        TimeCounter = 600;
+        InitialTimeCounter = 600;
     }
 }
 

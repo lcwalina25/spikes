@@ -161,10 +161,12 @@ std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
 {
     if(bird.getState() != CollidedSpike && IsKeyDown(KEY_ENTER) && bird.parameters.GetStatePowerUp() == PowerUpReady){
         DestroySpike();
+        bird.setOpenBeak(true);
         // bird.parameters.SetStatePowerUp(DestroySpikes);
         std::vector<std::pair<Vector2, Vector2>> laser_param = laser_parameters();
         return laser_param;
     }
+    bird.setOpenBeak(false);
     Vector2 x = {0, 0};
     Vector2 y = {0, 0};
     std::vector<std::pair<Vector2, Vector2>> no_line_params;
