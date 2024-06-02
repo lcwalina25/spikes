@@ -61,6 +61,7 @@ void Menu::Update()
         game.Reset(bird);
         music = LoadMusicStream("../sounds/gra.wav");
         std::cout << "play again" << std::endl;
+        musicChanged = false;
     }
     else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && selectedOption == OPTIONS) {
         selectedOption = NONE;
