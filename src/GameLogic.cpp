@@ -215,10 +215,10 @@ void GameLogic::CheckCollision(const int spikeAngle, Spike spike){
     }
 }
 
-void GameLogic::usePowerUp(){
-    int len_spikes = activeSpikes.size();
-    int number = bird.parameters.getPowerUpCounter();
-    while(number == 10 && activeSpikes.size() < len_spikes){
-        CheckifPowerUp();
-    }
-}
+// void GameLogic::usePowerUp(){
+//     int len_spikes = activeSpikes.size();
+//     int number = bird.parameters.getPowerUpCounter();
+//     while(number == 10 && activeSpikes.size() < len_spikes){
+//         CheckifPowerUp();
+//     }
+// }
