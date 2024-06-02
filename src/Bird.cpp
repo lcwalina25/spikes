@@ -64,6 +64,22 @@ void Bird::setBirdColor(std::vector<int> color)
     color = color;
 }
 
+std::vector<int> Bird::getWingColor() const
+{
+    std::vector<int> darkerColor;
+    for(auto& c : color)
+    {
+        int newColor = c - 50; // decrease each color component by 10
+        if(newColor < 0) // ensure color component is not negative
+        {
+            newColor = 0;
+        }
+        darkerColor.push_back(newColor);
+    }
+    return darkerColor;
+}
+
+
 void Bird::draw_bird()
 {   float size = parameters.size;
     Vector2 coordinates = get_bird_coordinates();

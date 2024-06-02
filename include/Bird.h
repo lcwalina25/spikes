@@ -15,7 +15,7 @@ class Bird
         int initialVel_Y = 0;
         int initialHow_many = 1;
         int initialNowe = 300;
-        std::vector<int> color = {255, 0, 0};
+        std::vector<int> color = {255, 0, 0, 255};
     public:
     // ParamBird movement_parameters;
     std::vector<Circle> animated_circles;
@@ -47,5 +47,7 @@ class Bird
     Bird& operator=(const Bird& other);
 
     void setBirdColor(std::vector<int> color);
+
+    std::vector<int> getWingColor() const;
 
 };
