@@ -18,15 +18,17 @@ const std::string& SoundManager::getSoundPath(const std::string& soundName) cons
 
 void SoundManager::setCurrentMusic(std::string newmusic)
 {
-    CurrentMusic = LoadMusicStream(newmusic.c_str());
     CurrentMusicStr = newmusic;
+    CurrentMusic = LoadMusicStream(getCurrentMusicStr());
+    
 }
 
-Music SoundManager::getCurrentMusicMusic() const
+Music& SoundManager::getCurrentMusicMusic() {
+        return CurrentMusic;
+    }
+
+const char* SoundManager::getCurrentMusicStr() const
 {
-    return CurrentMusic;
-}
-std::string SoundManager::getCurrentMusicStr() const
-{
-    return CurrentMusicStr;
+std::string name = CurrentMusicStr;
+return soundPaths.at(name).c_str();
 }
