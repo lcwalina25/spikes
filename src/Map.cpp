@@ -1,4 +1,4 @@
-aw#include "../include/Map.h"
+#include "../include/Map.h"
 #include <random>
 #include <string>
 #include <iostream>
