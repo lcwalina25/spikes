@@ -5,6 +5,8 @@ SoundManager::SoundManager() {
     soundPaths["intro"] = "../sounds/intro.wav";
     soundPaths["defeat"] = "../sounds/przegrana.wav";
     soundPaths["birdMusic"] = "../sounds/birdMusic.wav";
+
+    musicChanged = false;
 }
 
 const std::string& SoundManager::getSoundPath(const std::string& soundName) const {
@@ -31,4 +33,15 @@ const char* SoundManager::getCurrentMusicStr() const
 {
 std::string name = CurrentMusicStr;
 return soundPaths.at(name).c_str();
+}
+
+
+bool SoundManager::getMusicChanged() const
+{
+    return musicChanged;
+}
+
+void SoundManager::setMusicChanged(bool newValue)
+{
+    musicChanged = newValue;
 }

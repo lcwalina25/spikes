@@ -11,11 +11,14 @@ public:
     const char* getCurrentMusicStr() const;
     Music& getCurrentMusicMusic();
 
-    Music CurrentMusic;
-    bool musicChanged;
+    bool getMusicChanged() const;
+    void setMusicChanged(bool newValue);
 
 private:
     std::unordered_map<std::string, std::string> soundPaths;
     std::string CurrentMusicStr;
+
+    Music CurrentMusic;
+    bool musicChanged;
 };
 
