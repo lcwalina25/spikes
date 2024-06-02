@@ -15,7 +15,7 @@ class Bird
         int initialVel_Y = 0;
         int initialHow_many = 1;
         int initialNowe = 300;
-        std::vector<int> color = {240, 0, 0, 255};
+        std::vector<unsigned char> color = {240, 0, 0, 255};
         int InitialTimeCounter = 600;
         int InitialPowerUpCounter = 0;
         float eyeX;
@@ -34,11 +34,14 @@ class Bird
         Vector2 tailTip;
         Vector2 tailbase1;
         Vector2 tailbase2;
+        unsigned char transparency = 255;
     public:
     // ParamBird movement_parameters;
     std::vector<Circle> animated_circles;
 
     void new_position(float delta);
+
+    unsigned char getTransparency()const;
 
     Vector2 get_bird_coordinates();
 
@@ -64,13 +67,13 @@ class Bird
 
     Bird& operator=(const Bird& other);
 
-    void setBirdColor(std::vector<int> color);
+    void setBirdColor(std::vector<unsigned char> color);
     void PowerUpTimeCounter();
     int getTimeCounter()const;
     void setInitialTimeCounter(const int& newTime);
     int getInitialTimeCounter()const;
 
 
-    std::vector<int> getWingColor() const;
+    std::vector<unsigned char> getWingColor() const;
 
 };
