@@ -2,6 +2,7 @@
 #include "Game.h"
 #include "Window.h"
 #include <iostream>
+#include "SoundManager.h"
 
 enum MenuOption {
     PLAY,
@@ -47,4 +48,8 @@ private:
 
     Music music;
     bool musicChanged;
+
+    SoundManager soundManager;
+
+
 };
