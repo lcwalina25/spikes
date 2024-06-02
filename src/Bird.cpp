@@ -69,7 +69,7 @@ std::vector<int> Bird::getWingColor() const
     std::vector<int> darkerColor;
     for(auto& c : color)
     {
-        int newColor = c - 100; 
+        int newColor = c - 100;
         if(newColor < 0)
         {
             newColor = 0;
@@ -91,22 +91,7 @@ void Bird::draw_bird()
     Color wingColor = Color{wingColorvec[0], wingColorvec[1], wingColorvec[2], wingColorvec[3]};
     DrawRectangleRounded(body, 0.25, 50, birdColor);
 
-    float eyeX;
-    float eyeY = coordinates.y - (size / 4);
-    Vector2 beakTip1;
-    Vector2 beakBase11;
-    Vector2 beakBase21;
-    Vector2 beakTip2;
-    Vector2 beakBase12;
-    Vector2 beakBase22;
-
-    Vector2 WingTip;
-    Vector2 wingBase1;
-    Vector2 wingBase2;
-
-    Vector2 tailTip;
-    Vector2 tailbase1;
-    Vector2 tailbase2;
+    eyeY = coordinates.y - (size / 4);
 
     if (parameters.currentState != BouncedRight)
     {

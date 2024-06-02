@@ -18,6 +18,22 @@ class Bird
         std::vector<int> color = {240, 0, 0, 255};
         int InitialTimeCounter = 600;
         int InitialPowerUpCounter = 0;
+        float eyeX;
+        float eyeY;
+        Vector2 beakTip1;
+        Vector2 beakBase11;
+        Vector2 beakBase21;
+        Vector2 beakTip2;
+        Vector2 beakBase12;
+        Vector2 beakBase22;
+
+        Vector2 WingTip;
+        Vector2 wingBase1;
+        Vector2 wingBase2;
+
+        Vector2 tailTip;
+        Vector2 tailbase1;
+        Vector2 tailbase2;
     public:
     // ParamBird movement_parameters;
     std::vector<Circle> animated_circles;
