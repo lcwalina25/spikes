@@ -1,5 +1,5 @@
 #include "../include/SoundManager.h"
-
+#include "raylib.h"
 SoundManager::SoundManager() {
     soundPaths["game"] = "../sounds/gra.wav";
     soundPaths["intro"] = "../sounds/intro.wav";
@@ -18,10 +18,15 @@ const std::string& SoundManager::getSoundPath(const std::string& soundName) cons
 
 void SoundManager::setCurrentMusic(std::string newmusic)
 {
-    CurrentMusic = newmusic;
+    CurrentMusic = LoadMusicStream(newmusic.c_str());
+    CurrentMusicStr = newmusic;
 }
 
-std::string SoundManager::getCurrentMusic() const
+Music SoundManager::getCurrentMusicMusic() const
 {
     return CurrentMusic;
+}
+std::string SoundManager::getCurrentMusicStr() const
+{
+    return CurrentMusicStr;
 }
