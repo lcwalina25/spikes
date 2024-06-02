@@ -34,12 +34,12 @@ void ParamBird::new_position(float delta_time)
                 SetState(BouncedRight);
             }
             }
-        } 
+        }
     PowerUpTimeCounter();
     if(currentStatePowerUp == PowerUpReady && powerUpCounter <=10 && powerUpCounter >=0){
         // int eq = InitialTimeCounter - bird.getTimeCounter();
         // std::cout<< eq << std::endl;
-        if( InitialTimeCounter - TimeCounter == 100){
+        if( InitialTimeCounter - TimeCounter == 60){
             std::cout<< InitialTimeCounter << " " << TimeCounter << std::endl;
             InitialTimeCounter = TimeCounter;
             powerUpCounter --;
@@ -49,7 +49,7 @@ void ParamBird::new_position(float delta_time)
     int margin = 50;   // spikes
 
     if(y <= size | y >= gameWindow.getHeight() - size){vel_y = vel_y * (-1);}
-    
+
 
 
 }

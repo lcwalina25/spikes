@@ -19,7 +19,7 @@ enum PowerUp{
 
 class ParamBird {
     private:
-    
+
     float mas; // Ball mass
     float vel_y; // Ball velocity in y direction
     const float gravity = 5; // Gravitational acceleration
@@ -32,11 +32,11 @@ class ParamBird {
     Window gameWindow;
     bool genspikes = false;
     float vel_x; // Ball velocity in x direction
-    int InitialTimeCounter = 1000;
-    int TimeCounter = 1000;
+    int InitialTimeCounter = 600;
+    int TimeCounter = 600;
     public:
     ParamBird(float  x, float y, float mas, int vel_x, float vel_y, float size);
-    
+
     float getMass()const;
     float getVel_Y()const;
     float getVel_X()const;
@@ -58,13 +58,13 @@ class ParamBird {
     void setInitialTimeCounter(const int& newinitialTimeCounter);
     void setTimeCounter(const int& newTimeCounter);
 
-    
+
     void SetState(const BirdState& newState);
     BirdState getState()const;
     int getBounceCounter() const;
     int getPowerUpCounter() const;
-    
-    
+
+
     void SetStatePowerUp(const PowerUp& newState);
     PowerUp GetStatePowerUp()const;
 
