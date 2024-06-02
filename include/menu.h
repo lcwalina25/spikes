@@ -46,7 +46,6 @@ private:
     Rectangle blackButton;
     BirdColor selectedColor = COLOR1;
 
-    Music music;
     bool musicChanged;
 
     SoundManager soundManager;

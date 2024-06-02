@@ -38,7 +38,6 @@ void Menu::Update()
     if (CheckCollisionPointRec(mousePosition, playButton) && isMouseClicked && selectedOption == NONE) {
         selectedOption = PLAY;
         game.Reset(bird);
-        music = LoadMusicStream("../sounds/gra.wav"); //muzyka do grania
         soundManager.setCurrentMusic("game");
         musicChanged = false;
         // bird.setBirdColor(currentColor);
@@ -55,14 +54,13 @@ void Menu::Update()
     }
     else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && bird.getState() == CollidedSpike && selectedOption == PLAY) {
         selectedOption = NONE;
-        music = LoadMusicStream("../sounds/intro.wav"); //comeback to intro
+        //comeback to intro
         soundManager.setCurrentMusic("intro");
         std::cout << "Exit the application" << std::endl;
     }
     else if (CheckCollisionPointRec(mousePosition, playAgain) && isMouseClicked && bird.getState() == CollidedSpike && selectedOption == PLAY) {
         selectedOption = PLAY;
         game.Reset(bird);
-        music = LoadMusicStream("../sounds/gra.wav");
         soundManager.setCurrentMusic("game");
         std::cout << "play again" << std::endl;
         musicChanged = false;
@@ -128,7 +126,6 @@ void Menu::Draw()
         if (bird.getState() == CollidedSpike) {
             if(!musicChanged)
             {
-                music = LoadMusicStream("../sounds/przegrana.wav"); 
                 soundManager.setCurrentMusic("defeat"); // przegrana muzyka
                 musicChanged = true;
             }
@@ -165,7 +162,6 @@ void Menu::Draw()
     }
     UpdateMusicStream(soundManager.getCurrentMusicMusic());
     PlayMusicStream(soundManager.getCurrentMusicMusic());
-    //PlayMusicStream(music);
     Update();
 }
 
