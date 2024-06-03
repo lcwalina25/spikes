@@ -5,7 +5,7 @@
 #include <iostream>
 
 // Constructor for the game object
-Game::Game(std::string title, Color bgcolor, Bird& bird): bgcolor(bgcolor), map(bird)
+Game::Game(std::string title, Color bgcolor, Bird& bird): bgcolor(bgcolor), map(bird), bird(bird)
 {
 	assert(!GetWindowHandle());	//If assertion triggers : Window is already opened
     gameWindow.createWindow();
@@ -27,7 +27,7 @@ bool Game::GameShouldClose() const
 
 
 // Function for moving the game to next frame
-void Game::Tick(Bird& bird)
+void Game::Tick()
 {
 	map.update();
 	bird.update(0.1);
@@ -35,7 +35,7 @@ void Game::Tick(Bird& bird)
 
 
 // Function for drawing the game
-void Game::Update(Bird& bird)
+void Game::Update()
 {
 	bird.new_position(0.1);
 	bird.update_circles();
@@ -44,7 +44,7 @@ void Game::Update(Bird& bird)
 
 
 // Function for reseting the game
-void Game::Reset(Bird& bird){
+void Game::Reset(){
 	map.Reset();
 	bird.Reset();
 }
