@@ -4,6 +4,7 @@
 // Main game function
 int main_function(void)
 {
+    InitAudioDevice();
     std::srand(std::time(0));
     SetTargetFPS(200);
     Menu menu;

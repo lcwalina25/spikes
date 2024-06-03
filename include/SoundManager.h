@@ -14,11 +14,15 @@ public:
     bool getMusicChanged() const;
     void setMusicChanged(bool newValue);
 
+    Sound& getPowerUpSound();
+
 private:
     std::unordered_map<std::string, std::string> soundPaths;
     std::string CurrentMusicStr;
 
     Music CurrentMusic;
     bool musicChanged;
+
+    Sound PowerUpSound;
 };
 

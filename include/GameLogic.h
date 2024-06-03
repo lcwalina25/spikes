@@ -2,6 +2,7 @@
 #include "Spike.h"
 #include "Bird.h"
 #include "Window.h"
+#include "SoundManager.h"
 #include <vector>
 
 class GameLogic{
@@ -29,4 +30,8 @@ class GameLogic{
         std::vector<std::pair<Vector2, Vector2>> laser_parameters();
         void usePowerUp();
         void powerUpMenagement();
+
+        SoundManager soundManager;
+
+        Sound fxWav;
 };
