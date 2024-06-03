@@ -22,7 +22,7 @@ class GameLogic {
         GameLogic(Bird& bird);
 
         /**
-         * @brief Generates a vector of random numbers.
+         * @brief Generates a vector of random numbers for active spike generation.
          * @return A vector of random numbers.
          */
         std::vector<int> generateNumbers();

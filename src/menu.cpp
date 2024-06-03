@@ -84,6 +84,7 @@ void Menu::Update()
 
         }
         if (CheckCollisionPointRec(mousePosition, blackButton) && isMouseClicked && (bird.getState() == Start || bird.getState() == CollidedSpike)) {
+        selectedOption = NONE;
         }
         else if (CheckCollisionPointRec(mousePosition, redButton) && isMouseClicked && (bird.getState() == Start || bird.getState() == CollidedSpike)) {
         selectedOption = NONE;
