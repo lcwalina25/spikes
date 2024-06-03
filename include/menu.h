@@ -21,16 +21,41 @@ enum BirdColor {
 
 class Menu {
 public:
+    /**
+     * @brief Constructs a new Menu object.
+     */
     Menu();
+
+    /**
+     * @brief Destroys the Menu object.
+     */
     ~Menu();
+
+    /**
+     * @brief Updates the menu state.
+     */
     void Update();
+
+    /**
+     * @brief Draws the menu.
+     */
     void Draw();
+
+    /**
+     * @brief Gets the currently selected menu option.
+     * @return The selected menu option.
+     */
     MenuOption GetSelectedOption() const;
-    Bird bird;
+
+    /**
+     * @brief Checks if the window should be closed.
+     * @return True if the window should be closed, otherwise false.
+     */
     bool ShouldCloseWindow();
 
-
 private:
+    Bird bird;
+
     bool closeWindow = false;
     Color Bcolor;
     Game game;
@@ -50,6 +75,4 @@ private:
     bool musicChanged;
 
     SoundManager soundManager;
-
-
 };
