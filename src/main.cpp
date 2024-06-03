@@ -1,22 +1,7 @@
-#include "raylib.h"
-#include "../include/Game.h"
-#include "../include/Param.h"
-#include "../include/Map.h"
-#include <iostream>
-#include <ctime>
 
+
+#include "../include/main_func.h"
 int main(void)
 {
-    std::srand(std::time(0));
-    const int screenWidth = 900;
-    const int screenHeight = 900;
-    Bird bird(450, 400, 100, -12 ,0, screenWidth, screenWidth, 40);
-    Map map(screenWidth, screenHeight, bird);
-    Game game(screenWidth, screenHeight, "Game", LIGHTGRAY, map);
-
-    while(!game.GameShouldClose())
-    {
-        game.Tick(bird);
-    }
-    return 0;
+    main_function();
 }
