@@ -36,8 +36,8 @@ Dont Touch the Spikes
 
 
 ## Biblioteki
-- SDL2
-- math
+<<<<<<< README.md
+- Raylib
 
 
 # **(NOWE) DON'T TOUCH THE SPIKES**
@@ -154,3 +154,4 @@ Klasa `Window` zarządza oknem gry, w tym jego rozdzielczością i ustawieniami.
 - Zwykły tryb jednoosobowy: Celem jest zdobycie jak największej liczby punktów, przyznawanych za każde udane odbicie od ściany.
 - Power-upy: Laser - usuwa kolce z mapy
 - Dodanie efektów dźwiękowych: W celu wzbogacenia doświadczenia z gry.
+>>>>>>> README.md
