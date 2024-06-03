@@ -23,25 +23,15 @@ bool Game::GameShouldClose() const
 
 void Game::Tick(Bird& bird)
 {
-	// Bird bird = map.getBird();
-	// BeginDrawing();
-	// Update(bird);
-	// map.Draw();
-	
 	map.update();
 	bird.update(0.1);
-
-	// bird.draw_bird();
-	// map.CheckActiveCollision();
-	// map.CheckConstCollision();
-	// EndDrawing();
 }
 
 void Game::Update(Bird& bird)
 {
 	bird.new_position(0.1);
 	bird.update_circles();
-	// map.Update();
+
 }
 
 void Game::Reset(Bird& bird){

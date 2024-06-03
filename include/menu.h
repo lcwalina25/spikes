@@ -27,9 +27,12 @@ public:
     void Draw();
     MenuOption GetSelectedOption() const;
     Bird bird;
+    bool ShouldCloseWindow();
 
 
 private:
+    bool closeWindow = false;
+    Color Bcolor;
     Game game;
     // Game& initialGame;
     // Bird& initialBird;

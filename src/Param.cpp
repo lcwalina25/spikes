@@ -12,7 +12,6 @@ void ParamBird::new_position(float delta_time)
 {
     float grav_acc = gravity;
     vel_y -= grav_acc * delta_time;
-    // Update coordinates
     y -= vel_y * delta_time;
     x -= vel_x * delta_time;
 
@@ -37,10 +36,7 @@ void ParamBird::new_position(float delta_time)
         }
     PowerUpTimeCounter();
     if(currentStatePowerUp == PowerUpReady && powerUpCounter <=10 && powerUpCounter >=0){
-        // int eq = InitialTimeCounter - bird.getTimeCounter();
-        // std::cout<< eq << std::endl;
         if( InitialTimeCounter - TimeCounter == 60){
-            std::cout<< InitialTimeCounter << " " << TimeCounter << std::endl;
             InitialTimeCounter = TimeCounter;
             powerUpCounter --;
         }

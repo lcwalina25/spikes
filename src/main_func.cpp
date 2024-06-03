@@ -5,15 +5,15 @@ int main_function(void)
     std::srand(std::time(0));
     SetTargetFPS(200);
     Menu menu;
+    Window gameWindow;
 
-    while (!WindowShouldClose())
+    while (!menu.ShouldCloseWindow())
     {
+        menu.Update();
         BeginDrawing();
         menu.Draw();
         EndDrawing();
     }
-
-    CloseWindow();
-
+    gameWindow.closeWindow();
     return 0;
 }

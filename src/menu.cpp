@@ -6,8 +6,8 @@ Menu::Menu() : game("Game", LIGHTGRAY, bird), bird(450, 400, 100, -18, 0, 60)
     playButton = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Play", 40) / 2, 240.0f, static_cast<float>(MeasureText("Play", 40)), 40.0f };
     optionsButton = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Options", 40) / 2, 300.0f, static_cast<float>(MeasureText("Options", 40)), 40.0f };
     quitButton = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Quit", 40) / 2, 360.0f, static_cast<float>(MeasureText("Quit", 40)), 40.0f };
-    exitButton = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Exit", 40) / 2, 490.0f, static_cast<float>(MeasureText("Exit", 40)), 40.0f };
-    playAgain = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Play again", 40) / 2,  420.0f, static_cast<float>(MeasureText("Play again", 40)), 40.0f };
+    exitButton = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Exit", 40) / 2, 540.0f, static_cast<float>(MeasureText("Exit", 40)), 40.0f };
+    playAgain = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Play again", 40) / 2,  480.0f, static_cast<float>(MeasureText("Play again", 40)), 40.0f };
 
     // Initialize buttons for bird color selection
     float colorButtonY = 300.0f; // Lowered the starting Y position
@@ -19,7 +19,7 @@ Menu::Menu() : game("Game", LIGHTGRAY, bird), bird(450, 400, 100, -18, 0, 60)
     selectedOption = NONE;
 
     soundManager =  SoundManager();
-    InitAudioDevice();              
+    InitAudioDevice();
     soundManager.setCurrentMusic("intro");
     PlayMusicStream(soundManager.getCurrentMusicMusic());
 }
@@ -40,57 +40,46 @@ void Menu::Update()
         game.Reset(bird);
         soundManager.setCurrentMusic("game");
         musicChanged = false;
-        // bird.setBirdColor(currentColor);
-        std::cout << "PLAY" << std::endl;
     }
     else if (CheckCollisionPointRec(mousePosition, optionsButton) && isMouseClicked && selectedOption == NONE) {
         selectedOption = OPTIONS;
-        std::cout << "Open options menu" << std::endl;
+
     }
     else if (CheckCollisionPointRec(mousePosition, quitButton) && isMouseClicked && selectedOption == NONE) {
         selectedOption = QUIT;
-        gameWindow.closeWindow();
-        std::cout << "Quit the game" << std::endl;
+        closeWindow = true;
     }
     else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && bird.getState() == CollidedSpike && selectedOption == PLAY) {
         selectedOption = NONE;
         //comeback to intro
         soundManager.setCurrentMusic("intro");
-        std::cout << "Exit the application" << std::endl;
     }
     else if (CheckCollisionPointRec(mousePosition, playAgain) && isMouseClicked && bird.getState() == CollidedSpike && selectedOption == PLAY) {
         selectedOption = PLAY;
         game.Reset(bird);
         soundManager.setCurrentMusic("game");
-        std::cout << "play again" << std::endl;
         musicChanged = false;
     }
     else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && selectedOption == OPTIONS) {
         selectedOption = NONE;
-        std::cout << "Back to main menu" << std::endl;
     }
 
     // Check color buttons
     if (selectedOption == OPTIONS) {
         if (CheckCollisionPointRec(mousePosition, blackButton) && isMouseClicked) {
             selectedColor = COLOR1;
-            // currentColor = {0, 0, 0, 255};
-            // std::cout << "Selected color: BLACK" << std::endl;
         }
         else if (CheckCollisionPointRec(mousePosition, redButton) && isMouseClicked) {
             selectedColor = COLOR2;
-            // currentColor = {240, 0, 0, 255};
-            // std::cout << "Selected color: RED" << std::endl;
+
         }
         else if (CheckCollisionPointRec(mousePosition, greenButton) && isMouseClicked) {
             selectedColor = COLOR3;
-            // currentColor = {0, 133, 0, 255};
-            // std::cout << "Selected color: GREEN" << std::endl;
+
         }
         else if (CheckCollisionPointRec(mousePosition, blueButton) && isMouseClicked) {
             selectedColor = COLOR4;
-            // currentColor = {0, 0, 0, 255};
-            // std::cout << "Selected color: BLUE" << std::endl;
+
         }
     }
 }
@@ -133,7 +122,7 @@ void Menu::Draw()
             DrawText("UR TOO BAD", gameWindow.getWidth() / 2 - MeasureText("UR TOO BAD", 60) / 2, 250, 60, BLACK);
             int score = bird.parameters.getBounceCounter();
             std::string scoreText = "Score: " + std::to_string(score);
-            DrawText(scoreText.c_str(), gameWindow.getWidth() / 2 - MeasureText(scoreText.c_str(), 40) / 2, 320, 40, BLACK);
+            DrawText(scoreText.c_str(), gameWindow.getWidth() / 2 - MeasureText(scoreText.c_str(), 40) / 2, 380, 40, BLACK);
             DrawText((CheckCollisionPointRec(GetMousePosition(), exitButton)) ? "> Exit" : "Exit", exitButton.x, exitButton.y, 40, RED);
             DrawText((CheckCollisionPointRec(GetMousePosition(), playAgain)) ? "> Play Again" : "Play again", playAgain.x, playAgain.y, 40, BLACK);
         }
@@ -143,29 +132,32 @@ void Menu::Draw()
         DrawText("OPTIONS", gameWindow.getWidth() / 2 - MeasureText("OPTIONS", 60) / 2, 150, 60, BLACK);
 
         // Add title for color options
-        DrawText("Choose Bird Color:", gameWindow.getWidth() / 2 - MeasureText("Choose Bird Color:", 40) / 2, colorButtonY - 50, 40, BLACK);
+        DrawText("Choose Bird Color:", gameWindow.getWidth() / 2 - MeasureText("Choose Bird Color:", 40) / 2, colorButtonY - 60, 40, DARKGRAY);
 
         // Draw color options
         for (int i = 0; i < 4; ++i) {
             Rectangle colorButton;
             const char* colorText;
             switch (i) {
-                case COLOR1: colorButton = blackButton; colorText = "Black"; break;
-                case COLOR2: colorButton = redButton; colorText = "Red"; break;
-                case COLOR3: colorButton = greenButton; colorText = "Green"; break;
-                case COLOR4: colorButton = blueButton; colorText = "Blue"; break;
+                case COLOR1: colorButton = blackButton; colorText = "Black"; Bcolor = BLACK; break;
+                case COLOR2: colorButton = redButton; colorText = "Red"; Bcolor = RED;break;
+                case COLOR3: colorButton = greenButton; colorText = "Green"; Bcolor = GREEN;break;
+                case COLOR4: colorButton = blueButton; colorText = "Blue"; Bcolor = BLUE;break;
             }
-            DrawText((CheckCollisionPointRec(GetMousePosition(), colorButton)) ? (std::string("> ") + colorText).c_str() : colorText, colorButton.x, colorButton.y, 40, DARKGRAY);
+            DrawText((CheckCollisionPointRec(GetMousePosition(), colorButton)) ? (std::string("> ") + colorText).c_str() : colorText, colorButton.x, colorButton.y, 40, Bcolor);
         }
 
         DrawText((CheckCollisionPointRec(GetMousePosition(), exitButton)) ? "> Exit" : "Exit", exitButton.x, exitButton.y, 40, RED);
     }
     UpdateMusicStream(soundManager.getCurrentMusicMusic());
     PlayMusicStream(soundManager.getCurrentMusicMusic());
-    Update();
 }
 
 MenuOption Menu::GetSelectedOption() const
 {
     return selectedOption;
+}
+
+bool Menu::ShouldCloseWindow(){
+    return closeWindow;
 }

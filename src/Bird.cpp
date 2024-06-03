@@ -239,13 +239,10 @@ Vector2 Bird::get_bird_coordinates()
 }
 
 Bird& Bird::operator=(const Bird& other) {
-    // Check for self-assignment
     if (this == &other) {
         return *this;
     }
 
-    // Copy parameters
-    // parameters = other.parameters;
     initialX = other.initialX;
     initialY = other.initialY;
     initialVel_X = other.initialVel_X;

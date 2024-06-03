@@ -5,7 +5,7 @@
 Window::Window(){
     screenHeight = 900;
     screenWidth = 900;
-    
+
 }
 
 Window::Window(const int screenWidth, const int screenHeight): screenHeight(screenHeight), screenWidth(screenWidth){}
@@ -30,5 +30,6 @@ int Window::getBorderThickness()const{
 }
 
 void Window::closeWindow()const{
+    CloseAudioDevice();
     CloseWindow();
 }
