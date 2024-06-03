@@ -3,15 +3,10 @@
 #include <iostream>
 #include <algorithm>
 
-<<<<<<< HEAD
 
 GameLogic::GameLogic(Bird& bird): bird(bird), gameWindow(Window()) { 
     soundManager = SoundManager();
     fxWav = LoadSound("../sounds/siuuu.wav");}
-=======
-// Constructor for the GameLogic object
-GameLogic::GameLogic(Bird& bird): bird(bird), gameWindow(Window()) {}
->>>>>>> a44fa5054de1df97a224503a98e2de4e958de8ce
 
 // Generates numbers for spike generation on the map
 std::vector<int> GameLogic::generateNumbers(){
@@ -175,13 +170,10 @@ std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
 {   
     if(bird.getState() != CollidedSpike && IsKeyDown(KEY_ENTER) && bird.parameters.GetStatePowerUp() == PowerUpReady){
         DestroySpike();
-<<<<<<< HEAD
         if(IsKeyPressed(KEY_ENTER)){
             //fxWav = LoadSound("../sounds/siuuu.wav");
             PlaySound(soundManager.getPowerUpSound());}
-=======
         bird.setOpenBeak(true);
->>>>>>> a44fa5054de1df97a224503a98e2de4e958de8ce
         // bird.parameters.SetStatePowerUp(DestroySpikes);
         std::vector<std::pair<Vector2, Vector2>> laser_param = laser_parameters();
         return laser_param;
