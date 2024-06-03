@@ -36,7 +36,7 @@ void Menu::Update()
 
     if (CheckCollisionPointRec(mousePosition, playButton) && isMouseClicked && selectedOption == NONE) {
         selectedOption = PLAY;
-        game.Reset(bird);
+        game.Reset();
         soundManager.setCurrentMusic("game");
         soundManager.setMusicChanged(false);
         std::cout << "PLAY" << std::endl;
@@ -57,7 +57,7 @@ void Menu::Update()
 
     else if (CheckCollisionPointRec(mousePosition, playAgain) && isMouseClicked && bird.getState() == CollidedSpike && selectedOption == PLAY) {
         selectedOption = PLAY;
-        game.Reset(bird);
+        game.Reset();
         soundManager.setCurrentMusic("game");
         soundManager.setMusicChanged(false);
     }
@@ -114,7 +114,7 @@ void Menu::Draw()
             currentColor = {0, 128, 255, bird.getTransparency()};
         }
         bird.setBirdColor(currentColor);
-        game.Tick(bird);
+        game.Tick();
 
         if (bird.getState() == CollidedSpike) {
             if(!soundManager.getMusicChanged())

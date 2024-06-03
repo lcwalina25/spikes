@@ -44,22 +44,22 @@ public:
      * @brief Updates and draws the game state for a single frame.
      * @param bird Reference to a Bird object.
      */
-    void Tick(Bird& bird);
+    void Tick();
 
     /**
      * @brief Resets the game state.
      * @param bird Reference to a Bird object.
      */
-    void Reset(Bird& bird);
+    void Reset();
 
 private:
     /**
      * @brief Updates the game state.
      * @param bird Reference to a Bird object.
      */
-    void Update(Bird& bird);
+    void Update();
 
-
+    Bird& bird;
     Color bgcolor;
     Map map;
     Window gameWindow;
