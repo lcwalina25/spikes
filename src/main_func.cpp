@@ -1,5 +1,7 @@
 #include "../include/main_func.h"
 
+
+// Main game function
 int main_function(void)
 {
     std::srand(std::time(0));

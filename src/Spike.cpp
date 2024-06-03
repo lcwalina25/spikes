@@ -1,5 +1,5 @@
 // TODO:
-// - 
+// -
 
 
 
@@ -72,6 +72,10 @@ void Spike::DrawRotated(const float& angle){
 
 }
 
+void updateCoordinates()
+{
+    
+}
 // void Spike::GenerateSpikes(){
 //     setX(820);
 //     setY(90);

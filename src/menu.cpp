@@ -1,6 +1,7 @@
 #include "../include/menu.h"
 #include <iostream>
 
+// Constructor for the menu object with all of the used buttons
 Menu::Menu() : game("Game", LIGHTGRAY, bird), bird(450, 400, 100, -18, 0, 60)
 {
     playButton = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Play", 40) / 2, 240.0f, static_cast<float>(MeasureText("Play", 40)), 40.0f };
@@ -24,11 +25,10 @@ Menu::Menu() : game("Game", LIGHTGRAY, bird), bird(450, 400, 100, -18, 0, 60)
     PlayMusicStream(soundManager.getCurrentMusicMusic());
 }
 
-Menu::~Menu()
-{
-    // Destructor
-}
+// Destructor for the menu object
+Menu::~Menu(){}
 
+// Function for updating the menu with every frame
 void Menu::Update()
 {
     std::vector<unsigned char> currentColor = {240, 0, 0, bird.getTransparency()};
@@ -83,7 +83,7 @@ void Menu::Update()
         }
     }
 }
-
+ // Function for drawing the menu with all of the buttons
 void Menu::Draw()
 {
 
@@ -153,11 +153,13 @@ void Menu::Draw()
     PlayMusicStream(soundManager.getCurrentMusicMusic());
 }
 
+// Function for returning the selected option
 MenuOption Menu::GetSelectedOption() const
 {
     return selectedOption;
 }
 
+// Function responsible for closing the window
 bool Menu::ShouldCloseWindow(){
     return closeWindow;
 }

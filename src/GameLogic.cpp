@@ -3,10 +3,10 @@
 #include <iostream>
 #include <algorithm>
 
-
+// Constructor for the GameLogic object
 GameLogic::GameLogic(Bird& bird): bird(bird), gameWindow(Window()) {}
 
-
+// Generates numbers for spike generation on the map
 std::vector<int> GameLogic::generateNumbers(){
     std::set<int> uniqueNumbers;
     int number;
@@ -31,6 +31,8 @@ std::vector<int> GameLogic::generateNumbers(){
     return numbers;
 }
 
+
+// Generates the constant spikes on the map
 void GameLogic::GenerateConstSpikes(){
     constSpikes.clear();
     const int space = 10;
@@ -49,6 +51,7 @@ void GameLogic::GenerateConstSpikes(){
     spike.setY(gameWindow.getHeight() - gameWindow.getBorderThickness() - spikeSize);
 }
 
+// Generates the active spikes on the map
 void GameLogic::GenerateActiveSpikes(){
     if(bird.parameters.detectChangeState() && bird.parameters.genSpikes()){
         numbers.clear();
@@ -75,6 +78,7 @@ void GameLogic::GenerateActiveSpikes(){
     }
 }
 
+// Checks for collision with active spikes (on the side of the map)
 void GameLogic::CheckActiveCollision() {
     if(bird.getState() != CollidedSpike){
         // Determine the angle based on the bird's state
@@ -87,7 +91,7 @@ void GameLogic::CheckActiveCollision() {
 }
 
 
-
+// Checks for collision with constant spikes (on the top and bottom of the map)
 void GameLogic::CheckConstCollision() {
     if(bird.getState() != CollidedSpike){
         for (Spike constSpike : constSpikes) {
@@ -99,7 +103,7 @@ void GameLogic::CheckConstCollision() {
 }
 
 
-
+// Checks for collision of the power-up with the spikes
 bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
 
     std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
@@ -124,7 +128,7 @@ bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
 
 
 
-
+// Destroys spikes after collsion with power-up
 void GameLogic::DestroySpike() {
         int spikeAngle = (bird.getState() == BirdState::BouncedRight) ? 90 : 270;
         for (auto& spike : activeSpikes) {
@@ -157,6 +161,7 @@ void GameLogic::DestroySpike() {
         }
     }
 
+// Checks if the power-up is used
 std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
 {
     if(bird.getState() != CollidedSpike && IsKeyDown(KEY_ENTER) && bird.parameters.GetStatePowerUp() == PowerUpReady){
@@ -174,7 +179,7 @@ std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
     return no_line_params;
 }
 
-
+// Returns the parameters for the laser
  std::vector<std::pair<Vector2, Vector2>> GameLogic::laser_parameters(){
     std::vector<std::pair<Vector2, Vector2>> laser_params;
 
@@ -194,7 +199,7 @@ std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
     return  laser_params;
  }
 
-
+// Checks for collision between bird and spike
 void GameLogic::CheckCollision(const int spikeAngle, Spike spike){
     std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
     size_t spikeVerticesSize = spikeVertices.size();
@@ -218,6 +223,7 @@ void GameLogic::CheckCollision(const int spikeAngle, Spike spike){
     }
 }
 
+// Function for using power-up
 void GameLogic::usePowerUp(){
     int len_spikes = activeSpikes.size();
     int number = bird.parameters.getPowerUpCounter();
@@ -226,6 +232,7 @@ void GameLogic::usePowerUp(){
     }
 }
 
+// Function to enabe power-up after the bar has been filled
 void GameLogic::powerUpMenagement(){
     if(bird.parameters.GetStatePowerUp() == Nothing && bird.parameters.getPowerUpCounter() == 10){
         bird.parameters.SetStatePowerUp(PowerUpReady);
