@@ -60,10 +60,4 @@ class Map : public GameLogic {
          * @brief Animates the power-up on the map.
          */
         void PowerUpAnimation();
-
-        /**
-         * @brief Sets the bird object.
-         * @param newBird The new Bird object.
-         */
-        void setBird(const Bird& newBird);
 };
