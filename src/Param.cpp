@@ -49,7 +49,7 @@ void ParamBird::new_position(float delta_time)
         }
     }
 
-    int margin = 50;   // spikes
+    int margin = 50;
 
     if(y <= size | y >= gameWindow.getHeight() - size){
         vel_y = vel_y * (-1);

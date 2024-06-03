@@ -31,7 +31,7 @@ class ParamBird {
     BirdState previousState;
     Window gameWindow;
     bool genspikes = false;
-    float vel_x; // Ball velocity in x direction
+    float vel_x;
     int InitialTimeCounter = 600;
     int TimeCounter = 600;
     public:

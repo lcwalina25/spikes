@@ -34,8 +34,6 @@ private:
     bool closeWindow = false;
     Color Bcolor;
     Game game;
-    // Game& initialGame;
-    // Bird& initialBird;
     Window gameWindow;
     Rectangle playButton;
     Rectangle optionsButton;

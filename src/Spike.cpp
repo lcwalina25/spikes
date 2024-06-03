@@ -90,7 +90,6 @@ std::vector<Vector2> Spike::getSpikeVectors(const float& spikeAngle) {
 
 // Setter for color
 void Spike::setColor(Color new_color) {
-    std::cout<<"maciej";
     color = new_color;
 }
 

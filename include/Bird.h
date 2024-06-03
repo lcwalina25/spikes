@@ -38,7 +38,6 @@ class Bird
 
         bool openBeak = false;
     public:
-    // ParamBird movement_parameters;
     std::vector<Circle> animated_circles;
 
     void new_position(float delta);
@@ -58,7 +57,6 @@ class Bird
     void update(const float deltaTime);
 
     void Reset();
-    // void initialize();
     std::vector<Circle>& get_circles();
 
     int how_many = 1;

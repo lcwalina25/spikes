@@ -15,7 +15,7 @@ Game::Game(std::string title, Color bgcolor, Bird& bird): bgcolor(bgcolor), map(
 // Destructor for the game object
 Game::~Game() noexcept
 {
-	assert(GetWindowHandle()); //If assertion triggers : Window is already closed
+	assert(GetWindowHandle());
 	CloseWindow();
 }
 

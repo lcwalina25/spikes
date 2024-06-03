@@ -4,7 +4,7 @@
 #include <algorithm>
 
 
-GameLogic::GameLogic(Bird& bird): bird(bird), gameWindow(Window()) { 
+GameLogic::GameLogic(Bird& bird): bird(bird), gameWindow(Window()) {
     soundManager = SoundManager();
     fxWav = LoadSound("../sounds/siuuu.wav");}
 
@@ -123,7 +123,6 @@ bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
 
             if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
                 bird.parameters.SetStatePowerUp(DestroySpikes);
-                // std::cout << "Power Up" << std::endl;
                 return true;
             }
         }
@@ -145,8 +144,6 @@ void GameLogic::DestroySpike() {
         ),
         activeSpikes.end()
     );
-            // std::cout<<spike.getX()<<std::endl;
-            // bird.parameters.SetStatePowerUp(DestroySpikes);
             if (CheckCollisionPowerUp(spikeAngle, spike))
             {
                 float current_x = spike.getX();
@@ -167,14 +164,12 @@ void GameLogic::DestroySpike() {
 
 // Checks if the power-up is used
 std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
-{   
+{
     if(bird.getState() != CollidedSpike && IsKeyDown(KEY_ENTER) && bird.parameters.GetStatePowerUp() == PowerUpReady){
         DestroySpike();
         if(IsKeyPressed(KEY_ENTER)){
-            //fxWav = LoadSound("../sounds/siuuu.wav");
             PlaySound(soundManager.getPowerUpSound());}
         bird.setOpenBeak(true);
-        // bird.parameters.SetStatePowerUp(DestroySpikes);
         std::vector<std::pair<Vector2, Vector2>> laser_param = laser_parameters();
         return laser_param;
     }
@@ -223,7 +218,6 @@ void GameLogic::CheckCollision(const int spikeAngle, Spike spike){
             const Vector2& birdSegmentEnd = birdVertices[j + 1];
 
             if (CheckCollisionLines(spikeSegmentStart, spikeSegmentEnd, birdSegmentStart, birdSegmentEnd, NULL)) {
-                std::cout << "Collision detected" << std::endl;
                 bird.parameters.SetState(CollidedSpike);
             }
         }
