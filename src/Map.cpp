@@ -3,11 +3,15 @@
 #include <string>
 #include <iostream>
 
+ // Map constructor
 Map::Map(Bird& bird):bird(bird), GameLogic(bird){}
 
+// Updates the map
 void Map::Update(){
 
 }
+
+// Draws the map
 void Map::Draw() {
     ClearBackground(DARKGRAY);
 
@@ -47,6 +51,8 @@ void Map::Draw() {
     DrawPowerupBar();
 }
 
+
+// Draws the bounce counter in the middle of the screen
 void Map::DrawCenteredText(int number, int centerX, int centerY, Color color) {
     std::string strNumber = std::to_string(number);
     const char* text = strNumber.c_str();
@@ -70,6 +76,7 @@ void Map::DrawCenteredText(int number, int centerX, int centerY, Color color) {
 
 }
 
+// Draws the powerup bar at the top of the screen
 void Map::DrawPowerupBar() {
     int number = bird.parameters.getPowerUpCounter();
     const Color DARKYELLOW = { 204, 204, 0, 255 };
@@ -82,7 +89,6 @@ void Map::DrawPowerupBar() {
         barColor = RED;
     }
 
-    // Vector2 position = { GetScreenWidth()/2, 20 };
     float barWidth = 200.0f;
     float barHeight = 20.0f;
     float filledWidth = (number / 10.0f) * barWidth;
@@ -95,6 +101,8 @@ void Map::DrawPowerupBar() {
 
 }
 
+
+// Draws the powerup animation(laser)
 void Map::PowerUpAnimation()
 {
     powerUpMenagement();
@@ -106,15 +114,18 @@ void Map::PowerUpAnimation()
     DrawLineEx(param_first_point, param_second_point, 10.0f, BLACK);
 }
 
-
+// Returns Bird object of map
 Bird Map::getBird() const{
     return bird;
 }
 
+// Resets the map
 void Map::Reset() {
     activeSpikes.clear();
     constSpikes.clear();
 }
+
+// Updates the map every frame
 void Map::update(){
     CheckActiveCollision();
 	CheckConstCollision();

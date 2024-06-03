@@ -4,6 +4,7 @@
 #include "Param.h"
 #include "Map.h"
 #include "menu.h"
+#include "Window.h"
 #include <iostream>
 #include <ctime>
 

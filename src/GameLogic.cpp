@@ -3,12 +3,17 @@
 #include <iostream>
 #include <algorithm>
 
+<<<<<<< HEAD
 
 GameLogic::GameLogic(Bird& bird): bird(bird), gameWindow(Window()) { 
     soundManager = SoundManager();
     fxWav = LoadSound("../sounds/siuuu.wav");}
+=======
+// Constructor for the GameLogic object
+GameLogic::GameLogic(Bird& bird): bird(bird), gameWindow(Window()) {}
+>>>>>>> a44fa5054de1df97a224503a98e2de4e958de8ce
 
-
+// Generates numbers for spike generation on the map
 std::vector<int> GameLogic::generateNumbers(){
     std::set<int> uniqueNumbers;
     int number;
@@ -35,6 +40,8 @@ std::vector<int> GameLogic::generateNumbers(){
 
 }
 
+
+// Generates the constant spikes on the map
 void GameLogic::GenerateConstSpikes(){
     constSpikes.clear();
     const int space = 10;
@@ -53,6 +60,7 @@ void GameLogic::GenerateConstSpikes(){
     spike.setY(gameWindow.getHeight() - gameWindow.getBorderThickness() - spikeSize);
 }
 
+// Generates the active spikes on the map
 void GameLogic::GenerateActiveSpikes(){
     if(bird.parameters.detectChangeState() && bird.parameters.genSpikes()){
         numbers.clear();
@@ -79,6 +87,7 @@ void GameLogic::GenerateActiveSpikes(){
     }
 }
 
+// Checks for collision with active spikes (on the side of the map)
 void GameLogic::CheckActiveCollision() {
     if(bird.getState() != CollidedSpike){
         // Determine the angle based on the bird's state
@@ -91,7 +100,7 @@ void GameLogic::CheckActiveCollision() {
 }
 
 
-
+// Checks for collision with constant spikes (on the top and bottom of the map)
 void GameLogic::CheckConstCollision() {
     if(bird.getState() != CollidedSpike){
         for (Spike constSpike : constSpikes) {
@@ -103,7 +112,7 @@ void GameLogic::CheckConstCollision() {
 }
 
 
-
+// Checks for collision of the power-up with the spikes
 bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
 
     std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
@@ -128,7 +137,7 @@ bool GameLogic::CheckCollisionPowerUp(const int spikeAngle, Spike spike){
 
 
 
-
+// Destroys spikes after collsion with power-up
 void GameLogic::DestroySpike() {
         int spikeAngle = (bird.getState() == BirdState::BouncedRight) ? 90 : 270;
         for (auto& spike : activeSpikes) {
@@ -161,17 +170,23 @@ void GameLogic::DestroySpike() {
         }
     }
 
+// Checks if the power-up is used
 std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
 {   
     if(bird.getState() != CollidedSpike && IsKeyDown(KEY_ENTER) && bird.parameters.GetStatePowerUp() == PowerUpReady){
         DestroySpike();
+<<<<<<< HEAD
         if(IsKeyPressed(KEY_ENTER)){
             //fxWav = LoadSound("../sounds/siuuu.wav");
             PlaySound(soundManager.getPowerUpSound());}
+=======
+        bird.setOpenBeak(true);
+>>>>>>> a44fa5054de1df97a224503a98e2de4e958de8ce
         // bird.parameters.SetStatePowerUp(DestroySpikes);
         std::vector<std::pair<Vector2, Vector2>> laser_param = laser_parameters();
         return laser_param;
     }
+    bird.setOpenBeak(false);
     Vector2 x = {0, 0};
     Vector2 y = {0, 0};
     std::vector<std::pair<Vector2, Vector2>> no_line_params;
@@ -179,7 +194,7 @@ std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
     return no_line_params;
 }
 
-
+// Returns the parameters for the laser
  std::vector<std::pair<Vector2, Vector2>> GameLogic::laser_parameters(){
     std::vector<std::pair<Vector2, Vector2>> laser_params;
 
@@ -199,7 +214,7 @@ std::vector<std::pair<Vector2, Vector2>> GameLogic::CheckIfPowerUp()
     return  laser_params;
  }
 
-
+// Checks for collision between bird and spike
 void GameLogic::CheckCollision(const int spikeAngle, Spike spike){
     std::vector<Vector2> spikeVertices = spike.GenerateVertices(spikeAngle);
     size_t spikeVerticesSize = spikeVertices.size();
@@ -223,6 +238,7 @@ void GameLogic::CheckCollision(const int spikeAngle, Spike spike){
     }
 }
 
+// Function for using power-up
 void GameLogic::usePowerUp(){
     int len_spikes = activeSpikes.size();
     int number = bird.parameters.getPowerUpCounter();
@@ -231,6 +247,7 @@ void GameLogic::usePowerUp(){
     }
 }
 
+// Function to enabe power-up after the bar has been filled
 void GameLogic::powerUpMenagement(){
     if(bird.parameters.GetStatePowerUp() == Nothing && bird.parameters.getPowerUpCounter() == 10){
         bird.parameters.SetStatePowerUp(PowerUpReady);

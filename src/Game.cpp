@@ -4,46 +4,46 @@
 #include <assert.h>
 #include <iostream>
 
+// Constructor for the game object
 Game::Game(std::string title, Color bgcolor, Bird& bird): bgcolor(bgcolor), map(bird)
 {
 	assert(!GetWindowHandle());	//If assertion triggers : Window is already opened
     gameWindow.createWindow();
 }
 
+
+// Destructor for the game object
 Game::~Game() noexcept
 {
 	assert(GetWindowHandle()); //If assertion triggers : Window is already closed
 	CloseWindow();
 }
 
+// Function for closing game
 bool Game::GameShouldClose() const
 {
 	return WindowShouldClose();
 }
 
+
+// Function for moving the game to next frame
 void Game::Tick(Bird& bird)
 {
-	// Bird bird = map.getBird();
-	// BeginDrawing();
-	// Update(bird);
-	// map.Draw();
-	
 	map.update();
 	bird.update(0.1);
-
-	// bird.draw_bird();
-	// map.CheckActiveCollision();
-	// map.CheckConstCollision();
-	// EndDrawing();
 }
 
+
+// Function for drawing the game
 void Game::Update(Bird& bird)
 {
 	bird.new_position(0.1);
 	bird.update_circles();
-	// map.Update();
+
 }
 
+
+// Function for reseting the game
 void Game::Reset(Bird& bird){
 	map.Reset();
 	bird.Reset();

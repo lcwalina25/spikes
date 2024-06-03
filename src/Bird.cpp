@@ -2,7 +2,7 @@
 #include "../include/Bird.h"
 #include <iostream>
 
-
+// Updates the animated circles that trail the bird
 void Bird::update_circles()
 {
     how_many -= 1;
@@ -30,6 +30,7 @@ void Bird::update_circles()
     for (auto& circle : animated_circles){circle.update_parameters();}
 }
 
+// Constructor for the bird object
 Bird::Bird(float  x, float y, float mas, int vel_x, float vel_y, float size)
     :parameters(x, y, mas, vel_x, vel_y, size), initialX(x), initialY(y), initialVel_X(vel_x)
     {
@@ -39,12 +40,14 @@ Bird::Bird(float  x, float y, float mas, int vel_x, float vel_y, float size)
         animated_circles.push_back(Circle(center, size/2, GREEN));
     }
 
+
+// Returns the animated circles that trail the bird
 std::vector<Circle>& Bird::get_circles()
 {
     return animated_circles;
 }
 
-
+// Draws the trail animation of the bird
 void Bird::draw_trail_animation()
 {
     std::vector<Circle> circles = get_circles();
@@ -58,12 +61,13 @@ void Bird::draw_trail_animation()
     }
 }
 
-
+// Sets the color of the bird
 void Bird::setBirdColor(std::vector<unsigned char> newColor)
 {
     color = newColor;
 }
 
+// Returns the color of the bird wing (slightly darker than bird color)
 std::vector<unsigned char> Bird::getWingColor() const
 {
     std::vector<unsigned char> darkerColor;
@@ -79,11 +83,13 @@ std::vector<unsigned char> Bird::getWingColor() const
     return darkerColor;
 }
 
+// Returns the transparency value of the bird
 unsigned char Bird::getTransparency()const
 {
     return transparency;
 }
 
+// Draws the bird on the board
 void Bird::draw_bird()
 {   float size = parameters.size;
     Vector2 coordinates = get_bird_coordinates();
@@ -95,7 +101,7 @@ void Bird::draw_bird()
 
 
     eyeY = coordinates.y - (size / 4);
-
+    // Code responsible for the bird slowly dafing away after collision with spike
     if (parameters.currentState == CollidedSpike)
     {
         if(transparency > 0)
@@ -110,12 +116,14 @@ void Bird::draw_bird()
         colorB = {65, 64, 64, transparency};
 
     }
+    //Code responsible for drawing the beak and the wings in different ways according to the birds vertical speed
+
     DrawRectangleRounded(body, 0.25, 50, colorB);
     if (parameters.currentState != BouncedRight)
     {
         float size = parameters.size;
         eyeX = coordinates.x + (size / 4);
-        if(parameters.getVel_Y() > 0 || parameters.currentStatePowerUp == DestroySpikes){
+        if(parameters.getVel_Y() > 0 || openBeak){
             beakTip1 = {coordinates.x + (3 * size / 4), coordinates.y - (size / 4)};
             beakBase11 = {coordinates.x + size / 2, coordinates.y - (size / 4)};
             beakBase21 = {coordinates.x + size / 2, coordinates.y};
@@ -155,7 +163,7 @@ void Bird::draw_bird()
     else
     {
         eyeX = coordinates.x - (size / 4);
-        if(parameters.getVel_Y() > 0 || parameters.currentStatePowerUp == DestroySpikes){
+        if(parameters.getVel_Y() > 0 || openBeak){
             beakTip1 = {coordinates.x - (3 * size / 4), coordinates.y - (size / 4)};
             beakBase11 = {coordinates.x - size / 2, coordinates.y - (size / 4)};
             beakBase21 = {coordinates.x - size / 2, coordinates.y};
@@ -192,7 +200,7 @@ void Bird::draw_bird()
     }
 
 
-
+    // Draws the eye of the bird
     Vector2 eyeCenter = {eyeX, eyeY};
     float eyeRadius = size / 10;
     DrawCircleV(eyeCenter, eyeRadius, {255, 255, 255, transparency});
@@ -200,12 +208,15 @@ void Bird::draw_bird()
 
 }
 
+
+// Updates the bird object
 void Bird::update(const float deltaTime){
     new_position(deltaTime);
     update_circles();
     draw_bird();
 }
 
+// Resets the bird object to an initial state
 void Bird::Reset() {
     parameters.setX(initialX);
     parameters.setY(initialY);
@@ -223,29 +234,33 @@ void Bird::Reset() {
     transparency = 255;
 }
 
+// Updates the position of the bird
 void Bird::new_position(float delta)
 {
     parameters.new_position(delta);
 }
 
+
+// Returns the state of the bird
 BirdState Bird::getState()const
 {
     return parameters.getState();
 }
 
+
+// Returns the coordinates of the bird
 Vector2 Bird::get_bird_coordinates()
 {
     return parameters.get_bird_coordinates();
 }
 
+
+// Overloading operator == for the bird object
 Bird& Bird::operator=(const Bird& other) {
-    // Check for self-assignment
     if (this == &other) {
         return *this;
     }
 
-    // Copy parameters
-    // parameters = other.parameters;
     initialX = other.initialX;
     initialY = other.initialY;
     initialVel_X = other.initialVel_X;
@@ -257,4 +272,10 @@ Bird& Bird::operator=(const Bird& other) {
     animated_circles = other.animated_circles;
 
     return *this;
+}
+
+
+// Sets the beak of the bird to be open or closed
+void Bird::setOpenBeak(const bool& newState){
+    openBeak = newState;
 }
