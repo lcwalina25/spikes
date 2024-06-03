@@ -36,9 +36,7 @@ src/menu.cpp
 src/Window.cpp
 src/main_func.cpp
 src/SoundManager.cpp)
-# add_subdirectory(src)
 target_link_libraries(${PROJECT_NAME} raylib)
-# target_link_libraries(${PROJECT_NAME} src_files)
 
 # Checks if OSX and links appropriate frameworks (Only required on MacOS)
 if (APPLE)
