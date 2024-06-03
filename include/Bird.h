@@ -124,29 +124,6 @@ class Bird
     void setBirdColor(std::vector<unsigned char> color);
 
     /**
-     * @brief Increments the power-up time counter.
-     */
-    void PowerUpTimeCounter();
-
-    /**
-     * @brief Retrieves the time counter value.
-     * @return The current time counter.
-     */
-    int getTimeCounter() const;
-
-    /**
-     * @brief Sets the initial time counter value.
-     * @param newTime The new initial time counter value.
-     */
-    void setInitialTimeCounter(const int& newTime);
-
-    /**
-     * @brief Retrieves the initial time counter value.
-     * @return The initial time counter value.
-     */
-    int getInitialTimeCounter() const;
-
-    /**
      * @brief Sets the state of the bird's beak (open or closed).
      * @param newState The new state for the beak.
      */

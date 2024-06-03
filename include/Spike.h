@@ -61,10 +61,6 @@ class Spike {
          */
         void setY(const float& newY);
 
-        /**
-         * @brief Generates spikes.
-         */
-        void GenerateSpikes();
 
         /**
          * @brief Generates vertices for the spike at a given angle.

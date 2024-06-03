@@ -83,18 +83,6 @@ void Menu::Update()
             selectedColor = COLOR4;
 
         }
-        if (CheckCollisionPointRec(mousePosition, blackButton) && isMouseClicked && (bird.getState() == Start || bird.getState() == CollidedSpike)) {
-        selectedOption = NONE;
-        }
-        else if (CheckCollisionPointRec(mousePosition, redButton) && isMouseClicked && (bird.getState() == Start || bird.getState() == CollidedSpike)) {
-        selectedOption = NONE;
-        }
-        else if (CheckCollisionPointRec(mousePosition, blueButton) && isMouseClicked && (bird.getState() == Start || bird.getState() == CollidedSpike)) {
-        selectedOption = NONE;
-        }
-        else if (CheckCollisionPointRec(mousePosition, greenButton) && isMouseClicked && (bird.getState() == Start || bird.getState() == CollidedSpike)) {
-        selectedOption = NONE;
-        }
     }
 
 

@@ -59,11 +59,6 @@ private:
      */
     void Update(Bird& bird);
 
-    /**
-     * @brief Draws the game state.
-     * @param bird Reference to a Bird object.
-     */
-    void Draw(Bird& bird);
 
     Color bgcolor;
     Map map;
