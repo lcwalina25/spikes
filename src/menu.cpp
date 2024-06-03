@@ -1,6 +1,7 @@
 #include "../include/menu.h"
 #include <iostream>
 
+
 Menu::Menu() : game("Game", LIGHTGRAY, bird), bird(450, 400, 100, -18, 0, 60)
 {
     playButton = { static_cast<float>(gameWindow.getWidth()) / 2 - MeasureText("Play", 40) / 2, 240.0f, static_cast<float>(MeasureText("Play", 40)), 40.0f };
@@ -18,8 +19,7 @@ Menu::Menu() : game("Game", LIGHTGRAY, bird), bird(450, 400, 100, -18, 0, 60)
 
     selectedOption = NONE;
 
-    soundManager =  SoundManager();
-    InitAudioDevice();              
+    soundManager =  SoundManager();             
     soundManager.setCurrentMusic("intro");
     PlayMusicStream(soundManager.getCurrentMusicMusic());
 }
@@ -39,7 +39,7 @@ void Menu::Update()
         selectedOption = PLAY;
         game.Reset(bird);
         soundManager.setCurrentMusic("game");
-        musicChanged = false;
+        soundManager.setMusicChanged(false);
         // bird.setBirdColor(currentColor);
         std::cout << "PLAY" << std::endl;
     }
@@ -63,7 +63,7 @@ void Menu::Update()
         game.Reset(bird);
         soundManager.setCurrentMusic("game");
         std::cout << "play again" << std::endl;
-        musicChanged = false;
+        soundManager.setMusicChanged(false);
     }
     else if (CheckCollisionPointRec(mousePosition, exitButton) && isMouseClicked && selectedOption == OPTIONS) {
         selectedOption = NONE;
@@ -124,10 +124,10 @@ void Menu::Draw()
         game.Tick(bird);
 
         if (bird.getState() == CollidedSpike) {
-            if(!musicChanged)
+            if(!soundManager.getMusicChanged())
             {
                 soundManager.setCurrentMusic("defeat"); // przegrana muzyka
-                musicChanged = true;
+                soundManager.setMusicChanged(true);
             }
             DrawRectangleRounded({200, 200, 500, 400}, 0.5, 100, RAYWHITE);
             DrawText("UR TOO BAD", gameWindow.getWidth() / 2 - MeasureText("UR TOO BAD", 60) / 2, 250, 60, BLACK);

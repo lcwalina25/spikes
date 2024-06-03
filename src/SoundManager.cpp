@@ -1,12 +1,17 @@
 #include "../include/SoundManager.h"
 #include "raylib.h"
+#include <iostream>
 SoundManager::SoundManager() {
     soundPaths["game"] = "../sounds/gra.wav";
     soundPaths["intro"] = "../sounds/intro.wav";
     soundPaths["defeat"] = "../sounds/przegrana.wav";
     soundPaths["birdMusic"] = "../sounds/birdMusic.wav";
+    soundPaths["powerUpSound"] = "../sounds/siuuu.wav";
 
     musicChanged = false;
+
+    PowerUpSound = LoadSound("../sounds/siuuu.wav");
+    std::cout<<"Udało się";
 }
 
 const std::string& SoundManager::getSoundPath(const std::string& soundName) const {
@@ -44,4 +49,9 @@ bool SoundManager::getMusicChanged() const
 void SoundManager::setMusicChanged(bool newValue)
 {
     musicChanged = newValue;
+}
+
+Sound& SoundManager::getPowerUpSound()
+{
+    return PowerUpSound;
 }
