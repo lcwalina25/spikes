@@ -108,7 +108,7 @@ Klasa `Bird` reprezentuje ptaka w grze. Zarządza jego pozycją, ruchem i stanem
 ### Circle
 **Plik:** Circle.h
 
-Klasa `Circle` reprezentuje okrągły obiekt, który może być używany w różnych częściach gry. Klasa obsługuje podstawowe właściwości i metody związane z okręgiem.
+Klasa `Circle` reprezentuje okrągły obiekt, który używany jest do wizualnej reprezentacji toru ruchu ptaka. Klasa obsługuje podstawowe właściwości i metody związane z okręgiem.
 
 ### Game
 **Plik:** Game.h
@@ -150,7 +150,7 @@ Klasa `Spike` reprezentuje kolce w grze. Zarządza ich pozycją, rozmiarem i rys
 
 Klasa `Window` zarządza oknem gry, w tym jego rozdzielczością i ustawieniami. Zawiera metody do inicjalizacji i konfiguracji okna gry.
 
-## Tryby gry i funkcjonalności
+## Tryb gry i funkcjonalności
 - Zwykły tryb jednoosobowy: Celem jest zdobycie jak największej liczby punktów, przyznawanych za każde udane odbicie od ściany.
 - Power-upy: Laser - usuwa kolce z mapy
 - Dodanie efektów dźwiękowych: W celu wzbogacenia doświadczenia z gry.
