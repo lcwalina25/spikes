@@ -54,6 +54,7 @@ void Menu::Update()
         //comeback to intro
         soundManager.setCurrentMusic("intro");
     }
+
     else if (CheckCollisionPointRec(mousePosition, playAgain) && isMouseClicked && bird.getState() == CollidedSpike && selectedOption == PLAY) {
         selectedOption = PLAY;
         game.Reset(bird);
@@ -68,6 +69,7 @@ void Menu::Update()
     if (selectedOption == OPTIONS) {
         if (CheckCollisionPointRec(mousePosition, blackButton) && isMouseClicked) {
             selectedColor = COLOR1;
+
         }
         else if (CheckCollisionPointRec(mousePosition, redButton) && isMouseClicked) {
             selectedColor = COLOR2;
@@ -81,7 +83,20 @@ void Menu::Update()
             selectedColor = COLOR4;
 
         }
+        if (CheckCollisionPointRec(mousePosition, blackButton) && isMouseClicked && (bird.getState() == Start || bird.getState() == CollidedSpike)) {
+        }
+        else if (CheckCollisionPointRec(mousePosition, redButton) && isMouseClicked && (bird.getState() == Start || bird.getState() == CollidedSpike)) {
+        selectedOption = NONE;
+        }
+        else if (CheckCollisionPointRec(mousePosition, blueButton) && isMouseClicked && (bird.getState() == Start || bird.getState() == CollidedSpike)) {
+        selectedOption = NONE;
+        }
+        else if (CheckCollisionPointRec(mousePosition, greenButton) && isMouseClicked && (bird.getState() == Start || bird.getState() == CollidedSpike)) {
+        selectedOption = NONE;
+        }
     }
+
+
 }
  // Function for drawing the menu with all of the buttons
 void Menu::Draw()
